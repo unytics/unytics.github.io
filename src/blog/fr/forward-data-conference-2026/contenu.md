@@ -2,12 +2,12 @@
 
 **Forward Data Conference · 16 novembre 2026 · 25 minutes · Paul Marcombes**
 
-Contenu oral du talk : 45 slides, 3 072 mots à dire. C'est le même texte que les notes de présentation du deck (version HTML et backup Google Slides), slide par slide.
+Contenu oral du talk : 44 slides, 3 049 mots à dire. C'est le même texte que les notes de présentation du deck (version HTML et backup Google Slides), slide par slide.
 
 ## Mode d'emploi
 
 - **[clic]** : fais apparaître l'élément suivant de la slide. Les apparitions progressives existent dans la version HTML ; dans le backup Google Slides, tout est affiché d'emblée.
-- Les repères de temps (`m:ss`) indiquent le moment où tu arrives sur la slide. Ils supposent 140 mots par minute, deux secondes par changement de slide et une seconde et demie par clic : **24:43 au total**. À 125 mots par minute, compte 27:21 ; à 155, 22:36.
+- Les repères de temps (`m:ss`) indiquent le moment où tu arrives sur la slide. Ils supposent 140 mots par minute, deux secondes par changement de slide et une seconde et demie par clic : **24:30 au total**. À 125 mots par minute, compte 27:07 ; à 155, 22:23.
 - Chronomètre une répétition à voix haute avant de couper ou d'ajouter quoi que ce soit : ton débit réel compte plus que ces estimations.
 - *(coupe possible)* : slide à sauter si tu es en retard. Voir « Si tu dépasses ».
 
@@ -25,9 +25,10 @@ La question à laisser à la salle : *chez vous, qui pourrait devenir builder d�
 
 ### La structure
 
-- Trois grands temps, annoncés par la slide de plan (slide 8) : A, « ce qui s'est passé » ; B, « comment ça tient » ; C, « ce que nous en retenons ». Le plan revient avant B et avant C (slides 22 et 35) : la partie qui commence est en bleu, celles qui sont terminées sont grisées.
-- Les sous-parties sont numérotées à l'intérieur de chaque temps : A1 à A3, B1 à B6, C1 et C2. L'étiquette en haut de chaque slide rappelle ce numéro. Celles de A et de C s'ouvrent sur une slide sombre : slides 9, 13, 19, 36 et 41.
-- La partie B s'ouvre sur l'objection (slide 23, sombre) : le chaos, et pourquoi la salle a raison de le craindre. La slide 24 y répond par une notion, la plateforme AI-ready, définie par deux promesses (l'agent n'a rien à deviner ; une correction ne se fait qu'une fois) et tenue par six piliers. Le terme revient une fois, slide 42 (« on ne naît pas AI-ready »). Chaque pilier est une sous-partie, de B1 à B6, que tu annonces à voix haute (« premier pilier », « deuxième pilier »…). En haut à droite de ses slides, six pastilles montrent où l'on en est.
+- Trois grands temps, annoncés par la slide de plan (slide 8) : A, « ce qui s'est passé » ; B, « comment ça tient » ; C, « ce que nous en retenons ». Le plan revient avant B et avant C (slides 21 et 34) : la partie qui commence est en bleu, celles qui sont terminées sont grisées.
+- Les sous-parties sont numérotées à l'intérieur de chaque temps : A1 à A3, B1 à B6, C1 et C2. L'étiquette en haut de chaque slide rappelle ce numéro. Celles de A et de C s'ouvrent sur une slide sombre : slides 9, 13, 18, 35 et 40.
+- La sous-partie A2 monte en trois marches, une personne par slide : un petit sujet (slide 14, le suivi Jira), un processus opérationnel (slide 15, le référentiel magasins), puis toute la chaîne en une seule conversation (slide 16, de SAP au dashboard). La leçon vient après l'exemple, au dernier clic de la slide 16 : pas de code, pas de Git, il converse. La slide 17 donne le résultat, de 4 à 25, et nomme les métiers.
+- La partie B s'ouvre sur l'objection (slide 22, sombre) : le chaos, et pourquoi la salle a raison de le craindre. La slide 23 y répond par une notion, la plateforme AI-ready, définie par deux promesses (l'agent n'a rien à deviner ; une correction ne se fait qu'une fois) et tenue par six piliers. Le terme revient une fois, slide 41 (« on ne naît pas AI-ready »). Chaque pilier est une sous-partie, de B1 à B6, que tu annonces à voix haute (« premier pilier », « deuxième pilier »…). En haut à droite de ses slides, six pastilles montrent où l'on en est.
 
 
 ## Plan et minutage
@@ -37,18 +38,18 @@ La question à laisser à la salle : *chez vous, qui pourrait devenir builder d�
 | Ouverture | 1 | 0:00 | 0:36 | 80 |
 | Le paradoxe conversationnel | 2–8 | 0:36 | 3:58 | 491 |
 | A1 · La fin des silos | 9–12 | 4:34 | 2:19 | 295 |
-| A2 · Le métier devient builder | 13–18 | 6:53 | 3:20 | 414 |
-| A3 · Au-delà du dashboard | 19–21 | 10:13 | 2:04 | 265 |
-| B · Comment ça tient | 22–24 | 12:17 | 1:12 | 151 |
-| B1 · Un seul repo | 25 | 13:29 | 0:35 | 73 |
-| B2 · Une contribution ennuyeuse | 26–29 | 14:04 | 2:07 | 270 |
-| B3 · Des briques standard | 30 | 16:11 | 0:42 | 87 |
-| B4 · Une seule définition | 31–32 | 16:53 | 0:54 | 112 |
-| B5 · Une revue par les agents | 33 | 17:47 | 1:00 | 121 |
-| B6 · Une boucle d'apprentissage | 34 | 18:47 | 0:40 | 74 |
-| C1 · Builders et consumers | 35–40 | 19:26 | 3:01 | 363 |
-| C2 · Le shift humain | 41–45 | 22:27 | 2:16 | 276 |
-| **Total** | **1–45** | | **24:43** | **3 072** |
+| A2 · Le métier devient builder | 13–17 | 6:53 | 3:07 | 391 |
+| A3 · Au-delà du dashboard | 18–20 | 10:00 | 2:04 | 265 |
+| B · Comment ça tient | 21–23 | 12:04 | 1:12 | 151 |
+| B1 · Un seul repo | 24 | 13:16 | 0:35 | 73 |
+| B2 · Une contribution ennuyeuse | 25–28 | 13:51 | 2:07 | 270 |
+| B3 · Des briques standard | 29 | 15:58 | 0:42 | 87 |
+| B4 · Une seule définition | 30–31 | 16:40 | 0:54 | 112 |
+| B5 · Une revue par les agents | 32 | 17:33 | 1:00 | 121 |
+| B6 · Une boucle d'apprentissage | 33 | 18:33 | 0:40 | 74 |
+| C1 · Builders et consumers | 34–39 | 19:13 | 3:01 | 363 |
+| C2 · Le shift humain | 40–44 | 22:14 | 2:16 | 276 |
+| **Total** | **1–44** | | **24:30** | **3 049** |
 
 ## Script
 
@@ -136,53 +137,47 @@ Aujourd'hui, nous sommes passés à deux équipes : quatre data engineers, quatr
 
 *À l'écran : Slide sombre : la question.*
 
-Quand nous avons vu notre équipe BI créer des modèles marts impeccables, sans aucun bagage logiciel au départ, nous nous sommes dit : pourquoi s'arrêter là ?
+Quand nous avons vu notre équipe BI créer des modèles marts impeccables, sans aucun bagage logiciel au départ, nous nous sommes dit : pourquoi s'arrêter là ? Alors nous sommes allés voir les métiers du siège.
 
-#### Slide 14 · Nous sommes allés voir les métiers du siège · `7:06`
-
-*À l'écran : Cinq métiers en étiquettes, puis deux phrases.*
-
-Nous sommes allés voir les métiers du siège. Les chefs de projet AMOA. Le contrôle de gestion. La finance. La comptabilité. Le marketing digital. **[clic]** Des profils analytiques, qui ont l'habitude de suivre leurs chiffres. Mais qui n'avaient jamais écrit une ligne de code.
-
-#### Slide 15 · La barrière à l'entrée est quasi nulle · `7:28`
-
-*À l'écran : Trois lignes barrées, « Ils conversent. », puis la conversation d'un chef de projet AMOA avec l'agent.*
-
-Et là, il faut casser un mythe : aujourd'hui, la barrière à l'entrée pour contribuer dans un repo est quasi nulle. Ces collaborateurs n'écrivent pas de code. Ils ne lisent même pas le code. Et ils ne tapent aucune commande Git. **[clic]** Ils conversent, tout simplement, avec Claude : dans VS Code, ou directement dans Claude Desktop. **[clic]** Un exemple. Un chef de projet AMOA, qui connaît SAP et travaille avec la logistique, a rapatrié des données de SAP dans Snowflake, les a mises en qualité selon nos conventions, et a construit un dashboard opérationnel de suivi des KPI des équipes logistiques. En une seule conversation. C'est l'agent qui a géré Git, les branches et le code. Et à la fin de la conversation, la plateforme s'est enrichie.
-
-#### Slide 16 · Tout commence par un petit sujet · `8:26`
+#### Slide 14 · Tout commence par un petit sujet · `7:10`
 
 *À l'écran : À gauche la phrase, à droite une maquette d'app de suivi.*
 
 Tout a commencé par de petits sujets annexes. Une cheffe de projet s'est construit une application de suivi de ses tickets Jira, pour mieux piloter ses chantiers. Rien de stratégique. Mais c'est comme ça que la confiance s'installe : la sienne, et la nôtre.
 
-#### Slide 17 · Puis les sujets deviennent critiques · `8:46`
+#### Slide 15 · Puis les sujets deviennent critiques · `7:30`
 
 *À l'écran : À gauche, avant et aujourd'hui. À droite, son cockpit : deux barres de dates qui se chevauchent.*
 
 Puis la confiance s'est installée, et la complexité a bondi. Exemple : le responsable du référentiel magasins, dans Salesforce. Les magasins bougent en permanence, avec des rachats et des ouvertures. Avant, c'est nous qui écrivions des tests dbt sur ce référentiel. Quand un test tombait en erreur, nous le prévenions, et il corrigeait après coup. **[clic]** Aujourd'hui, il s'est construit son propre cockpit, beaucoup plus détaillé que nos tests. Par exemple, quand un magasin est racheté, les dates d'ouverture de l'ancien et du nouveau ne doivent pas se chevaucher. Il voit les incohérences, et il peut être proactif. Ces règles de gestion, c'est lui qui les connaît. Pas nous.
 
-#### Slide 18 · De 4 à 25 contributeurs en dix mois · `9:36`
+#### Slide 16 · Maintenant, un métier fait tout, de bout en bout · `8:20`
 
-*À l'écran : « 4 → 25 », puis trois rangées de points : plateforme, BI, métiers.*
+*À l'écran : À gauche, la phrase. À droite, la demande d'un chef de projet AMOA à l'agent, puis la réponse au clic. Enfin, « Pas de code. Pas de Git. Il converse. »*
 
-Résultat : en dix mois, le nombre de personnes qui contribuent à notre repo data est passé de 4 à 25. **[clic]** Quatre à la plateforme. **[clic]** Quatre à la BI. **[clic]** Et tous les autres sont des métiers. Aucune de ces vingt-cinq personnes ne code à la main. Vous vous souvenez du village d'analystes qu'il faudrait pour faire vivre le self-service ? Le voilà. Sauf que nous ne l'avons pas recruté : il était déjà dans l'entreprise.
+Et maintenant, un métier fait tout, de bout en bout. Un chef de projet AMOA, qui connaît SAP et travaille avec la logistique, a simplement écrit ceci à Claude. **[clic]** Et c'est fait : les données de SAP sont dans Snowflake, mises en qualité selon nos conventions, et le dashboard est prêt. En une seule conversation. Et à la fin de la conversation, la plateforme s'est enrichie. **[clic]** Il n'a pas écrit de code. Il ne l'a même pas lu. Il n'a tapé aucune commande Git : l'agent s'en charge. Il a conversé, tout simplement, dans VS Code ou dans Claude Desktop. La barrière à l'entrée pour contribuer dans un repo est devenue quasi nulle.
+
+#### Slide 17 · De 4 à 25 contributeurs en dix mois · `9:12`
+
+*À l'écran : « 4 → 25 », puis trois rangées de points : plateforme, BI, métiers. Sous les métiers, cinq étiquettes : AMOA, contrôle de gestion, finance, comptabilité, marketing digital.*
+
+Résultat : en dix mois, le nombre de personnes qui contribuent à notre repo data est passé de 4 à 25. **[clic]** Quatre à la plateforme. **[clic]** Quatre à la BI. **[clic]** Et tous les autres sont des métiers du siège : chefs de projet AMOA, contrôle de gestion, finance, comptabilité, marketing digital. Des profils analytiques, qui n'avaient jamais écrit une ligne de code. Aucune de ces vingt-cinq personnes ne code à la main. Vous vous souvenez du village d'analystes qu'il faudrait pour faire vivre le self-service ? Le voilà. Sauf que nous ne l'avons pas recruté : il était déjà dans l'entreprise.
 
 ### A3 · Au-delà du dashboard
 
-#### Slide 19 · Plus de contributeurs, ce sont plus d'idées · `10:13`
+#### Slide 18 · Plus de contributeurs, ce sont plus d'idées · `10:00`
 
 *À l'écran : Slide sombre : la phrase seule.*
 
 Et en démultipliant le nombre de contributeurs, on ne gagne pas seulement du temps. On fait émerger des idées que nous n'avions absolument pas anticipées. Au départ, nous pensions que Streamlit servirait uniquement à afficher des graphiques au-dessus de Snowflake. Les métiers nous ont prouvé le contraire. J'y vois deux dynamiques.
 
-#### Slide 20 · Première dynamique : remplacer des SaaS · `10:37`
+#### Slide 19 · Première dynamique : remplacer des SaaS · `10:24`
 
 *À l'écran : Deux cartes : le géomarketing, puis les liasses fiscales.*
 
 La première, c'est le remplacement de SaaS. Au géomarketing, nous payions un logiciel propriétaire, assez rigide, pour visualiser les zones de chalandise et de concession sur la carte de France. La personne en charge a intégralement recréé son outil dans Streamlit. Il répond enfin à 100 % de ses besoins, et nous supprimons une licence coûteuse. **[clic]** Même chose pour les liasses fiscales des magasins. Au lieu de les ressaisir à la main chaque année, ou de payer très cher un logiciel d'OCR, nous avons une application de reconnaissance automatique, avec un humain dans la boucle pour valider. Avec exactement la même qualité.
 
-#### Slide 21 · Seconde dynamique : sublimer les back-ends · `11:24`
+#### Slide 20 · Seconde dynamique : sublimer les back-ends · `11:10`
 
 *À l'écran : Hier : SAP → Excel → ressaisies. Aujourd'hui : SAP ↔ front-end Streamlit ↔ métier. Puis la phrase finale.*
 
@@ -190,19 +185,19 @@ La seconde dynamique est encore plus stratégique : sublimer nos back-ends. Nous
 
 ### B · Comment ça tient
 
-#### Slide 22 · Au programme : deuxième temps · `12:17`
+#### Slide 21 · Au programme : deuxième temps · `12:04`
 
 *À l'écran : Le plan, de nouveau : la carte A est grisée, la carte B est en bleu.*
 
 Voilà pour ce qui s'est passé. Deuxième temps : comment tout cela tient.
 
-#### Slide 23 · « C'est génial sur le papier. Mais… » · `12:24`
+#### Slide 22 · « C'est génial sur le papier. Mais… » · `12:11`
 
 *À l'écran : Slide sombre : l'objection de la salle. Au clic, « Et elle a raison », et trois conséquences.*
 
 À ce stade, je sais ce que pense la moitié de la salle. « C'est génial sur le papier. Mais laisser vingt ou trente métiers coder dans la data platform, c'est le chaos assuré. » **[clic]** Et vous avez raison de le craindre. Partout, des équipes non techniques se sont mises à vibe-coder. Et souvent, cela a mal fini : du code que plus personne ne maintient, des risques de sécurité, et pour certaines entreprises, un retour en arrière payé au prix fort. C'était exactement ma crainte. Voici comment nous évitons le chaos.
 
-#### Slide 24 · Une plateforme AI-ready, en six piliers · `13:06`
+#### Slide 23 · Une plateforme AI-ready, en six piliers · `12:53`
 
 *À l'écran : Une liste de six lignes, de B1 à B6, sous les deux promesses d'une plateforme AI-ready : l'agent n'a rien à deviner (B1 à B4), une correction ne se fait qu'une fois (B5 et B6).*
 
@@ -210,7 +205,7 @@ On parle partout de données AI-ready : prêtes à être consommées par une IA.
 
 ### B1 · Un seul repo
 
-#### Slide 25 · Toute la plateforme vit dans un seul repo · `13:29`
+#### Slide 24 · Toute la plateforme vit dans un seul repo · `13:16`
 
 *À l'écran : Un grand cadre « Mono-repo Git » qui contient les quatre briques, puis le trait « une conversation, une pull request ».*
 
@@ -218,25 +213,25 @@ Premier pilier : le mono-repo. L'intégralité de notre plateforme — l'ingesti
 
 ### B2 · Une contribution ennuyeuse
 
-#### Slide 26 · La configuration d'un côté, la plomberie de l'autre · `14:04`
+#### Slide 25 · La configuration d'un côté, la plomberie de l'autre · `13:51`
 
 *À l'écran : Deux cartes : la configuration (claire), la plomberie (sombre). Puis la phrase du bas.*
 
 Deuxième pilier : rendre le code le plus simple, le plus bête, le plus ennuyeux possible. Nous séparons radicalement deux choses. La configuration, qui dit de quoi le métier a besoin. Et la plomberie — le déploiement, la sécurité, la supervision — qui est écrite une seule fois, par l'équipe plateforme. Vous connaissez tous un outil qui fait ça : dbt. Vous écrivez un modèle SQL, et dbt gère pour vous l'incrémental et l'ordre d'exécution. Eh bien, dans notre repo, nous avons tout construit comme ça. **[clic]** Et ce qu'une contribution ne peut pas exprimer, un relecteur n'a pas à le vérifier.
 
-#### Slide 27 · Une fonction : trois lignes de configuration · `14:49`
+#### Slide 26 · Une fonction : trois lignes de configuration · `14:36`
 
 *À l'écran : Le YAML de la fonction (timeout: 600) → « AWS Lambda ».*
 
 Un exemple. Pour créer une fonction, un contributeur écrit un script Python, sous un décorateur, et trois lignes de configuration : la planification, le timeout, la mémoire. C'est tout. Ici, le timeout est de dix minutes : la plateforme déploie la fonction sur une Lambda.
 
-#### Slide 28 · Une fonction : trois lignes de configuration (suite) · `15:10`
+#### Slide 27 · Une fonction : trois lignes de configuration (suite) · `14:56`
 
 *À l'écran : La même slide : le timeout passe à 3600, la cible devient « ECS Fargate » (transition animée). Puis la question à la salle.*
 
 Si le timeout dépasse quinze minutes, elle la déploie sur une tâche Fargate. Même script, même décorateur. Le contributeur n'a même pas à le savoir. Il n'existe pas de champ « backend » : ce qu'on ne peut pas déclarer, on ne peut pas le déclarer faux. **[clic]** Posez-vous la question pour votre propre plateforme : quand quelqu'un ajoute une source ou un traitement, combien de lignes de plomberie écrit-il ?
 
-#### Slide 29 · Une seule façon de faire chaque chose · `15:41`
+#### Slide 28 · Une seule façon de faire chaque chose · `15:28`
 
 *À l'écran : Trois cartes identiques, les sources n° 28, 29 et 30, puis la phrase.*
 
@@ -244,7 +239,7 @@ Cet ennui a un effet direct sur l'IA. Dans un repo où chaque pipeline est écri
 
 ### B3 · Des briques standard
 
-#### Slide 30 · Dans les apps, l'IA assemble des briques · `16:11`
+#### Slide 29 · Dans les apps, l'IA assemble des briques · `15:58`
 
 *À l'écran : À gauche, une app en blocs (cartes, graphique, tableau). À droite, deux cartes qui apparaissent.*
 
@@ -252,13 +247,13 @@ Troisième pilier, dans les applications : des briques standard. **[clic]** L'é
 
 ### B4 · Une seule définition
 
-#### Slide 31 · Trois noms pour un même concept · `16:53`
+#### Slide 30 · Trois noms pour un même concept · `16:40`
 
 *À l'écran : Trois noms de colonnes, trois modèles dbt, trois descriptions.*
 
 Quatrième pilier : une seule définition par concept. Regardez ce que produit un projet dbt classique : « email » dans le staging, « email_client » dans la dimension, « customer_email » dans l'export. Trois noms, trois descriptions, pour un seul concept. Laquelle est la bonne ? Et laquelle l'agent recopiera-t-il dans le quatrième modèle ?
 
-#### Slide 32 · Un concept, un nom, une définition · `17:15`
+#### Slide 31 · Un concept, un nom, une définition · `17:02`
 
 *À l'écran : Il ne reste qu'un nom (transition animée) et sa définition. Puis trois chiffres : 1 800, 350, 0.*
 
@@ -266,7 +261,7 @@ Chez nous, la règle est stricte : un concept métier n'a qu'un seul nom de colo
 
 ### B5 · Une revue par les agents
 
-#### Slide 33 · La machine vérifie avant le relecteur · `17:47`
+#### Slide 32 · La machine vérifie avant le relecteur · `17:33`
 
 *À l'écran : Quatre étapes qui apparaissent une à une, puis la question finale.*
 
@@ -274,7 +269,7 @@ Cinquième pilier : la revue par les agents. À quatre, nous ne pouvons pas reli
 
 ### B6 · Une boucle d'apprentissage
 
-#### Slide 34 · Chaque commentaire de revue devient une règle · `18:47`
+#### Slide 33 · Chaque commentaire de revue devient une règle · `18:33`
 
 *À l'écran : Une boucle en quatre temps, qui se construit clic après clic.*
 
@@ -282,37 +277,37 @@ Sixième pilier, pour tenir dans la durée : une boucle d'apprentissage. Notre r
 
 ### C1 · Builders et consumers
 
-#### Slide 35 · Au programme : troisième temps · `19:26`
+#### Slide 34 · Au programme : troisième temps · `19:13`
 
 *À l'écran : Le plan, une dernière fois : les cartes A et B sont grisées, la carte C est en bleu.*
 
 Troisième et dernier temps : ce que nous en retenons.
 
-#### Slide 36 · Faut-il mettre tout le monde dans VS Code ? · `19:32`
+#### Slide 35 · Faut-il mettre tout le monde dans VS Code ? · `19:19`
 
 *À l'écran : Slide sombre : la question, puis la réponse au clic.*
 
 Est-ce que tout cela veut dire qu'il faut jeter l'analytique conversationnelle classique, et mettre tout le monde dans VS Code ? **[clic]** Absolument pas. La preuve : nous faisons les deux.
 
-#### Slide 37 · Deux populations, deux visages de l'IA · `19:48`
+#### Slide 36 · Deux populations, deux visages de l'IA · `19:34`
 
 *À l'écran : Deux cartes : au siège (ils construisent), puis en magasin (ils consomment).*
 
 Il faut distinguer deux populations. Au siège, les profils analytiques utilisent l'IA pour construire des actifs durables, dans le repo. **[clic]** Mais un opticien, dans l'un de nos magasins, n'ouvrira jamais un éditeur de code. Ça n'aurait aucun sens. Lui, il doit être servi comme un client.
 
-#### Slide 38 · En magasin, l'IA se consomme sous deux formes · `20:11`
+#### Slide 37 · En magasin, l'IA se consomme sous deux formes · `19:57`
 
 *À l'écran : Deux cartes reliées à une barre « Couche sémantique ».*
 
 Pour les magasins, l'IA prend deux formes. D'abord, des agents spécialisés, embarqués dans leurs applications. Par exemple, un directeur de magasin consulte son bilan financier, et dialogue avec un agent expert en finance de l'optique : il se compare aux magasins similaires, il apporte son contexte local, il obtient des recommandations. **[clic]** Ensuite, ces mêmes expertises sont exposées par un serveur MCP et des skills : les magasins peuvent interroger leurs données depuis leur propre Claude ou leur propre ChatGPT. **[clic]** Dans les deux cas, les chiffres viennent de la même couche sémantique, et chacun ne voit que ses propres données.
 
-#### Slide 39 · Nous avons déplacé la frontière · `20:57`
+#### Slide 38 · Nous avons déplacé la frontière · `20:44`
 
 *À l'écran : Trois colonnes (Platformers, Builders, Consumers) et deux lignes : qui tient chaque rôle. La ligne orange (la frontière) se décale vers la gauche. Sous la ligne Optic 2000, les 25 contributeurs en points. Puis la phrase finale.*
 
 Si je résume. Dans une organisation data, il y a trois rôles : ceux qui construisent la plateforme, ceux qui construisent dessus, et ceux qui consomment. Dans le modèle habituel, la frontière passe entre l'équipe data, qui construit, et les métiers, qui consomment. **[clic]** Nous, nous avons déplacé cette frontière. L'équipe plateforme construit le cadre. Et parmi ceux qui construisent dessus, il y a désormais plus de métiers que de data. **[clic]** Notre conviction : il faut mettre le plus de monde possible du côté des builders. Une équipe centrale ne détiendra jamais toute la connaissance de l'entreprise. Ce sont les métiers qui connaissent leurs données et leurs processus.
 
-#### Slide 40 · Une tendance qui dépasse notre cas · `21:47`
+#### Slide 39 · Une tendance qui dépasse notre cas · `21:34`
 
 *À l'écran : Trois cartes qui apparaissent une à une (équipes produit, marketing et GTM, toutes les équipes), puis la phrase de conclusion.*
 
@@ -320,31 +315,31 @@ Ce n'est pas propre à une entreprise comme la nôtre. Dans les équipes produit
 
 ### C2 · Le shift humain
 
-#### Slide 41 · Pour conclure, deux messages · `22:27`
+#### Slide 40 · Pour conclure, deux messages · `22:14`
 
 *À l'écran : Slide sombre : la phrase seule.*
 
 Pour conclure, j'aimerais partager deux messages avec vous.
 
-#### Slide 42 · Premier message : commencer petit, et itérer · `22:33`
+#### Slide 41 · Premier message : commencer petit, et itérer · `22:19`
 
 *À l'écran : Un escalier de quatre marches, qui se construit clic après clic.*
 
 Le premier : commencez petit, et itérez. N'ouvrez pas votre dépôt Git à cent métiers lundi matin. Nous avons commencé par notre équipe BI. **[clic]** Puis une cheffe de projet, sur un sujet sans enjeu. **[clic]** On ne naît pas AI-ready : chaque pilier a été construit pas à pas, au fil des premiers succès, et des premiers ratés. **[clic]** Et nous sommes nous-mêmes au début de l'histoire sur certains sujets, comme les front-ends SAP : les prochains mois vont servir à transformer l'essai.
 
-#### Slide 43 · Second message : la clé est humaine · `23:13`
+#### Slide 42 · Second message : la clé est humaine · `22:59`
 
 *À l'écran : « 1 sur 4 », quatre points dont un bleu. Puis la carte sur l'équipe BI.*
 
 Le second : la clé n'est pas technologique, elle est humaine. Sur nos quatre data engineers, une personne travaille à plein temps pour embarquer et accompagner les métiers. **[clic]** Et le métier de notre équipe BI est en train de muter. Libérée du ticketing et du clic-bouton, elle devient proactive. Souvent, les métiers n'ont pas juste besoin d'un chiffre de plus : ils ont besoin d'un regard extérieur pour repenser leur façon de travailler. Et chez nous, le chantier est immense : c'est sur cette plateforme que l'équipe BI va aider à transformer tous ces processus encore manuels.
 
-#### Slide 44 · Le village d'analystes existe déjà : ce sont vos métiers · `23:56`
+#### Slide 43 · Le village d'analystes existe déjà : ce sont vos métiers · `23:43`
 
 *À l'écran : Slide bleue : la phrase à retenir, puis la question à emporter.*
 
 On dit qu'il faut tout un village d'analystes pour faire vivre le self-service. Je crois que ce village existe déjà, dans chacune de vos entreprises : ce sont vos métiers. Alors gardez le conversationnel pour ceux qui consomment. **[clic]** Mais en rentrant, posez-vous une question : chez vous, qui pourrait devenir builder dès demain ? Aujourd'hui, notre équipe data ne construit plus de simples tableaux de bord. Elle co-construit la transformation opérationnelle de l'entreprise.
 
-#### Slide 45 · Merci · `24:30`
+#### Slide 44 · Merci · `24:17`
 
 *À l'écran : Merci, tes coordonnées, les quatre articles.*
 
@@ -354,19 +349,19 @@ Merci beaucoup. Tout ce que je vous ai raconté est détaillé dans quatre artic
 
 Par ordre de préférence :
 
-1. **Slide 16, « Tout commence par un petit sujet »** : sautable (gain : 0:20). Dis alors « tout a commencé par de petits sujets annexes » en arrivant sur la slide 17.
-2. **Slides 27 et 28, l'exemple de la fonction** : sautables ensemble (gain : 0:52). Le pilier B2 tient avec les slides 26 et 29.
-3. **Slide 20** : ne garde qu'un des deux exemples.
-4. **Slide 8, le plan** : passe-le en une phrase. Les slides 22 et 35 se disent déjà en une phrase.
+1. **Slide 14, « Tout commence par un petit sujet »** : sautable (gain : 0:20). Dis alors « tout a commencé par de petits sujets annexes » en arrivant sur la slide 15.
+2. **Slides 26 et 27, l'exemple de la fonction** : sautables ensemble (gain : 0:52). Le pilier B2 tient avec les slides 25 et 28.
+3. **Slide 19** : ne garde qu'un des deux exemples.
+4. **Slide 8, le plan** : passe-le en une phrase. Les slides 21 et 34 se disent déjà en une phrase.
 
-À ne pas couper : les slides 6 et 7 (le contre-pied), 18 (le village), 23 (l'objection), 24 (les six piliers), 34 (la règle d'or), 40 (une tendance qui dépasse notre cas) et 44 (le message). Ne saute pas non plus un pilier entier : la liste en annonce six. La slide 30, « des briques », n'est donc plus sautable ; au besoin, dis-la en deux phrases, la couche sémantique revient slide 38.
+À ne pas couper : les slides 6 et 7 (le contre-pied), 17 (le village), 22 (l'objection), 23 (les six piliers), 33 (la règle d'or), 39 (une tendance qui dépasse notre cas) et 43 (le message). Ne saute pas non plus un pilier entier : la liste en annonce six. La slide 29, « des briques », n'est donc plus sautable ; au besoin, dis-la en deux phrases, la couche sémantique revient slide 37.
 
 ## Si tu es en avance
 
-- **Après la slide 34**, une fois les six piliers passés : dis que cet ennui a un prix, payé par l'équipe plateforme. La plomberie est plus difficile à écrire, il faut savoir refuser les exceptions « juste pour cette fois », et les règles demandent un jardinage permanent (ton article *Ennuyeusement simple*). La slide correspondante a été retirée pour tenir les 25 minutes.
+- **Après la slide 33**, une fois les six piliers passés : dis que cet ennui a un prix, payé par l'équipe plateforme. La plomberie est plus difficile à écrire, il faut savoir refuser les exceptions « juste pour cette fois », et les règles demandent un jardinage permanent (ton article *Ennuyeusement simple*). La slide correspondante a été retirée pour tenir les 25 minutes.
 - **Slide 3** : chez Anthropic, près de 90 % des pull requests qui touchent un modèle de données embarquent une mise à jour de skill dans le même diff (ton article *Un nom, une définition*).
-- **Slide 21** : cite d'autres apps nées sur la plateforme, comme le cockpit de suivi des pull requests au-dessus de Bitbucket, ou l'éditeur visuel de la couche sémantique.
-- **Slide 34** : raconte une règle « apprise à la dure », par exemple « ne jamais couper une alimentation encore lue » (ton article *Ennuyeusement simple*).
+- **Slide 20** : cite d'autres apps nées sur la plateforme, comme le cockpit de suivi des pull requests au-dessus de Bitbucket, ou l'éditeur visuel de la couche sémantique.
+- **Slide 33** : raconte une règle « apprise à la dure », par exemple « ne jamais couper une alimentation encore lue » (ton article *Ennuyeusement simple*).
 
 ## Questions probables
 
@@ -406,7 +401,7 @@ Nous le faisons aussi, pour ceux qui consomment, et ça fonctionne très bien po
 
 **« Est-ce généralisable ? »**
 
-Je le crois, et c'est la slide 40. Des métiers qui n'ont jamais codé arrivent dans les repos de code, y compris dans les entreprises digital native. C'est l'une d'elles qui m'a inspiré : Taha Le Bras, chez Supabase, me racontait qu'un matin, le marketing avait fait une pull request dans son repo data, et que lui-même, le même jour, en avait fait une dans celui du produit. Ce qui change d'une entreprise à l'autre, c'est ce qu'on y construit. Notre particularité, c'est le mono-repo : il permet à un agent de tout relier. Mais on peut ouvrir d'abord le repo dbt, puis y ramener le reste.
+Je le crois, et c'est la slide 39. Des métiers qui n'ont jamais codé arrivent dans les repos de code, y compris dans les entreprises digital native. C'est l'une d'elles qui m'a inspiré : Taha Le Bras, chez Supabase, me racontait qu'un matin, le marketing avait fait une pull request dans son repo data, et que lui-même, le même jour, en avait fait une dans celui du produit. Ce qui change d'une entreprise à l'autre, c'est ce qu'on y construit. Notre particularité, c'est le mono-repo : il permet à un agent de tout relier. Mais on peut ouvrir d'abord le repo dbt, puis y ramener le reste.
 
 **« Pourquoi tout le monde n'est-il pas builder ? »**
 
@@ -420,11 +415,11 @@ C'est un continuum. Pour l'exploratoire et le léger, les artefacts suffisent, e
 
 À utiliser seulement si le talk est passé avant le tien, et s'il a bien dit ce que tes notes en retiennent.
 
-- **Juliette Duizabo**, une plateforme « boringly reliable », une seule façon de faire : à citer slide 26 ou 29.
-- **Steve Buckingham** (Back Market), « the business builds things you never planned » : à citer slide 19.
-- **Nicolas Martignole** (Back Market), 300 personnes qui codent dans VS Code, mais surtout des développeurs : à citer slide 14, pour marquer la différence. Chez vous, ce sont des métiers.
+- **Juliette Duizabo**, une plateforme « boringly reliable », une seule façon de faire : à citer slide 25 ou 28.
+- **Steve Buckingham** (Back Market), « the business builds things you never planned » : à citer slide 18.
+- **Nicolas Martignole** (Back Market), 300 personnes qui codent dans VS Code, mais surtout des développeurs : à citer slide 17, pour marquer la différence. Chez vous, ce sont des métiers.
 - **Medhi Ouazza**, des agents qui construisent en plus de consommer : à citer slide 7.
-- **Alexis Blandin** (Jolimoi), « on n'a plus de titres, on prend des responsabilités » : à citer slide 39.
+- **Alexis Blandin** (Jolimoi), « on n'a plus de titres, on prend des responsabilités » : à citer slide 38.
 
 ## À vérifier avant le jour J
 
@@ -432,8 +427,8 @@ C'est un continuum. Pour l'exploratoire et le léger, les artefacts suffisent, e
 - **Les chiffres d'Anthropic** (21 %, 95 %, 65 %) : vérifiés le 11 novembre dans l'article d'origine, « How Anthropic enables self-service data analytics with Claude » (3 juin 2026, claude.com/blog/how-anthropic-enables-self-service-data-analytics-with-claude). Formulations exactes : pas plus de 21 % sans skills ; plus de 95 % avec ; une dérive d'environ 95 % à environ 65 % en un mois.
 - **La phrase du village** (slide 3) est une traduction, attribuée « d'après Olga Berezovsky, *Data Analysis Journal* ». Vérifiée le 11 novembre : n° 329, « Self-Service Analytics Is Not Self-Service. But Don't Tell Anyone » (19 août 2026, dataanalysis.substack.com/p/self-service-analytics-is-not). L'original : « you need a village of analysts to make self-service work and keep it going ».
 - **Le nombre de magasins** n'apparaît plus nulle part, ni à l'écran ni dans le script. Attention à ne pas le citer à l'oral.
-- **Les 25 contributeurs.** Le graphique de la slide 18 montre 4 + 4 + 17.
+- **Les 25 contributeurs.** Le graphique de la slide 17 montre 4 + 4 + 17.
 - **« Dix fois mieux »** (slide 11) est ta formule, pas une mesure.
-- **Le chaos chez les autres** (slide 23) : tu dis que des équipes non techniques ont vibe-codé partout, que cela a souvent mal fini, et que certaines entreprises ont fait machine arrière au prix fort. C'est ton constat, sans source à l'écran : aie un exemple précis en tête, on te le demandera.
-- **« AI-ready »** (slide 24) : tu donnes au terme un sens différent de celui du marché. Dis la définition telle quelle, en deux promesses, sinon la salle entend le mot des éditeurs.
+- **Le chaos chez les autres** (slide 22) : tu dis que des équipes non techniques ont vibe-codé partout, que cela a souvent mal fini, et que certaines entreprises ont fait machine arrière au prix fort. C'est ton constat, sans source à l'écran : aie un exemple précis en tête, on te le demandera.
+- **« AI-ready »** (slide 23) : tu donnes au terme un sens différent de celui du marché. Dis la définition telle quelle, en deux promesses, sinon la salle entend le mot des éditeurs.
 - **Les exemples internes** (géomarketing, liasses fiscales, logistique et SAP, référentiel magasins) : vérifie qu'Optic 2000 est d'accord pour qu'ils soient cités.

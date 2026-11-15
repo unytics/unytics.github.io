@@ -2,12 +2,12 @@
 
 **Forward Data Conference · 16 November 2026 · 25 minutes · Paul Marcombes**
 
-English version of the talk script: 45 slides, 2,930 words to say. It is the same text as the speaker notes of the English deck, slide by slide. The talk itself is given in French: the French script (`src/blog/fr/forward-data-conference-2026/contenu.md`) is the reference.
+English version of the talk script: 44 slides, 2,922 words to say. It is the same text as the speaker notes of the English deck, slide by slide. The talk itself is given in French: the French script (`src/blog/fr/forward-data-conference-2026/contenu.md`) is the reference.
 
 ## How to use it
 
 - **[click]**: bring in the next element of the slide. The progressive builds exist in the HTML version; in the Google Slides backup, everything is shown at once.
-- The timestamps (`m:ss`) show when you reach each slide. They assume 140 words per minute, two seconds per slide change and a second and a half per click: **23:42 in total**. At 125 words per minute, count 26:13; at 155, 21:41.
+- The timestamps (`m:ss`) show when you reach each slide. They assume 140 words per minute, two seconds per slide change and a second and a half per click: **23:35 in total**. At 125 words per minute, count 26:06; at 155, 21:34.
 
 ## The storyline
 
@@ -23,9 +23,9 @@ The question to leave with the room: *in your company, who could become a builde
 
 ### The structure
 
-- Three big parts, announced by the agenda (slide 8): A, what happened; B, why it holds; C, what we take away. The agenda comes back before B and before C (slides 22 and 35), with the current part in blue and the finished ones greyed out.
+- Three big parts, announced by the agenda (slide 8): A, what happened; B, why it holds; C, what we take away. The agenda comes back before B and before C (slides 21 and 34), with the current part in blue and the finished ones greyed out.
 - Sub-parts are numbered within each big part: A1 to A3, B1 to B6, C1 and C2. The label at the top of each slide shows that number.
-- Part B opens with the objection (slide 23), then the list of the six pillars (slide 24). Each pillar is a sub-part, B1 to B6: the six chips at the top right of its slides show where you are.
+- Part B opens with the objection (slide 22), then the list of the six pillars (slide 23). Each pillar is a sub-part, B1 to B6: the six chips at the top right of its slides show where you are.
 
 ## Outline and timing
 
@@ -34,18 +34,18 @@ The question to leave with the room: *in your company, who could become a builde
 | Opening | 1 | 0:00 | 0:35 | 78 |
 | The conversational paradox | 2–8 | 0:35 | 3:53 | 480 |
 | A1 · The end of silos | 9–12 | 4:29 | 2:13 | 281 |
-| A2 · Business users become builders | 13–18 | 6:42 | 3:05 | 379 |
-| A3 · Beyond the dashboard | 19–21 | 9:46 | 1:57 | 248 |
-| B · Why it holds | 22–24 | 11:43 | 1:06 | 136 |
-| B1 · A single repo | 25 | 12:49 | 0:33 | 69 |
-| B2 · Boring contributions | 26–29 | 13:22 | 1:59 | 252 |
-| B3 · Standard building blocks | 30 | 15:21 | 0:39 | 80 |
-| B4 · A single definition | 31–32 | 16:00 | 0:53 | 110 |
-| B5 · Review by agents | 33 | 16:53 | 0:58 | 117 |
-| B6 · A learning loop | 34 | 17:51 | 0:39 | 73 |
-| C1 · Builders and consumers | 35–40 | 18:30 | 2:59 | 358 |
-| C2 · The human shift | 41–45 | 21:29 | 2:13 | 269 |
-| **Total** | **1–45** | | **23:42** | **2,930** |
+| A2 · Business users become builders | 13–17 | 6:42 | 2:58 | 371 |
+| A3 · Beyond the dashboard | 18–20 | 9:40 | 1:57 | 248 |
+| B · Why it holds | 21–23 | 11:36 | 1:06 | 136 |
+| B1 · A single repo | 24 | 12:42 | 0:33 | 69 |
+| B2 · Boring contributions | 25–28 | 13:15 | 1:59 | 252 |
+| B3 · Standard building blocks | 29 | 15:14 | 0:39 | 80 |
+| B4 · A single definition | 30–31 | 15:53 | 0:53 | 110 |
+| B5 · Review by agents | 32 | 16:46 | 0:58 | 117 |
+| B6 · A learning loop | 33 | 17:44 | 0:39 | 73 |
+| C1 · Builders and consumers | 34–39 | 18:24 | 2:59 | 358 |
+| C2 · The human shift | 40–44 | 21:22 | 2:13 | 269 |
+| **Total** | **1–44** | | **23:35** | **2,922** |
 
 ## Script
 
@@ -133,53 +133,47 @@ Today, we have moved to two teams: four data engineers, four in BI, and no inter
 
 *On screen: Dark slide: the question.*
 
-When we saw our BI team create flawless mart models, with no software background to begin with, we asked ourselves: why stop there?
+When we saw our BI team create flawless mart models, with no software background to begin with, we asked ourselves: why stop there? So we went to the business teams at headquarters.
 
-#### Slide 14 · We went to the business teams at headquarters · `6:53`
-
-*On screen: Five business functions as tags, then two sentences.*
-
-We went to the business teams at headquarters. Business project managers. Management control. Finance. Accounting. Digital marketing. **[click]** Analytical profiles, used to tracking their numbers. But who had never written a line of code.
-
-#### Slide 15 · The barrier to entry is close to zero · `7:11`
-
-*On screen: Three struck-through lines, “They converse.”, then a business project manager’s conversation with the agent.*
-
-And here, we need to bust a myth: today, the barrier to entry for contributing to a repo is close to zero. These people don’t write code. They don’t even read the code. And they don’t type a single Git command. **[click]** They simply converse with Claude: in VS Code, or directly in Claude Desktop. **[click]** An example. A business project manager, who knows SAP and works with logistics, brought data from SAP into Snowflake, cleaned it up following our conventions, and built an operational dashboard tracking the logistics teams’ KPIs. In a single conversation. The agent handled Git, the branches and the code. And at the end of the conversation, the platform was richer.
-
-#### Slide 16 · It all starts with a small topic · `8:04`
+#### Slide 14 · It all starts with a small topic · `6:57`
 
 *On screen: On the left the sentence, on the right a mock-up of a tracking app.*
 
 It all started with small side topics. A project manager built herself an app to track her Jira tickets, to better steer her projects. Nothing strategic. But that’s how trust builds up: hers, and ours.
 
-#### Slide 17 · Then the topics become critical · `8:21`
+#### Slide 15 · Then the topics become critical · `7:14`
 
 *On screen: On the left, before and today. On the right, his cockpit: two overlapping date bars.*
 
 Then trust set in, and complexity jumped. Example: the owner of the store master data, in Salesforce. Stores change all the time, with acquisitions and openings. Before, we were the ones writing dbt tests on this master data. When a test failed, we let him know, and he fixed it after the fact. **[click]** Today, he has built his own cockpit, far more detailed than our tests. For example, when a store is taken over, the opening dates of the old and the new owner must not overlap. He sees the inconsistencies, and he can be proactive. He is the one who knows these business rules. Not us.
 
-#### Slide 18 · From 4 to 25 contributors in ten months · `9:11`
+#### Slide 16 · Now, a business user does it all, end to end · `8:04`
 
-*On screen: “4 → 25”, then three rows of dots: platform, BI, business teams.*
+*On screen: On the left, the sentence. On the right, a business project manager’s request to the agent, then the answer on click. Then “No code. No Git. He converses.”*
 
-The result: in ten months, the number of people contributing to our data repo went from 4 to 25. **[click]** Four in the platform team. **[click]** Four in BI. **[click]** And all the others are business users. None of these twenty-five people codes by hand. Remember the village of analysts you supposedly need to make self-service work? Here it is. Except we didn’t hire it: it was already in the company.
+And now, a business user does it all, end to end. A business project manager, who knows SAP and works with logistics, simply wrote this to Claude. **[click]** And it’s done: the SAP data is in Snowflake, cleaned up following our conventions, and the dashboard is ready. In a single conversation. And at the end of the conversation, the platform was richer. **[click]** He didn’t write any code. He didn’t even read it. He didn’t type a single Git command: the agent takes care of it. He simply conversed, in VS Code or in Claude Desktop. The barrier to entry for contributing to a repo has dropped to almost zero.
+
+#### Slide 17 · From 4 to 25 contributors in ten months · `8:55`
+
+*On screen: “4 → 25”, then three rows of dots: platform, BI, business teams, with the five business functions as tags.*
+
+The result: in ten months, the number of people contributing to our data repo went from 4 to 25. **[click]** Four in the platform team. **[click]** Four in BI. **[click]** And all the others are business users at headquarters: business project managers, management control, finance, accounting, digital marketing. Analytical profiles, who had never written a line of code. None of these twenty-five people codes by hand. Remember the village of analysts you supposedly need to make self-service work? Here it is. Except we didn’t hire it: it was already in the company.
 
 ### A3 · Beyond the dashboard
 
-#### Slide 19 · More contributors means more ideas · `9:46`
+#### Slide 18 · More contributors means more ideas · `9:40`
 
 *On screen: Dark slide: the sentence alone.*
 
 And by multiplying the number of contributors, we don’t just save time. Ideas emerge that we had absolutely not anticipated. At first, we thought Streamlit would only be used to display charts on top of Snowflake. Business teams proved us wrong. I see two trends.
 
-#### Slide 20 · First trend: replacing SaaS tools · `10:08`
+#### Slide 19 · First trend: replacing SaaS tools · `10:01`
 
 *On screen: Two cards: geomarketing, then tax returns.*
 
 The first is replacing SaaS tools. In geomarketing, we paid for a rather rigid proprietary tool to visualise catchment and franchise areas on the map of France. The person in charge rebuilt the whole tool in Streamlit. It finally meets 100% of her needs, and we drop a costly license. **[click]** Same for the stores’ tax returns. Instead of re-entering them by hand every year, or paying a lot for OCR software, we have an automatic recognition app, with a human in the loop to validate. With exactly the same quality.
 
-#### Slide 21 · Second trend: elevating the back-ends · `10:50`
+#### Slide 20 · Second trend: elevating the back-ends · `10:43`
 
 *On screen: Yesterday: SAP → Excel → re-entry. Today: SAP ↔ Streamlit front-end ↔ business user. Then the closing line.*
 
@@ -187,19 +181,19 @@ The second trend is even more strategic: elevating our back-ends. We have no des
 
 ### B · Why it holds
 
-#### Slide 22 · Agenda: second part · `11:43`
+#### Slide 21 · Agenda: second part · `11:36`
 
 *On screen: The agenda again: card A is greyed out, card B is blue.*
 
 That’s what happened. Second part: why it all holds together.
 
-#### Slide 23 · “Great on paper. But…” · `11:50`
+#### Slide 22 · “Great on paper. But…” · `11:43`
 
 *On screen: Dark slide: the room’s objection. Then “And they are right”, and three consequences.*
 
 At this point, I know what half of the room is thinking. “Great on paper. But letting twenty or thirty business users code in the data platform is chaos, guaranteed.” **[click]** And you are right to fear it. Everywhere, non-technical teams have started vibe-coding. And often, it ended badly: code nobody maintains anymore, security risks, and for some companies, a rollback paid at a high price. That was exactly my fear. Here is how we avoid chaos.
 
-#### Slide 24 · An AI-ready platform, in six pillars · `12:26`
+#### Slide 23 · An AI-ready platform, in six pillars · `12:19`
 
 *On screen: A list of six rows, B1 to B6, under the two promises of an AI-ready platform: the agent has nothing to guess (B1 to B4), a correction is only made once (B5 and B6).*
 
@@ -207,7 +201,7 @@ Everyone talks about AI-ready data: ready to be consumed by an AI. We talk about
 
 ### B1 · A single repo
 
-#### Slide 25 · The whole platform lives in a single repo · `12:49`
+#### Slide 24 · The whole platform lives in a single repo · `12:42`
 
 *On screen: A large “Git mono-repo” frame holding the four blocks, then the line “one conversation, one pull request”.*
 
@@ -215,25 +209,25 @@ First pillar: the mono-repo. Our entire platform — ingestion, dbt transformati
 
 ### B2 · Boring contributions
 
-#### Slide 26 · Configuration on one side, plumbing on the other · `13:22`
+#### Slide 25 · Configuration on one side, plumbing on the other · `13:15`
 
 *On screen: Two cards: configuration (light), plumbing (dark). Then the bottom line.*
 
 Second pillar: making the code as simple, as dumb, as boring as possible. We radically separate two things. Configuration, which says what the business needs. And plumbing — deployment, security, monitoring — which is written once, by the platform team. You all know a tool that does this: dbt. You write a SQL model, and dbt handles incremental loading and execution order for you. Well, in our repo, we built everything that way. **[click]** And what a contribution cannot express, a reviewer doesn’t have to check.
 
-#### Slide 27 · A function: three lines of configuration · `14:01`
+#### Slide 26 · A function: three lines of configuration · `13:54`
 
 *On screen: The function’s YAML (timeout: 600) → “AWS Lambda”.*
 
 An example. To create a function, a contributor writes a Python script, under a decorator, and three lines of configuration: the schedule, the timeout, the memory. That’s it. Here, the timeout is ten minutes: the platform deploys the function as a Lambda.
 
-#### Slide 28 · A function: three lines of configuration (continued) · `14:21`
+#### Slide 27 · A function: three lines of configuration (continued) · `14:14`
 
 *On screen: Same slide: the timeout becomes 3600, the target becomes “ECS Fargate” (animated transition). Then the question to the room.*
 
 If the timeout goes beyond fifteen minutes, it deploys it as a Fargate task. Same script, same decorator. The contributor doesn’t even need to know. There is no “backend” field: what you can’t declare, you can’t declare wrong. **[click]** Ask yourself about your own platform: when someone adds a source or a job, how many lines of plumbing do they write?
 
-#### Slide 29 · One way to do each thing · `14:50`
+#### Slide 28 · One way to do each thing · `14:43`
 
 *On screen: Three identical cards, sources #28, #29 and #30, then the sentence.*
 
@@ -241,7 +235,7 @@ This boredom has a direct effect on AI. In a repo where every pipeline is writte
 
 ### B3 · Standard building blocks
 
-#### Slide 30 · In the apps, AI assembles building blocks · `15:21`
+#### Slide 29 · In the apps, AI assembles building blocks · `15:14`
 
 *On screen: On the left, an app made of blocks (cards, chart, table). On the right, two cards appearing.*
 
@@ -249,13 +243,13 @@ Third pillar, in the applications: standard building blocks. **[click]** The BI 
 
 ### B4 · A single definition
 
-#### Slide 31 · Three names for one concept · `16:00`
+#### Slide 30 · Three names for one concept · `15:53`
 
 *On screen: Three column names, three dbt models, three descriptions.*
 
 Fourth pillar: a single definition per concept. Look at what a typical dbt project produces: “email” in staging, “email_client” in the dimension, “customer_email” in the export. Three names, three descriptions, for one single concept. Which one is right? And which one will the agent copy into the fourth model?
 
-#### Slide 32 · One concept, one name, one definition · `16:23`
+#### Slide 31 · One concept, one name, one definition · `16:16`
 
 *On screen: Only one name is left (animated transition) with its definition. Then three figures: 1,800, 350, 0.*
 
@@ -263,7 +257,7 @@ In our platform, the rule is strict: a business concept has only one column name
 
 ### B5 · Review by agents
 
-#### Slide 33 · The machine checks before the reviewer · `16:53`
+#### Slide 32 · The machine checks before the reviewer · `16:46`
 
 *On screen: Four steps appearing one by one, then the final question.*
 
@@ -271,7 +265,7 @@ Fifth pillar: review by agents. Four of us cannot review twenty-five contributor
 
 ### B6 · A learning loop
 
-#### Slide 34 · Every review comment becomes a rule · `17:51`
+#### Slide 33 · Every review comment becomes a rule · `17:44`
 
 *On screen: A four-step loop, built click by click.*
 
@@ -279,37 +273,37 @@ Sixth pillar, to hold up over time: a learning loop. Our golden rule: every time
 
 ### C1 · Builders and consumers
 
-#### Slide 35 · Agenda: third part · `18:30`
+#### Slide 34 · Agenda: third part · `18:24`
 
 *On screen: The agenda one last time: cards A and B are greyed out, card C is blue.*
 
 Third and last part: what we take away from it.
 
-#### Slide 36 · Should everyone be in VS Code? · `18:37`
+#### Slide 35 · Should everyone be in VS Code? · `18:30`
 
 *On screen: Dark slide: the question, then the answer on click.*
 
 Does all this mean we should throw away classic conversational analytics, and put everyone in VS Code? **[click]** Absolutely not. The proof: we do both.
 
-#### Slide 37 · Two populations, two faces of AI · `18:51`
+#### Slide 36 · Two populations, two faces of AI · `18:44`
 
 *On screen: Two cards: at headquarters (they build), then in stores (they consume).*
 
 We need to distinguish two populations. At headquarters, analytical profiles use AI to build lasting assets, in the repo. **[click]** But an optician, in one of our stores, will never open a code editor. It would make no sense. They need to be served like a customer.
 
-#### Slide 38 · In stores, AI is consumed in two ways · `19:14`
+#### Slide 37 · In stores, AI is consumed in two ways · `19:07`
 
 *On screen: Two cards linked to a “Semantic layer” bar.*
 
 For stores, AI comes in two forms. First, specialised agents, embedded in their applications. For example, a store manager looks at the store’s financial statement, and talks it through with an agent that is an expert in optical retail finance: they compare themselves with similar stores, bring in their local context, and get recommendations. **[click]** Second, the same expertise is exposed through an MCP server and skills: stores can query their data from their own Claude or their own ChatGPT. **[click]** In both cases, the numbers come from the same semantic layer, and everyone sees only their own data.
 
-#### Slide 39 · We moved the boundary · `20:00`
+#### Slide 38 · We moved the boundary · `19:53`
 
 *On screen: Three columns (Platformers, Builders, Consumers) and two rows: who holds each role. The orange line (the boundary) steps to the left. Under the Optic 2000 row, the 25 contributors as dots. Then the closing line.*
 
 To sum up. In a data organisation, there are three roles: those who build the platform, those who build on top of it, and those who consume. In the usual model, the boundary runs between the data team, which builds, and business teams, which consume. **[click]** We moved that boundary. The platform team builds the frame. And among those who build on top of it, there are now more business users than data people. **[click]** Our conviction: put as many people as possible on the builders’ side. A central team will never hold all of the company’s knowledge. Business teams are the ones who know their data and their processes.
 
-#### Slide 40 · A trend bigger than our case · `20:52`
+#### Slide 39 · A trend bigger than our case · `20:45`
 
 *On screen: Three cards appearing one by one (product teams, marketing and GTM, every team), then the closing line.*
 
@@ -317,31 +311,31 @@ This isn’t specific to a company like ours. In product teams, a Linear ticket 
 
 ### C2 · The human shift
 
-#### Slide 41 · To conclude, two messages · `21:29`
+#### Slide 40 · To conclude, two messages · `21:22`
 
 *On screen: Dark slide: the sentence alone.*
 
 To conclude, I’d like to share two messages with you.
 
-#### Slide 42 · First message: start small, and iterate · `21:36`
+#### Slide 41 · First message: start small, and iterate · `21:29`
 
 *On screen: A four-step staircase, built click by click.*
 
 The first: start small, and iterate. Don’t open your Git repo to a hundred business users on Monday morning. We started with our BI team. **[click]** Then a project manager, on a low-stakes topic. **[click]** Nobody is born AI-ready: every pillar was built step by step, with the first successes, and the first failures. **[click]** And we ourselves are at the beginning of the story on some topics, like the SAP front-ends: the coming months are about turning the attempt into a success.
 
-#### Slide 43 · Second message: the key is human · `22:16`
+#### Slide 42 · Second message: the key is human · `22:10`
 
 *On screen: “1 in 4”, four dots, one of them blue. Then the card about the BI team.*
 
 The second: the key isn’t technology, it’s people. Of our four data engineers, one works full time onboarding and coaching business users. **[click]** And our BI team’s job is changing. Freed from ticketing and point-and-click, it is becoming proactive. Often, business teams don’t just need one more number: they need an outside view to rethink the way they work. And in our case, the job is huge: it’s on this platform that the BI team will help transform all those processes that are still manual.
 
-#### Slide 44 · The village of analysts already exists: it’s your business teams · `22:56`
+#### Slide 43 · The village of analysts already exists: it’s your business teams · `22:49`
 
 *On screen: Blue slide: the key sentence, then the question to take home.*
 
 People say you need a whole village of analysts to make self-service work. I believe that village already exists, in each of your companies: it’s your business teams. So keep conversational AI for those who consume. **[click]** But when you get back, ask yourself one question: in your company, who could become a builder tomorrow? Today, our data team no longer builds simple dashboards. It co-builds the operational transformation of the company.
 
-#### Slide 45 · Thank you · `23:30`
+#### Slide 44 · Thank you · `23:23`
 
 *On screen: Thank you, your contact details, the QR code to LinkedIn, the four articles.*
 
@@ -351,12 +345,12 @@ Thank you very much. Everything I told you is detailed in four articles, on the 
 
 In order of preference:
 
-1. **Slide 16, “It all starts with a small topic”**: can be skipped (saves 0:17). Then say “it all started with small side topics” when you reach slide 17.
-2. **Slides 27 and 28, the function example**: can be skipped together (saves 0:49). Pillar B2 still stands with slides 26 and 29.
-3. **Slide 20**: keep only one of the two examples.
-4. **Slide 8, the agenda**: go through it in one sentence. Slides 22 and 35 already take one sentence each.
+1. **Slide 14, “It all starts with a small topic”**: can be skipped (saves 0:17). Then say “it all started with small side topics” when you reach slide 15.
+2. **Slides 26 and 27, the function example**: can be skipped together (saves 0:49). Pillar B2 still stands with slides 25 and 28.
+3. **Slide 19**: keep only one of the two examples.
+4. **Slide 8, the agenda**: go through it in one sentence. Slides 21 and 34 already take one sentence each.
 
-Do not cut: slides 6 and 7 (the reversal), 18 (the village), 23 (the objection), 24 (the six pillars), 34 (the golden rule), 40 (a trend bigger than our case) and 44 (the message). Do not skip a whole pillar either: the list announces six.
+Do not cut: slides 6 and 7 (the reversal), 17 (the village), 22 (the objection), 23 (the six pillars), 33 (the golden rule), 39 (a trend bigger than our case) and 43 (the message). Do not skip a whole pillar either: the list announces six.
 
 ## Likely questions
 
@@ -374,4 +368,4 @@ Not yet: today, they read. That’s the next step, and it will need guardrails t
 
 **“Isn’t this only possible with a mono-repo?”**
 
-Our setup is specific: everything is in one repo, and that’s what lets an agent connect everything. You can start with the dbt repo, then bring the rest into it. And the trend goes beyond our case: see slide 40.
+Our setup is specific: everything is in one repo, and that’s what lets an agent connect everything. You can start with the dbt repo, then bring the rest into it. And the trend goes beyond our case: see slide 39.
