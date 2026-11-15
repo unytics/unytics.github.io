@@ -33,7 +33,7 @@ UI = {
     "prev": "Previous slide", "next": "Next slide", "notes": "Notes", "notes_aria": "Show speaker notes",
     "fullscreen": "Full screen", "slide": "Slide",
     "official_show": "Show the official title", "official_hide": "Remove the official title",
-    "hint": "&larr; &rarr; or click to advance &middot; N: speaker notes &middot; F: full screen",
+    "hint": "&larr; &rarr;, click or mouse wheel to navigate &middot; N: speaker notes &middot; F: full screen",
 }
 # --- end of language-specific settings ---
 
@@ -147,7 +147,8 @@ __SLIDES__
     renderNotes();
   }
   function next(){if(step<B[cur].length)show(cur,step+1,0);else if(cur<S.length-1)show(cur+1,0,1)}
-  function prev(){if(cur>0)show(cur-1,B[cur-1].length,-1);else show(0,0,0)}
+  // Going back undoes the builds one by one, then returns to the previous slide with all its builds shown.
+  function prev(){if(step>0)show(cur,step-1,0);else if(cur>0)show(cur-1,B[cur-1].length,-1)}
   function toggleNotes(){notes.classList.toggle('open')}
   function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
   addEventListener('keydown',function(e){
@@ -158,6 +159,19 @@ __SLIDES__
     else if(k==='n'||k==='N')toggleNotes();else if(k==='f'||k==='F')fs();
     hideHint();
   });
+  // Mouse wheel: down = next step, up = one step back.
+  // One step per wheel gesture: events less than 200 ms apart (a quick roll, trackpad inertia) count as one.
+  var wT=0,wA=0,wF=false;
+  addEventListener('wheel',function(e){
+    if(e.ctrlKey||e.metaKey)return;
+    if(notes.contains(e.target)&&notes.scrollHeight>notes.clientHeight)return;
+    e.preventDefault();
+    var d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(!d)return;
+    if(e.deltaMode===1)d*=40;else if(e.deltaMode===2)d*=800;
+    if(e.timeStamp-wT>200||d*wA<0){wA=0;wF=false}
+    wT=e.timeStamp;wA+=d;
+    if(!wF&&Math.abs(wA)>=20){wF=true;(wA>0?next:prev)();hideHint()}
+  },{passive:false});
   document.getElementById('stage').addEventListener('click',function(e){if(e.target.closest('a'))return;(e.clientX<innerWidth/4?prev:next)();hideHint()});
   document.getElementById('next').onclick=function(){next()};document.getElementById('prev').onclick=function(){prev()};
   var obtn=document.getElementById('obtn');if(!OPT.length)obtn.style.display='none';
