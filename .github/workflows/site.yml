@@ -59,7 +59,7 @@ jobs:
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
 
       # The preview: links written with the full address of a page of this site stay in the preview (links to
-      # /book-meeting/, /bigfunctions/... and the social tags keep unytics.io), and search engines are told not to index it
+      # /book-meeting/, /bigfunctions/... and the social tags keep unytics.io), search engines are told not to index it, and it has no sitemap
       - name: Prepare the preview
         if: github.event_name == 'pull_request'
         run: |
@@ -78,9 +78,11 @@ jobs:
               if changed != text:
                   page.write_text(changed, encoding="utf-8")
           PY
-          printf '/*\n  X-Robots-Tag: noindex\n' > _preview/_headers
-          printf 'User-agent: *\nDisallow: /\n' > _preview/robots.txt
-          rm -f _preview/CNAME
+          # Every response, pages, 404 and files alike, carries noindex. robots.txt lets crawlers in, so that they
+          # see it (a page blocked by robots.txt can still be indexed from a link), and names no sitemap
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > _preview/_headers
+          printf 'User-agent: *\nAllow: /\n' > _preview/robots.txt
+          rm -f _preview/CNAME _preview/sitemap.xml _preview/sitemap.xml.gz _preview/sitemap_index.xml
 
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request'
