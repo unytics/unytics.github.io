@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where Do the Numbers Come From? A Landscape of Charts in AI Assistants, and What We Had to Build | Unytics Blog</title>
+    <meta name="description" content="Claude, ChatGPT, Looker, Snowflake, Databricks, Metabase, MCP Apps: everyone now shows a chart in a conversation. The format no longer makes the difference; where the numbers come from does. Seven families of solutions, a decision grid, and the case none of them covered: thousands of readers without an account, inside the company's own application.">
+    <link rel="canonical" href="https://unytics.io/blog/panorama-graphiques-assistants-ia/">
+
+    <!-- Alternate Language Links -->
+    <link rel="alternate" hreflang="en" href="https://unytics.io/blog/panorama-graphiques-assistants-ia/">
+    <link rel="alternate" hreflang="fr" href="https://unytics.io/blog/fr/panorama-graphiques-assistants-ia/">
+    <link rel="alternate" hreflang="x-default" href="https://unytics.io/blog/panorama-graphiques-assistants-ia/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://unytics.io/blog/panorama-graphiques-assistants-ia/">
+    <meta property="og:title" content="Where Do the Numbers Come From? A Landscape of Charts in AI Assistants, and What We Had to Build | Unytics Blog">
+    <meta property="og:description" content="Claude, ChatGPT, Looker, Snowflake, Databricks, Metabase, MCP Apps: everyone now shows a chart in a conversation. The format no longer makes the difference; where the numbers come from does. Seven families of solutions, a decision grid, and the case none of them covered: thousands of readers without an account, inside the company's own application.">
+    <meta property="og:site_name" content="Unytics">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="fr_FR">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://unytics.io/blog/panorama-graphiques-assistants-ia/">
+    <meta name="twitter:title" content="Where Do the Numbers Come From? A Landscape of Charts in AI Assistants, and What We Had to Build | Unytics Blog">
+    <meta name="twitter:description" content="Claude, ChatGPT, Looker, Snowflake, Databricks, Metabase, MCP Apps: everyone now shows a chart in a conversation. The format no longer makes the difference; where the numbers come from does. Seven families of solutions, a decision grid, and the case none of them covered: thousands of readers without an account, inside the company's own application.">
+    <meta name="twitter:image" content="https://unytics.io/assets/unytics_social_image.png">
+
+    <!-- Open Graph Image -->
+    <meta property="og:image" content="https://unytics.io/assets/unytics_social_image.png">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+
+    <!-- Additional SEO -->
+    <meta name="author" content="Paul Marcombes">
+
+    <link rel="icon" href="/assets/favicon.ico">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-YHunZhK65WvaJpQXfwUD_.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+
+    
+</head>
+
+<body>
+    <a href="#content" class="skip-link">Skip to main content</a>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">Unytics</a>
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="fr">FR</button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">About Unytics</a></li>
+                <li><a href="https://unytics.io/book-meeting/" target="_blank" class="btn-primary">Free Data Call</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+        
+        <article class="blog-post">
+            <div class="container">
+                <div class="blog-post-topbar">
+                    <a href="/blog/" class="blog-back-link">&larr; Blog</a>
+                    <button class="btn-secondary newsletter-open-btn">Subscribe to Newsletter</button>
+                </div>
+                <div class="blog-post-header">
+                    <p class='blog-post-date'>2026-12-09</p>
+                    <h1>Where Do the Numbers Come From? A Landscape of Charts in AI Assistants, and What We Had to Build</h1>
+                </div>
+                <div class="blog-post-content">
+                    <p>Ask your AI assistant for a chart of your sales. Within seconds, you get a nice bar chart, with a line of commentary: "South-West sales are down 8%". Now ask yourself three questions.</p>
+<ul>
+<li><strong>Where does that −8% come from?</strong> From a query on your warehouse? From an export the model read, then copied into the chart's code? From a certified metric, or an improvised calculation?</li>
+<li><strong>Who was allowed to see it?</strong> You, the author of the conversation? Or also the colleague you are about to forward it to, who has no access to the South-West?</li>
+<li><strong>Will it still be true tomorrow?</strong> Will the chart update, while the commentary stays frozen at −8%?</li>
+</ul>
+<p>A year ago, we were still wondering whether an assistant could produce anything other than an image. That question is settled: in 2026, Claude, ChatGPT, warehouses, semantic layers and BI tools all show interactive charts in the conversation. <strong>The format has become a commodity. Where the numbers come from has not.</strong></p>
+<p>This article maps what exists, checked as of December 9, 2026: seven families of solutions, what they do with data and permissions, and the trends taking shape. I then give my decision grid — in most cases, you shouldn't build anything. Then I tell the story of the case where we did have to build something, and what it became: <a href="https://unytics.io/bi-components/">BI Components</a>, an open-source library.</p>
+<hr />
+<h2>The Five Questions to Ask Any Solution</h2>
+<p>Before comparing demos, I always ask the same five questions. They, not how pretty the charts are, are what separate the solutions.</p>
+<ol>
+<li><strong>Does the model see the data?</strong> If it does, it can comment on it — but the data goes to the model provider, and the model can copy it wrong.</li>
+<li><strong>Who enforces row-level permissions?</strong> The warehouse, with the identity of the person who asked the question? The person who shared the dashboard? A service account? Or the person looking at it?</li>
+<li><strong>Live or frozen?</strong> Does the chart rerun its query every time it is opened, or does it show a snapshot taken at the time of the answer?</li>
+<li><strong>Certified or improvised?</strong> Does the number come from an approved definition — a metric, a certified query — or from SQL the model just wrote?</li>
+<li><strong>Where can it be shown?</strong> Only in the assistant, for people who have an account there? Or in your own application, for thousands of readers who have no account anywhere else?</li>
+</ol>
+<hr />
+<h2>Seven Families of Solutions</h2>
+<h3>Family A — The Computed Chart: An Image or a File</h3>
+<p>This is the ancestor. The model writes Python, runs it in a sandbox, sees every row it loaded, and returns an image or a file. That's Claude's code execution, ChatGPT's data analysis.</p>
+<p>It's perfect for an analyst exploring a file. It is <strong>frozen</strong> as soon as it is returned, the permissions are those of whoever loaded the data, and nothing is certified. This mode is becoming the draft mode of all the others.</p>
+<h3>Family B — The Spec With the Data Inside</h3>
+<p>The model (or the platform's agent) writes SQL, runs it, then returns a chart specification that <strong>contains the rows</strong>. Looker and BigQuery's Conversational Analytics API returns a chart in Vega-Lite this way; <a href="https://docs.snowflake.com/user-guide/snowflake-cortex/snowflake-intelligence">Snowflake CoWork</a> (formerly Snowflake Intelligence) draws "most Vega-Lite chart types" on semantic views, and shares a conversation "as a snapshot". Generative UI catalogs like json-render, or a Vercel AI SDK component, work the same way: the values travel in the component's props. A2UI, Google's generative UI standard, which reached 1.0 on November 11, goes one step further: it binds data on the server side, so that "sensitive values never reach the model" — but it defines the envelope, not where the numbers come from.</p>
+<p>Permissions are properly enforced — by the warehouse, with the identity of whoever asks. But the answer is <strong>a snapshot</strong>, and if you want to show it elsewhere, you are showing someone else's numbers.</p>
+<h3>Family C — The Live Artifact With Stored Queries</h3>
+<p>This is the big novelty of the fall. The model explores, then delivers a page where <strong>every chart carries its own query</strong>, rerun when the page is opened.</p>
+<ul>
+<li><strong><a href="https://claude.com/changelog/claude-data-generally-available">Claude Data</a></strong>, generally available since November 10, 2026: each chart shows its query and the time of its last refresh, on Redshift, BigQuery, ClickHouse, Databricks, Snowflake or a connected app. Two beta features change the game: <strong>certified queries</strong>, approved by the data team and flagged with a badge, which can reuse definitions from dbt, Looker or Cube; and <strong>live sharing</strong>, where colleagues in the organization see the results, with the access of whoever shared, limited to the exact queries of the dashboard. Without live sharing, everyone reloads the data with their own connections.</li>
+<li><strong>The <a href="https://openai.com/index/put-data-to-work/">ChatGPT Work Data agent</a></strong>, announced on September 10, 2026, builds interactive, refreshable dashboards on Snowflake, Databricks, BigQuery, Redshift, ClickHouse or MongoDB. Queries enforce "the existing permissions of the connected account, including table, row and column restrictions". But for a dashboard published as a site, <a href="https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex">OpenAI's help center</a> warns: "the data used in the analysis is copied into the published site". I found no certification mechanism described.</li>
+</ul>
+<p>It's live, often governed, and very well done. But <strong>it lives in the assistant</strong>, for people who have an account there.</p>
+<h3>Family D — The Reference to an Already-Executed Result</h3>
+<p>A finer variant: the agent runs a query, sees the result, gives it a name, and the view draws that name instead of copying the numbers. The open-source tool nao works this way: its agent runs the SQL, sees the rows, names the result (<code>query_f0ac20cd</code>), and its <em>stories</em> draw that result. The commentary and the chart talk about exactly the same numbers.</p>
+<p>The result is executed by the server, often on behalf of the <em>story</em>'s owner; it is frozen by default and can be replayed. It is shown wherever the tool stores its results.</p>
+<h3>Family E — The Semantic Question, Answered by an Engine</h3>
+<p>Here, the model writes <strong>neither SQL nor data</strong>: it writes a question with names. "Revenue, by region, compared with last year." A metrics engine answers it, with its own definitions and with the identity of the person looking. That's the <code>query_metrics</code> of dbt's MCP server (MetricFlow compiles the SQL), Cube's Semantic SQL, Looker's LookML.</p>
+<p>The model sees nothing, unless it asks. The number is the engine's, every time it is shown. And the same text can be shown to a thousand people: each sees their own scope.</p>
+<h3>Family F — The Vendor's Widget, Inside the Assistant</h3>
+<p><a href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/">MCP Apps</a>, an official extension of the MCP protocol since January 26, 2026, lets a server show its own interface in an isolated iframe in the conversation: in Claude, ChatGPT, VS Code, Goose, and since version 0.13 in Open WebUI, the open-source chat you host yourself. Vendors have all rushed in. <a href="https://www.metabase.com/docs/latest/ai/mcp">Metabase</a> shows interactive charts in Claude, ChatGPT, Cursor and VS Code, enforcing "Metabase's data and collection permissions on every tool call". Databricks has its <a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">Genie One MCP App</a> (in beta since July), Hex, Evidence, Cube and others have theirs.</p>
+<p>Permissions are the vendor's, with the reader's OAuth identity. So you need <strong>two accounts</strong>: one on the assistant, one with the vendor.</p>
+<h3>Family G — The Platform's BI Agent, Embedded in Your Application</h3>
+<p>Finally, platforms are opening their agent and their dashboards to your own applications.</p>
+<ul>
+<li><strong>Looker</strong>: Conversational Analytics agents <a href="https://cloud.google.com/blog/products/business-intelligence/looker-updates-for-agentic-bi-at-next26">integrate into your applications</a>, generally available since Next '26 (April 22, 2026).</li>
+<li><strong>Databricks</strong>: an AI/BI dashboard can be <a href="https://docs.databricks.com/aws/en/dashboards/share/embedding/external-embed">shown to external users</a> without a Databricks account. Your server authenticates as a <em>service principal</em>, gets a per-reader token carrying an <code>external_value</code>, and queries filter with <code>__aibi_external_value</code>. Since December 3, the host application can even read the reader's selections.</li>
+<li><strong>Cube</strong> offers <a href="https://cube.dev/blog/announcing-embedded-agentic-analytics">chat and dashboard iframes, or a Chat API</a>, with access policies defined in the semantic layer.</li>
+<li><strong>Microsoft</strong> answers questions on Power BI models directly <a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/microsoft-365-copilot-overview">in Microsoft 365 Copilot Chat</a>, generally available, with the semantic model's row-level and object-level security — and numbers "from the model's last refresh".</li>
+</ul>
+<p>It's live, governed, and finally outside the assistant. On one condition: <strong>that your data, your semantics and your permissions live on that platform</strong>, and that you accept its pricing.</p>
+<h3>The Table</h3>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Examples</th>
+<th>Model sees the data</th>
+<th>Who enforces permissions</th>
+<th>Live or frozen</th>
+<th>Certified</th>
+<th>Where to show it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Image or file</strong></td>
+<td>Claude code execution, ChatGPT data analysis</td>
+<td>Yes, all of it</td>
+<td>Whoever loaded the data</td>
+<td>Frozen</td>
+<td>No</td>
+<td>The chat, a file</td>
+</tr>
+<tr>
+<td><strong>B. Spec with data</strong></td>
+<td>Looker and BigQuery CA, Snowflake CoWork, json-render</td>
+<td>Yes</td>
+<td>The warehouse, requester's identity</td>
+<td>Frozen</td>
+<td>Upstream (semantic layer)</td>
+<td>The platform's chat</td>
+</tr>
+<tr>
+<td><strong>C. Live artifact</strong></td>
+<td>Claude Data, ChatGPT Data agent</td>
+<td>Yes, while building</td>
+<td>The source, reader's or sharer's identity</td>
+<td>Live (ChatGPT: frozen once published)</td>
+<td>Certified queries in Claude</td>
+<td><strong>In the assistant</strong>, accounts required</td>
+</tr>
+<tr>
+<td><strong>D. Reference to a result</strong></td>
+<td>nao</td>
+<td>Yes</td>
+<td>The server, often on the owner's behalf</td>
+<td>Frozen, replayable</td>
+<td>Possible</td>
+<td>The tool that stores the result</td>
+</tr>
+<tr>
+<td><strong>E. Semantic question</strong></td>
+<td>dbt <code>query_metrics</code>, Cube, LookML</td>
+<td>No, unless it asks</td>
+<td><strong>The engine, reader's identity</strong></td>
+<td>Live</td>
+<td>The engine's</td>
+<td>Wherever the component runs</td>
+</tr>
+<tr>
+<td><strong>F. Vendor widget</strong></td>
+<td>Metabase, Hex, Genie One MCP App</td>
+<td>Depends on the tool</td>
+<td>The vendor, reader's OAuth</td>
+<td>Live</td>
+<td>The vendor's</td>
+<td><strong>In the assistant</strong>, two accounts</td>
+</tr>
+<tr>
+<td><strong>G. Embedded platform agent</strong></td>
+<td>Looker, Databricks, Cube, Power BI</td>
+<td>Yes</td>
+<td>The platform: embedded user or service account</td>
+<td>Live</td>
+<td>The platform's semantic layer</td>
+<td><strong>Your app</strong>, within the platform's ecosystem</td>
+</tr>
+</tbody>
+</table>
+<p>Two axes are enough to read this table: <strong>where the truth of the number lives</strong> — in the message, in a stored query, in an engine queried every time it is shown — and <strong>which identity the answer is for</strong> — the requester, the sharer, a service account, or the person looking.</p>
+<hr />
+<h2>Four Trends</h2>
+<h3>1. The Chart Has Become a Live Artifact</h3>
+<p>In a single quarter, Claude, ChatGPT, Databricks (Genie Code writes AI/BI dashboards, generally available since July 23) and Snowflake converged: the model explores and sees the numbers, then delivers a page where every chart carries its query, refreshed, versioned, shareable. The image has become the draft mode.</p>
+<h3>2. Governance Goes Through Certified Queries and a Semantic Layer Exposed over MCP</h3>
+<p>Claude's certified queries, Snowflake's semantic views, Databricks' <em>metric views</em>, dbt's MCP server, LookML: the semantic layer is no longer optional, it's <strong>what the agent calls</strong>. The hot question is no longer "does the model write good SQL?", but "which query was approved, by whom, with which parameters?".</p>
+<h3>3. Showing a Chart in the Assistant Is a Commodity</h3>
+<p>MCP Apps made the isolated iframe the common format of Claude, ChatGPT and the others. Every BI vendor ships its widget there, or will in the coming months. If your pitch is "our chart shows up in Claude", it's no longer a pitch.</p>
+<h3>4. Reader Permissions Are Becoming the Real Differentiator</h3>
+<p>Two models coexist. <strong>The reader's identity</strong>: everyone signs in, with OAuth, and the source enforces their permissions — Metabase, Power BI, Snowflake, Claude's artifacts by default. It requires one account per reader. <strong>The sharer's or a service account's identity, with bounded parameters</strong>: Claude's live sharing, Databricks' <code>external_value</code>, signed iframes. It moves security to an allowlist of queries and values.</p>
+<p>None of these platforms serves readers <strong>who have no account with them</strong>, with <strong>permissions carried by your own application</strong>, without handing it a signed token or a service account.</p>
+<hr />
+<h2>Before Building Anything: My Decision Grid</h2>
+<p>I'll say it plainly, because it's what I advise on engagements: <strong>in most cases, you shouldn't build anything.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Your situation</th>
+<th>What I would do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your readers are internal employees who already have Claude or ChatGPT at work</td>
+<td>Claude Data, or the ChatGPT Work Data agent. Invest in <strong>certified queries</strong> and in a semantic layer exposed over MCP (dbt, Cube, Looker)</td>
+</tr>
+<tr>
+<td>All your data and semantics are on a single platform</td>
+<td>Its agent and its embedding: Genie and external dashboards at Databricks, Looker, Snowflake CoWork, Power BI and Copilot at Microsoft</td>
+</tr>
+<tr>
+<td>You already have a BI tool your readers like</td>
+<td>Its MCP server and its widget (Metabase, Hex…): your readers keep their permissions, the assistant gains your dashboards</td>
+</tr>
+<tr>
+<td>An analyst explores a file, once</td>
+<td>Let the model draw (family A). It's the simplest, and it's just fine</td>
+</tr>
+<tr>
+<td>Thousands of readers without an account, in your own application, on an in-house engine or several engines</td>
+<td>Here, platforms are no longer enough. That's the case that follows</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>The Case No Solution Covered</h2>
+<p>This year, I worked with <strong>a large retail network</strong>. On paper, the need was ordinary: add a conversational interface to the application its teams use every day. In practice, each constraint ruled out a family.</p>
+<ul>
+<li><strong>Thousands of readers, without an account.</strong> Store and branch managers, network coordinators, headquarters. None of them has an account on the warehouse, none on a BI tool, none on Claude or ChatGPT. Families C and F are out: they require an account on the assistant, sometimes two.</li>
+<li><strong>Inside the company's application.</strong> Dashboards had to live in the portal readers already open, next to their other tools — not in a separate conversation.</li>
+<li><strong>Permissions carried by the application's session.</strong> A store manager only sees their store, a regional director their region. These permissions already exist, in the application. Copying them into a vendor, as user attributes or service tokens, means creating a second source of truth, and therefore a source of drift and leaks.</li>
+<li><strong>An in-house engine, on several engines.</strong> The company has its own metrics engine, with its calendar and its comparable periods, which sends some queries to a warehouse and others to an embedded analytical database. No platform takes it over without migrating everything onto it: family G is out.</li>
+<li><strong>Data that doesn't go to the model provider.</strong> For a good share of the numbers, the rule was clear: they don't leave the company. Families A, B and D, where the model reads every row, are out — or else only with a model hosted inside the company's perimeter.</li>
+<li><strong>Per-seat pricing was impossible.</strong> Do the math with a modest assumption: 3,000 readers at €20 per month is €720,000 per year to show numbers the company already owns.</li>
+</ul>
+<p>That left family E — an engine that answers a question — but no product delivered it <strong>inside your own application</strong>, with a model that writes the dashboards and a sandbox for what it writes. So we built that piece. Then we released it as open source.</p>
+<hr />
+<h2>BI Components: AI Writes Questions, Not Numbers</h2>
+<p><a href="https://github.com/unytics/bi-components">BI Components</a> is a library of HTML tags for dashboards: <code>&lt;score-card&gt;</code>, <code>&lt;bar-chart&gt;</code>, <code>&lt;data-table&gt;</code> and about twenty others. Its principle fits in one sentence: <strong>AI should write questions, not numbers.</strong></p>
+<h3>A Tag Asks a Question, Your Engine Answers It</h3>
+<pre><code class="language-html">&lt;score-card measure=&quot;revenue&quot; compare=&quot;year&quot;&gt;&lt;/score-card&gt;
+&lt;bar-chart measure=&quot;revenue&quot; by=&quot;region&quot; sort-by=&quot;revenue&quot;&gt;&lt;/bar-chart&gt;
+&lt;line-chart measure=&quot;average_basket&quot; time=&quot;month&quot; breakdown-by=&quot;channel&quot;&gt;&lt;/line-chart&gt;
+</code></pre>
+<p>This dashboard contains neither SQL nor data: only names. What <code>revenue</code> means, how a comparable period is computed, which database runs the query and what this reader is allowed to see all stay in your engine. It receives names and values ("revenue, by region, compared with last year"), writes its own SQL, and answers.</p>
+<p>The engine is yours: an endpoint, a <a href="https://unytics.io/bi-components/guides/query-engine/">documented contract</a>. There are connectors for Cube, the dbt Semantic Layer and Supabase. No engine yet? A measures file next to a CSV or a Parquet file is enough, queried in the browser by DuckDB-WASM; the tags will move to your engine later without changing.</p>
+<p>The same text can be shown to a thousand store managers: <strong>each sees their own store</strong>, because it's the engine that enforces, on every query, the permissions of the application's session.</p>
+<h3>What the Model Writes Runs in a Sandbox</h3>
+<p>A dashboard written by a model is code written by a stranger and run at someone else's place. So it runs in an isolated iframe, <a href="https://unytics.io/bi-components/guides/security/">with no network</a>: it can read neither the application, nor its cookies, nor its tokens, nor send anything outside. It can only <em>ask</em> the page for data, and the page checks each query before passing it on to the engine. A validator rereads what the model wrote before it is shown, and sends its errors back to the model, which fixes them in one turn. The browser's checks are a first line; <strong>the boundary is your engine.</strong></p>
+<h3>The Agent Reads the Numbers, Then Draws Them</h3>
+<p>A model that hasn't seen the data can't say "the store is losing 8% in home goods, especially on Saturdays". Nor can it choose the right chart after seeing the shape of the numbers. A dashboard without analysis is a display; what readers ask for is a conversation about their numbers.</p>
+<p>So BI Components does both, in this order:</p>
+<ol>
+<li><strong>The agent asks the engine</strong>, through a tool (<code>query_data</code>), with a query from the contract: named measures, or a named query. The server runs it <strong>with the permissions of the person in the conversation</strong>, through the same path as the tags. Never with a service account.</li>
+<li><strong>The agent receives a bounded result</strong> — a few hundred rows at most, or a summary (totals, extremes) when the result is larger — with an <strong>identifier signed</strong> by the server and tied to the permission scope that produced it.</li>
+<li><strong>The agent analyzes and comments on</strong> the numbers it saw.</li>
+<li><strong>It draws components that refer to that result by its identifier</strong>, instead of copying the values:</li>
+</ol>
+<pre><code class="language-html">&lt;p&gt;The South-West is down 8% year over year, especially in home goods.&lt;/p&gt;
+&lt;bar-chart query=&quot;q_7f3a2c&quot; frozen&gt;&lt;/bar-chart&gt;
+</code></pre>
+<p>The commentary and the chart talk about the same numbers, since they come from the same result. No value went through the model's text: it has nothing to copy, so nothing to copy wrong.</p>
+<h3>Live, or Frozen and Dated</h3>
+<p>A commentary is written at a given moment; a live chart changes. If you don't choose, the answer contradicts itself the next day. So every component that refers to a result can be replayed in two ways:</p>
+<ul>
+<li><strong>frozen</strong> (<code>frozen</code>): it shows the stored result, with its date — "numbers as of December 9, 10 a.m.". The commentary and the chart say the same thing. A "Refresh" button switches back to live;</li>
+<li><strong>live</strong>: it reruns the stored query with the permissions of the person looking, and the page's filters apply.</li>
+</ul>
+<p>A frozen result is only shown to someone with the same permission scope. Forward the answer to a colleague from another region: their chart is replayed live, with their own permissions. It's the main trap of sharing, and it's closed by design.</p>
+<h3>Named Queries, Aligned With Certified Queries</h3>
+<p>BI Components' named queries take the shape that Claude's certified queries have proven: an exact call, parameters bounded by rules (allowed values, patterns, minimum and maximum), a description and hints for the agent. A chart answered by a certified query carries a <strong>"Certified"</strong> badge; a view the model wrote itself, for a question the measures don't cover, carries an <strong>"Exploratory"</strong> badge. The two are never confused on screen: a second revenue figure, computed differently and shown next to the certified one, does more damage than an intrusion attempt.</p>
+<h3>In Your Application, in Open WebUI, in Assistants</h3>
+<p>The same tags run everywhere, with a single script and no build step:</p>
+<ul>
+<li><strong>in your application</strong>: a page, a portal, React, Vue, Streamlit, your documentation;</li>
+<li><strong>in Open WebUI</strong>, the open-source chat you host, with the model of your choice — including a model running on your own infrastructure, so the numbers don't leave the company;</li>
+<li><strong>in Claude and ChatGPT</strong>, through MCP Apps, with each session user's permissions.</li>
+</ul>
+<p>It's all open source, under the MIT license, with no per-reader cost.</p>
+<hr />
+<h2>What BI Components Doesn't Do</h2>
+<ul>
+<li><strong>It's not a BI tool.</strong> No dashboard editor, no scheduling, no user accounts. It puts dashboards in the applications you already have; it doesn't replace them.</li>
+<li><strong>It doesn't replace your engine.</strong> You need one — your semantic layer, dbt, Cube, or at the very least a measures file. And it's the engine, not the library, that guarantees permissions: an engine that doesn't enforce the session's scope lets everything through.</li>
+<li><strong>When the agent reads the numbers, they go to the model provider.</strong> Bounded aggregates, never detail rows without your consent, but they do go. That's why reading is disabled until your engine declares it, and why I recommend it first with a model hosted inside your perimeter.</li>
+<li><strong>It adds latency.</strong> Each read is a call to the engine and extra tokens. In a store, a twenty-second answer no longer gets used.</li>
+<li><strong>For internal users who already have Claude, Claude Data does better</strong>, with nothing to install. BI Components only makes sense in the last row of the grid.</li>
+<li><strong>It's young.</strong> One production deployment, the retail network's. I'd rather say so than hide it.</li>
+</ul>
+<hr />
+<h2>What It Costs</h2>
+<ul>
+<li><strong>Writing an engine, or exposing one.</strong> If your metrics live in scattered queries, you first have to bring them together. That's the real work, and it's useful well beyond dashboards: it's the same engine your agent will call.</li>
+<li><strong>Writing permissions once, in the right place.</strong> The engine must enforce the session's scope on every query, and deny by default. It's more demanding than a checkbox in a BI tool — but it's the only place they are written.</li>
+<li><strong>Keeping the vocabulary short.</strong> A model writes a small language well. Every tag or attribute added "for this one case" makes the grammar harder for it. The discipline is saying no.</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li><strong>The format no longer makes the difference.</strong> Claude, ChatGPT, warehouses and BI vendors all show an interactive chart in the conversation. Don't choose a solution on its demo.</li>
+<li><strong>Ask the five questions</strong>: does the model see the data, who enforces permissions, live or frozen, certified or improvised, where can it be shown.</li>
+<li><strong>In most cases, don't build anything.</strong> Internal readers on an enterprise assistant: certified queries and a semantic layer over MCP. A single platform: its agent and its embedding.</li>
+<li><strong>The case that remains is narrow, but real</strong>: thousands of readers without an account, in your application, on your engine, with your session's permissions. For it, AI should write questions, not numbers — and when it must read the numbers, it reads them through the engine, with the reader's permissions, then refers to them by an identifier.</li>
+</ul>
+<p>Ask yourself the question about your own assistant: <strong>the last number it showed, who wrote it — your engine, or the model?</strong></p>
+<hr />
+<p><em>Sources, accessed on December 9, 2026:</em></p>
+<ul>
+<li><em>Claude Data: <a href="https://claude.com/changelog/claude-data-generally-available">general availability announcement</a> (November 10, 2026) and <a href="https://support.claude.com/en/articles/17454700-get-started-with-claude-data">help article "Get started with Claude Data"</a>.</em></li>
+<li><em>ChatGPT: <a href="https://openai.com/index/put-data-to-work/">"Now everyone can put data to work"</a> (September 10, 2026) and <a href="https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex">Data plugin help article</a>.</em></li>
+<li><em>MCP Apps: <a href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/">January 26, 2026 announcement</a>; Open WebUI: <a href="https://github.com/open-webui/open-webui/releases">0.13.0 release notes</a>.</em></li>
+<li><em>Google: <a href="https://cloud.google.com/blog/products/business-intelligence/looker-updates-for-agentic-bi-at-next26">Looker at Next '26</a> (April 22, 2026) and <a href="https://docs.cloud.google.com/gemini/data-agents/conversational-analytics-api/render-visualization">Vega-Lite rendering in the Conversational Analytics API</a>.</em></li>
+<li><em>Snowflake: <a href="https://docs.snowflake.com/user-guide/snowflake-cortex/snowflake-intelligence">Snowflake CoWork documentation</a>.</em></li>
+<li><em>Databricks: <a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">AI/BI 2026 release notes</a> and <a href="https://docs.databricks.com/aws/en/dashboards/share/embedding/external-embed">dashboards for external users</a>.</em></li>
+<li><em>Microsoft: <a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/microsoft-365-copilot-overview">Fabric IQ in Microsoft 365 Copilot Chat</a>.</em></li>
+<li><em>Metabase: <a href="https://www.metabase.com/docs/latest/ai/mcp">MCP server</a>; Cube: <a href="https://cube.dev/blog/announcing-embedded-agentic-analytics">embedded agentic analytics</a>; A2UI: <a href="https://developers.googleblog.com/en/a2ui-10-build-delightful-fast-reliable-agentic-experiences/">1.0 announcement</a> (November 11, 2026).</em></li>
+<li><em>BI Components: <a href="https://unytics.io/bi-components/">documentation</a>, <a href="https://unytics.io/bi-components/guides/security/">security model</a> and <a href="https://github.com/unytics/bi-components">source code</a>.</em></li>
+</ul>
+<hr />
+<p><em>Need to put reliable numbers in front of thousands of readers, with or without AI, and not sure which family to choose? <a href="https://unytics.io/book-meeting/">Let's talk about it in a 30-minute data chat</a>.</em></p>
+                </div>
+                <button class="btn-secondary newsletter-open-btn">Subscribe to Newsletter</button>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="/#pain-points">Pitfalls</a>
+                    <a href="/#services">Solutions</a>
+                    <a href="/#data-applications">Case Studies</a>
+                    <a href="/#about">Offers</a>
+                    <a href="/blog/">Blog</a>
+                </div>
+                <div class="footer-contact">
+                    <a href="#" class="copy-email" data-email="contact@unytics.io">contact@unytics.io</a>
+                    <a href="https://www.linkedin.com/in/paul-marcombes" target="_blank" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/unytics" target="_blank" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <p class="footer-copyright">&copy; 2026 Unytics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Email copied to clipboard!</div>
+
+    <!-- Newsletter Modal -->
+    <div id="newsletter-modal" class="newsletter-modal">
+        <div class="newsletter-modal-content">
+            <button class="newsletter-modal-close" aria-label="Close">&times;</button>
+            <iframe src="https://cdn.forms-content.sg-form.com/aebe3f17-38d0-11f1-b0e1-1649d933d8bb" title="Subscribe to Newsletter" scrolling="no"></iframe>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

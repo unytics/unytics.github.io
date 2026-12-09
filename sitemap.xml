@@ -30,6 +30,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://unytics.io/blog/"/>
   </url>
   <url>
+    <loc>https://unytics.io/blog/panorama-graphiques-assistants-ia/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unytics.io/blog/panorama-graphiques-assistants-ia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://unytics.io/blog/fr/panorama-graphiques-assistants-ia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unytics.io/blog/panorama-graphiques-assistants-ia/"/>
+  </url>
+  <url>
+    <loc>https://unytics.io/blog/fr/panorama-graphiques-assistants-ia/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unytics.io/blog/panorama-graphiques-assistants-ia/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://unytics.io/blog/fr/panorama-graphiques-assistants-ia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unytics.io/blog/panorama-graphiques-assistants-ia/"/>
+  </url>
+  <url>
     <loc>https://unytics.io/blog/self-service-analytics-builders/</loc>
     <lastmod>2026-11-16</lastmod>
     <priority>0.7</priority>
