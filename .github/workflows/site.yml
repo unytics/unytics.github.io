@@ -59,7 +59,7 @@ jobs:
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
 
       # The preview: links written with the full address of a page of this site stay in the preview (links to
-      # /book-meeting/, /bigfunctions/... and the social tags keep unytics.io), search engines are told not to index it, and it has no sitemap
+      # /book-meeting/, /bigfunctions/..., canonical, hreflang and social tags keep unytics.io), search engines are told not to index it, and it has no sitemap
       - name: Prepare the preview
         if: github.event_name == 'pull_request'
         run: |
@@ -72,9 +72,12 @@ jobs:
           def local(match):
               first = match.group(2).split("/")[0].split("#")[0].split("?")[0]
               return f'href="/{match.group(2)}"' if first == "" or first in own else match.group(0)
+          # Links only (<a>): canonical and hreflang (<link>) keep unytics.io, the reference of every page
+          def link(tag):
+              return re.sub(r'href="https://unytics\.io(/)([^"]*)"', local, tag.group(0))
           for page in site.rglob("*.html"):
               text = page.read_text(encoding="utf-8")
-              changed = re.sub(r'href="https://unytics\.io(/)([^"]*)"', local, text)
+              changed = re.sub(r"<a\s[^>]*>", link, text)
               if changed != text:
                   page.write_text(changed, encoding="utf-8")
           PY
