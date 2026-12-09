@@ -458,7 +458,7 @@ def build_sitemap(posts: list[dict]) -> None:
     print(f"  {gz_path.relative_to(ROOT)}")
 
     # Stamp our entry in sitemap_index.xml with the latest post date,
-    # leaving the other sitemaps (bigfunctions, static_bi) untouched
+    # leaving the other sitemaps (bigfunctions, bi-components) untouched
     latest = max((p.get("date", "") for p in posts), default="")
     if latest:
         index_path = ROOT / "sitemap_index.xml"
