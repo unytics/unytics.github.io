@@ -177,17 +177,22 @@ A model that hasn't seen the data can't say "the store is losing 8% in home good
 
 So BI Components does both, in this order:
 
-1. **The agent asks the engine**, through a tool (`query_data`), with a query from the contract: named measures, or a named query. The server runs it **with the permissions of the person in the conversation**, through the same path as the tags. Never with a service account.
-2. **The agent receives a bounded result** — a few hundred rows at most, or a summary (totals, extremes) when the result is larger — with an **identifier signed** by the server and tied to the permission scope that produced it.
+1. **The agent writes its SQL and calls a tool**, `query_data`, describing once the columns it created: a label, and a format from a short list (`eur`, `pct`, `int`, `dec`, a currency; `pct` is a fraction, 0.08 shows as "8%").
+2. **The server checks the SQL, registers and signs it**, then runs it **with the permissions of the person in the conversation**, through the same path as the tags. Never with a service account. It returns a **signed identifier**, tied to the permission scope, the result's schema and bounded rows — a few hundred at most, or a summary.
 3. **The agent analyzes and comments on** the numbers it saw.
-4. **It draws components that refer to that result by its identifier**, instead of copying the values:
+4. **It draws components that refer to that result by its identifier**, instead of copying the values. The dashboard contains no SQL: `by` and `measure` name columns of the result.
 
-```html
-<p>The South-West is down 8% year over year, especially in home goods.</p>
-<bar-chart query="q_7f3a2c" frozen></bar-chart>
+```json
+{ "sql": "select region, avg(basket) / avg(basket_last_year) - 1 as basket_change from sales group by region",
+  "columns": { "basket_change": { "label": "Basket change year over year", "format": "pct" } } }
 ```
 
-The commentary and the chart talk about the same numbers, since they come from the same result. No value went through the model's text: it has nothing to copy, so nothing to copy wrong.
+```html
+<p>The South-West's average basket is down 8% year over year, especially in home goods.</p>
+<bar-chart query="q_7f3a2c" by="region" measure="basket_change" frozen></bar-chart>
+```
+
+The commentary and the chart talk about the same numbers, since they come from the same result. The tag carries no values: the model has nothing to copy, so nothing to copy wrong. The chart carries an **"Exploratory"** badge; a certified query, called by its name and parameters instead of SQL, would carry **"Certified"**.
 
 ### Live, or Frozen and Dated
 

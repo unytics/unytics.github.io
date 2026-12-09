@@ -292,15 +292,18 @@
 <p>A model that hasn't seen the data can't say "the store is losing 8% in home goods, especially on Saturdays". Nor can it choose the right chart after seeing the shape of the numbers. A dashboard without analysis is a display; what readers ask for is a conversation about their numbers.</p>
 <p>So BI Components does both, in this order:</p>
 <ol>
-<li><strong>The agent asks the engine</strong>, through a tool (<code>query_data</code>), with a query from the contract: named measures, or a named query. The server runs it <strong>with the permissions of the person in the conversation</strong>, through the same path as the tags. Never with a service account.</li>
-<li><strong>The agent receives a bounded result</strong> — a few hundred rows at most, or a summary (totals, extremes) when the result is larger — with an <strong>identifier signed</strong> by the server and tied to the permission scope that produced it.</li>
+<li><strong>The agent writes its SQL and calls a tool</strong>, <code>query_data</code>, describing once the columns it created: a label, and a format from a short list (<code>eur</code>, <code>pct</code>, <code>int</code>, <code>dec</code>, a currency; <code>pct</code> is a fraction, 0.08 shows as "8%").</li>
+<li><strong>The server checks the SQL, registers and signs it</strong>, then runs it <strong>with the permissions of the person in the conversation</strong>, through the same path as the tags. Never with a service account. It returns a <strong>signed identifier</strong>, tied to the permission scope, the result's schema and bounded rows — a few hundred at most, or a summary.</li>
 <li><strong>The agent analyzes and comments on</strong> the numbers it saw.</li>
-<li><strong>It draws components that refer to that result by its identifier</strong>, instead of copying the values:</li>
+<li><strong>It draws components that refer to that result by its identifier</strong>, instead of copying the values. The dashboard contains no SQL: <code>by</code> and <code>measure</code> name columns of the result.</li>
 </ol>
-<pre><code class="language-html">&lt;p&gt;The South-West is down 8% year over year, especially in home goods.&lt;/p&gt;
-&lt;bar-chart query=&quot;q_7f3a2c&quot; frozen&gt;&lt;/bar-chart&gt;
+<pre><code class="language-json">{ &quot;sql&quot;: &quot;select region, avg(basket) / avg(basket_last_year) - 1 as basket_change from sales group by region&quot;,
+  &quot;columns&quot;: { &quot;basket_change&quot;: { &quot;label&quot;: &quot;Basket change year over year&quot;, &quot;format&quot;: &quot;pct&quot; } } }
 </code></pre>
-<p>The commentary and the chart talk about the same numbers, since they come from the same result. No value went through the model's text: it has nothing to copy, so nothing to copy wrong.</p>
+<pre><code class="language-html">&lt;p&gt;The South-West's average basket is down 8% year over year, especially in home goods.&lt;/p&gt;
+&lt;bar-chart query=&quot;q_7f3a2c&quot; by=&quot;region&quot; measure=&quot;basket_change&quot; frozen&gt;&lt;/bar-chart&gt;
+</code></pre>
+<p>The commentary and the chart talk about the same numbers, since they come from the same result. The tag carries no values: the model has nothing to copy, so nothing to copy wrong. The chart carries an <strong>"Exploratory"</strong> badge; a certified query, called by its name and parameters instead of SQL, would carry <strong>"Certified"</strong>.</p>
 <h3>Live, or Frozen and Dated</h3>
 <p>A commentary is written at a given moment; a live chart changes. If you don't choose, the answer contradicts itself the next day. So every component that refers to a result can be replayed in two ways:</p>
 <ul>

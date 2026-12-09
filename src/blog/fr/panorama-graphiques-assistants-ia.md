@@ -177,17 +177,22 @@ Un modèle qui n'a pas vu les données ne peut pas dire « le magasin perd 8 % s
 
 BI Components fait donc les deux, dans cet ordre :
 
-1. **L'agent demande au moteur**, par un outil (`query_data`), avec une requête du contrat : des mesures nommées, ou une requête nommée. Le serveur l'exécute **avec les droits de la personne qui converse**, par le même chemin que les balises. Jamais avec un compte de service.
-2. **L'agent reçoit un résultat borné** — quelques centaines de lignes au plus, ou un résumé (totaux, extrêmes) quand le résultat est plus grand — avec un **identifiant signé** par le serveur et lié au périmètre de droits qui l'a produit.
+1. **L'agent écrit son SQL et appelle un outil**, `query_data`, en décrivant une fois les colonnes qu'il a créées : un libellé, et un format pris dans une liste courte (`eur`, `pct`, `int`, `dec`, une devise ; `pct` est une fraction, 0,08 s'affiche « 8 % »).
+2. **Le serveur vérifie le SQL, l'enregistre et le signe**, puis l'exécute **avec les droits de la personne qui converse**, par le même chemin que les balises. Jamais avec un compte de service. Il rend un **identifiant signé**, lié au périmètre de droits, le schéma du résultat et des lignes bornées — quelques centaines au plus, ou un résumé.
 3. **L'agent analyse et commente** les chiffres qu'il a vus.
-4. **Il dessine des composants qui renvoient à ce résultat par son identifiant**, au lieu de recopier les valeurs :
+4. **Il dessine des composants qui renvoient à ce résultat par son identifiant**, au lieu de recopier les valeurs. Le tableau de bord ne contient pas de SQL : `by` et `measure` nomment des colonnes du résultat.
 
-```html
-<p>Le Sud-Ouest recule de 8 % sur un an, surtout sur le rayon maison.</p>
-<bar-chart query="q_7f3a2c" frozen></bar-chart>
+```json
+{ "sql": "select region, avg(panier) / avg(panier_n1) - 1 as ecart_panier from ventes group by region",
+  "columns": { "ecart_panier": { "label": "Écart de panier sur un an", "format": "pct" } } }
 ```
 
-Le commentaire et le graphique parlent des mêmes chiffres, puisqu'ils viennent du même résultat. Aucune valeur n'a transité par le texte du modèle : il n'a rien à recopier, donc rien à recopier de travers.
+```html
+<p>Le panier moyen du Sud-Ouest recule de 8 % sur un an, surtout sur le rayon maison.</p>
+<bar-chart query="q_7f3a2c" by="region" measure="ecart_panier" frozen></bar-chart>
+```
+
+Le commentaire et le graphique parlent des mêmes chiffres, puisqu'ils viennent du même résultat. La balise ne porte aucune valeur : le modèle n'a rien à recopier, donc rien à recopier de travers. Le graphique porte un badge **« Exploratoire »** ; une requête certifiée, appelée par son nom et ses paramètres au lieu du SQL, porterait **« Certifié »**.
 
 ### Vivant, ou figé et daté
 
