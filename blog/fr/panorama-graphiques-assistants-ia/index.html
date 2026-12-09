@@ -292,15 +292,18 @@
 <p>Un modèle qui n'a pas vu les données ne peut pas dire « le magasin perd 8 % sur le rayon maison, surtout le samedi ». Il ne peut pas non plus choisir le bon graphique après avoir vu la forme des chiffres. Un tableau de bord sans analyse, c'est un affichage ; ce que demandent les lecteurs, c'est une conversation sur leurs chiffres.</p>
 <p>BI Components fait donc les deux, dans cet ordre :</p>
 <ol>
-<li><strong>L'agent demande au moteur</strong>, par un outil (<code>query_data</code>), avec une requête du contrat : des mesures nommées, ou une requête nommée. Le serveur l'exécute <strong>avec les droits de la personne qui converse</strong>, par le même chemin que les balises. Jamais avec un compte de service.</li>
-<li><strong>L'agent reçoit un résultat borné</strong> — quelques centaines de lignes au plus, ou un résumé (totaux, extrêmes) quand le résultat est plus grand — avec un <strong>identifiant signé</strong> par le serveur et lié au périmètre de droits qui l'a produit.</li>
+<li><strong>L'agent écrit son SQL et appelle un outil</strong>, <code>query_data</code>, en décrivant une fois les colonnes qu'il a créées : un libellé, et un format pris dans une liste courte (<code>eur</code>, <code>pct</code>, <code>int</code>, <code>dec</code>, une devise ; <code>pct</code> est une fraction, 0,08 s'affiche « 8 % »).</li>
+<li><strong>Le serveur vérifie le SQL, l'enregistre et le signe</strong>, puis l'exécute <strong>avec les droits de la personne qui converse</strong>, par le même chemin que les balises. Jamais avec un compte de service. Il rend un <strong>identifiant signé</strong>, lié au périmètre de droits, le schéma du résultat et des lignes bornées — quelques centaines au plus, ou un résumé.</li>
 <li><strong>L'agent analyse et commente</strong> les chiffres qu'il a vus.</li>
-<li><strong>Il dessine des composants qui renvoient à ce résultat par son identifiant</strong>, au lieu de recopier les valeurs :</li>
+<li><strong>Il dessine des composants qui renvoient à ce résultat par son identifiant</strong>, au lieu de recopier les valeurs. Le tableau de bord ne contient pas de SQL : <code>by</code> et <code>measure</code> nomment des colonnes du résultat.</li>
 </ol>
-<pre><code class="language-html">&lt;p&gt;Le Sud-Ouest recule de 8 % sur un an, surtout sur le rayon maison.&lt;/p&gt;
-&lt;bar-chart query=&quot;q_7f3a2c&quot; frozen&gt;&lt;/bar-chart&gt;
+<pre><code class="language-json">{ &quot;sql&quot;: &quot;select region, avg(panier) / avg(panier_n1) - 1 as ecart_panier from ventes group by region&quot;,
+  &quot;columns&quot;: { &quot;ecart_panier&quot;: { &quot;label&quot;: &quot;Écart de panier sur un an&quot;, &quot;format&quot;: &quot;pct&quot; } } }
 </code></pre>
-<p>Le commentaire et le graphique parlent des mêmes chiffres, puisqu'ils viennent du même résultat. Aucune valeur n'a transité par le texte du modèle : il n'a rien à recopier, donc rien à recopier de travers.</p>
+<pre><code class="language-html">&lt;p&gt;Le panier moyen du Sud-Ouest recule de 8 % sur un an, surtout sur le rayon maison.&lt;/p&gt;
+&lt;bar-chart query=&quot;q_7f3a2c&quot; by=&quot;region&quot; measure=&quot;ecart_panier&quot; frozen&gt;&lt;/bar-chart&gt;
+</code></pre>
+<p>Le commentaire et le graphique parlent des mêmes chiffres, puisqu'ils viennent du même résultat. La balise ne porte aucune valeur : le modèle n'a rien à recopier, donc rien à recopier de travers. Le graphique porte un badge <strong>« Exploratoire »</strong> ; une requête certifiée, appelée par son nom et ses paramètres au lieu du SQL, porterait <strong>« Certifié »</strong>.</p>
 <h3>Vivant, ou figé et daté</h3>
 <p>Un commentaire est écrit à un instant donné ; un graphique vivant, lui, change. Si l'on ne choisit pas, la réponse se contredit le lendemain. Chaque composant qui renvoie à un résultat se rejoue donc de deux façons :</p>
 <ul>
