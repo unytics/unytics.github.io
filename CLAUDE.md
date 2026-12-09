@@ -133,3 +133,10 @@ The site uses a Python build script (`build.py`) to generate HTML from templates
 - Subdirectories serve alternate languages
 - Single 404.html at root handles all not-found scenarios
 - **Source files are kept off the site by `_config.yml`**: Pages runs Jekyll on the whole branch root, which publishes every file and renders each Markdown file with front matter as its own page (`src/blog/<slug>.md` was public at `/src/blog/<slug>.html`, unpublished posts included). Any new source or internal file at the root (scripts, notes, drafts) goes into its `exclude` list.
+- **Any new source or internal file at the root also goes into the excludes of the "Assemble the site" step** of `.github/workflows/site.yml`, which builds the site that GitHub Actions deploys.
+
+## CI: `.github/workflows/site.yml`
+
+- **Pull requests**: runs `uv run build.py`; fails if the build fails (e.g. a blog post without its French translation) or if the committed pages differ from its output. Always commit the result of `uv run build.py`.
+- **Push to `master`**: deploys the site built by the workflow when Settings > Pages > Source is "GitHub Actions"; while it is "Deploy from a branch", Pages publishes the branch itself and the workflow waits for it.
+- **Cloudflare cache**: once deployed, purges this site's paths from the Cloudflare cache of `unytics.io` (`/`, the root files, and `/blog`, `/fr`, `/static`, `/assets` by prefix), never `/bigfunctions/` or `/bi-components/`. Needs the `CLOUDFLARE_API_TOKEN` repository secret (Cache Purge permission on the `unytics.io` zone); without it the step only warns.
