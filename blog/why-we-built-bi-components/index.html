@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Charts Are Everywhere in AI Assistants Now. Why We Still Built BI Components | Unytics Blog</title>
-    <meta name="description" content="Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code, with one backend for every client.">
+    <meta name="description" content="Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code: any client writes them, any engine answers them.">
     <link rel="canonical" href="https://unytics.io/blog/why-we-built-bi-components/">
 
     <!-- Alternate Language Links -->
@@ -17,7 +17,7 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://unytics.io/blog/why-we-built-bi-components/">
     <meta property="og:title" content="Charts Are Everywhere in AI Assistants Now. Why We Still Built BI Components | Unytics Blog">
-    <meta property="og:description" content="Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code, with one backend for every client.">
+    <meta property="og:description" content="Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code: any client writes them, any engine answers them.">
     <meta property="og:site_name" content="Unytics">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="fr_FR">
@@ -26,7 +26,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://unytics.io/blog/why-we-built-bi-components/">
     <meta name="twitter:title" content="Charts Are Everywhere in AI Assistants Now. Why We Still Built BI Components | Unytics Blog">
-    <meta name="twitter:description" content="Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code, with one backend for every client.">
+    <meta name="twitter:description" content="Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code: any client writes them, any engine answers them.">
     <meta name="twitter:image" content="https://unytics.io/assets/unytics_social_image.png">
 
     <!-- Open Graph Image -->
@@ -118,17 +118,17 @@
 <hr />
 <h2>Then the assistants caught up</h2>
 <p>Once dashboards in Claude became ordinary, the next question was obvious. Could someone build a dashboard in a conversation, and find it in the app the next day? And could the app keep working for readers with no assistant account?</p>
-<p>The easy answer is a second stack: an MCP server for the assistants, the existing API for the app, and the definitions and rights written twice. That is exactly the divergence we had avoided. So we kept one backend.</p>
+<p>The easy answer is a second stack: dashboards rebuilt for each assistant, the definitions and the rights written twice. That is exactly the divergence we had avoided. So we kept the tags as the common language, and left the engine where it was.</p>
 <hr />
-<h2>Dashboards as code, one backend for every client</h2>
-<p>That is what <a href="https://unytics.io/bi-components/">BI Components</a> is today.</p>
+<h2>Dashboards as code. Any client writes them, any engine answers them.</h2>
+<p>That is what <a href="https://unytics.io/bi-components/">BI Components</a> is today: the dashboard language between your AI and your data. Write a dashboard once — in a conversation, in your code or from your app — and open it anywhere, on the engine you have.</p>
 <p><strong>A dashboard is a few HTML tags.</strong></p>
 <pre><code class="language-html">&lt;score-card measure=&quot;revenue&quot; compare=&quot;year&quot;&gt;&lt;/score-card&gt;
 &lt;bar-chart measure=&quot;revenue&quot; by=&quot;region&quot;&gt;&lt;/bar-chart&gt;
 </code></pre>
-<p>No SQL, no figures: names. Claude or ChatGPT write them in a conversation. A developer writes them in a page. The app can generate them. The same tags, everywhere.</p>
-<p><strong>One backend answers them all.</strong> An MCP server for the assistants, an HTTP API for the app, in the same process. Same definitions, same engine, the rights of the person looking. In the example server, the <code>/api/queries</code> route and the <code>run_queries</code> MCP tool are one function.</p>
-<p><strong>Our app has no MCP client.</strong> Its pages call the HTTP API. That is a choice: MCP is the door for the assistants, not for the app.</p>
+<p>No SQL, no figures: names. It works like SQL: any tool writes it, any database answers it. Claude or ChatGPT write the tags in a conversation. A developer writes them in a page. The app can generate them.</p>
+<p><strong>Any engine answers them.</strong> Supabase, Cube, the dbt Semantic Layer, MetricFlow or Snowflake semantic views behind a small Python host, or DuckDB in the browser, on a file. Your definitions, your comparable periods, the rights of the person looking. Nothing to migrate.</p>
+<p><strong>Our app has no MCP client.</strong> Its pages call an HTTP API; the assistants reach the same engine through an MCP server. That is a choice: MCP is the door for the assistants, not for the app.</p>
 <p><strong>A dashboard built in a conversation leaves it.</strong> Ask Claude for a live dashboard: it writes an artifact of tags that asks your server for its figures. Ask to save it: the same HTML is kept in your platform. It becomes a page of your app, for anyone your app signs in.</p>
 <p>What a model writes runs in a sealed frame, with no network. It can only ask for figures, and your engine checks every query. The browser is a first line; <a href="https://unytics.io/bi-components/guides/security/">the boundary is your engine</a>.</p>
 <hr />
@@ -147,7 +147,7 @@
 <hr />
 <h2>Why we chose this</h2>
 <p>Assistants change every quarter. Last year, a picture. This autumn, a live dashboard. Next year, something else. The client your readers use will keep changing.</p>
-<p>What should not change is where the figures come from, and who may see them. So we put the value where it lasts: in the company's engine, its definitions and its rights, written once, answering every client. And in dashboards that are plain code, kept by the company, that open in Claude today, in the app tomorrow, and in whatever comes next.</p>
+<p>What should not change is where the figures come from, and who may see them. So we put the value where it lasts: in the engine the company already has, its definitions and its rights, written once. And in dashboards that are plain code, kept by the company, that open in Claude today, in the app tomorrow, and in whatever comes next.</p>
 <p>Ask yourself the question for your own setup: <strong>if you changed assistants tomorrow, would your dashboards and their definitions come with you?</strong></p>
 <hr />
 <p><em>You need figures people can trust in front of thousands of readers, with or without AI? <a href="https://unytics.io/book-meeting/">Let's talk about it in a 30-minute data chat</a>.</em></p>

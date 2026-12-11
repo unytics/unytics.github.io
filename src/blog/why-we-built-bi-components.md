@@ -1,6 +1,6 @@
 ---
 title: "Charts Are Everywhere in AI Assistants Now. Why We Still Built BI Components"
-description: "Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code, with one backend for every client."
+description: "Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code: any client writes them, any engine answers them."
 date: 2026-12-11
 ---
 
@@ -46,13 +46,13 @@ So we built the missing piece: HTML tags that ask questions, answered by the com
 
 Once dashboards in Claude became ordinary, the next question was obvious. Could someone build a dashboard in a conversation, and find it in the app the next day? And could the app keep working for readers with no assistant account?
 
-The easy answer is a second stack: an MCP server for the assistants, the existing API for the app, and the definitions and rights written twice. That is exactly the divergence we had avoided. So we kept one backend.
+The easy answer is a second stack: dashboards rebuilt for each assistant, the definitions and the rights written twice. That is exactly the divergence we had avoided. So we kept the tags as the common language, and left the engine where it was.
 
 ---
 
-## Dashboards as code, one backend for every client
+## Dashboards as code. Any client writes them, any engine answers them.
 
-That is what [BI Components](https://unytics.io/bi-components/) is today.
+That is what [BI Components](https://unytics.io/bi-components/) is today: the dashboard language between your AI and your data. Write a dashboard once — in a conversation, in your code or from your app — and open it anywhere, on the engine you have.
 
 **A dashboard is a few HTML tags.**
 
@@ -61,11 +61,11 @@ That is what [BI Components](https://unytics.io/bi-components/) is today.
 <bar-chart measure="revenue" by="region"></bar-chart>
 ```
 
-No SQL, no figures: names. Claude or ChatGPT write them in a conversation. A developer writes them in a page. The app can generate them. The same tags, everywhere.
+No SQL, no figures: names. It works like SQL: any tool writes it, any database answers it. Claude or ChatGPT write the tags in a conversation. A developer writes them in a page. The app can generate them.
 
-**One backend answers them all.** An MCP server for the assistants, an HTTP API for the app, in the same process. Same definitions, same engine, the rights of the person looking. In the example server, the `/api/queries` route and the `run_queries` MCP tool are one function.
+**Any engine answers them.** Supabase, Cube, the dbt Semantic Layer, MetricFlow or Snowflake semantic views behind a small Python host, or DuckDB in the browser, on a file. Your definitions, your comparable periods, the rights of the person looking. Nothing to migrate.
 
-**Our app has no MCP client.** Its pages call the HTTP API. That is a choice: MCP is the door for the assistants, not for the app.
+**Our app has no MCP client.** Its pages call an HTTP API; the assistants reach the same engine through an MCP server. That is a choice: MCP is the door for the assistants, not for the app.
 
 **A dashboard built in a conversation leaves it.** Ask Claude for a live dashboard: it writes an artifact of tags that asks your server for its figures. Ask to save it: the same HTML is kept in your platform. It becomes a page of your app, for anyone your app signs in.
 
@@ -95,7 +95,7 @@ That was tested in Claude. ChatGPT supports the same standard, but we have not t
 
 Assistants change every quarter. Last year, a picture. This autumn, a live dashboard. Next year, something else. The client your readers use will keep changing.
 
-What should not change is where the figures come from, and who may see them. So we put the value where it lasts: in the company's engine, its definitions and its rights, written once, answering every client. And in dashboards that are plain code, kept by the company, that open in Claude today, in the app tomorrow, and in whatever comes next.
+What should not change is where the figures come from, and who may see them. So we put the value where it lasts: in the engine the company already has, its definitions and its rights, written once. And in dashboards that are plain code, kept by the company, that open in Claude today, in the app tomorrow, and in whatever comes next.
 
 Ask yourself the question for your own setup: **if you changed assistants tomorrow, would your dashboards and their definitions come with you?**
 

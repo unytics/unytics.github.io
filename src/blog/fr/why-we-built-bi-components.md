@@ -1,6 +1,6 @@
 ---
 title: "Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components"
-description: "Claude, ChatGPT et les éditeurs de BI affichent désormais des tableaux de bord vivants dans une conversation. Dans la plupart des cas, il ne faut rien construire. Voici le cas où rien ne convenait, et pourquoi notre réponse est devenue : des tableaux de bord en code, un seul backend pour tous les clients."
+description: "Claude, ChatGPT et les éditeurs de BI affichent désormais des tableaux de bord vivants dans une conversation. Dans la plupart des cas, il ne faut rien construire. Voici le cas où rien ne convenait, et pourquoi notre réponse est devenue : des dashboards en code, que n'importe quel client écrit et auxquels n'importe quel moteur répond."
 date: 2026-12-11
 ---
 
@@ -46,13 +46,13 @@ Nous avons donc construit la pièce manquante : des balises HTML qui posent des 
 
 Une fois les tableaux de bord dans Claude devenus banals, la question suivante était évidente. Peut-on construire un tableau de bord dans une conversation, et le retrouver le lendemain dans l'application ? Et l'application peut-elle continuer à servir des lecteurs sans compte d'assistant ?
 
-La réponse facile, c'est une deuxième pile : un serveur MCP pour les assistants, l'API existante pour l'application, et les définitions et les droits écrits deux fois. C'est exactement la divergence que nous avions évitée. Nous avons donc gardé un seul backend.
+La réponse facile, c'est une deuxième pile : des tableaux de bord refaits pour chaque assistant, les définitions et les droits écrits deux fois. C'est exactement la divergence que nous avions évitée. Nous avons donc gardé les balises comme langage commun, et laissé le moteur là où il était.
 
 ---
 
-## Des tableaux de bord en code, un seul backend pour tous les clients
+## Des dashboards en code. N'importe quel client les écrit, n'importe quel moteur y répond.
 
-C'est ce qu'est [BI Components](https://unytics.io/bi-components/) aujourd'hui.
+C'est ce qu'est [BI Components](https://unytics.io/bi-components/) aujourd'hui : le langage des dashboards entre votre IA et vos données. Écrit une fois — dans une conversation, dans votre code ou par votre application — un dashboard s'ouvre partout, sur le moteur que vous avez déjà.
 
 **Un tableau de bord, c'est quelques balises HTML.**
 
@@ -61,11 +61,11 @@ C'est ce qu'est [BI Components](https://unytics.io/bi-components/) aujourd'hui.
 <bar-chart measure="chiffre_affaires" by="region"></bar-chart>
 ```
 
-Ni SQL ni chiffres : des noms. Claude ou ChatGPT les écrivent dans une conversation. Un développeur les écrit dans une page. L'application peut les générer. Les mêmes balises, partout.
+Ni SQL ni chiffres : des noms. C'est comme SQL : n'importe quel outil l'écrit, n'importe quelle base y répond. Claude ou ChatGPT écrivent les balises dans une conversation. Un développeur les écrit dans une page. L'application peut les générer.
 
-**Un seul backend leur répond à tous.** Un serveur MCP pour les assistants, une API HTTP pour l'application, dans le même processus. Mêmes définitions, même moteur, les droits de la personne qui regarde. Dans le serveur d'exemple, la route `/api/queries` et l'outil MCP `run_queries` sont une seule et même fonction.
+**N'importe quel moteur y répond.** Supabase, Cube, le dbt Semantic Layer, MetricFlow ou les vues sémantiques de Snowflake derrière un petit hôte Python, ou DuckDB dans le navigateur, sur un fichier. Vos définitions, vos périodes comparables, les droits de la personne qui regarde. Rien à migrer.
 
-**Notre application n'a pas de client MCP.** Ses pages appellent l'API HTTP. C'est un choix : MCP est la porte des assistants, pas celle de l'application.
+**Notre application n'a pas de client MCP.** Ses pages appellent une API HTTP ; les assistants atteignent le même moteur par un serveur MCP. C'est un choix : MCP est la porte des assistants, pas celle de l'application.
 
 **Un tableau de bord construit dans une conversation en sort.** Demandez à Claude un tableau de bord vivant : il écrit un artefact fait de balises, qui demande ses chiffres à votre serveur. Demandez-lui de l'enregistrer : le même HTML est gardé dans votre plateforme. Il devient une page de votre application, pour toute personne que votre application connecte.
 
@@ -95,7 +95,7 @@ C'est testé dans Claude. ChatGPT prend en charge le même standard, mais nous n
 
 Les assistants changent chaque trimestre. L'an dernier, une image. Cet automne, un tableau de bord vivant. L'an prochain, autre chose. Le client qu'utilisent vos lecteurs ne cessera pas de changer.
 
-Ce qui ne doit pas changer, c'est d'où viennent les chiffres, et qui a le droit de les voir. Nous avons donc mis la valeur là où elle dure : dans le moteur de l'entreprise, ses définitions et ses droits, écrits une fois, qui répondent à tous les clients. Et dans des tableaux de bord qui sont du code, gardés par l'entreprise, qui s'ouvrent dans Claude aujourd'hui, dans l'application demain, et dans ce qui viendra ensuite.
+Ce qui ne doit pas changer, c'est d'où viennent les chiffres, et qui a le droit de les voir. Nous avons donc mis la valeur là où elle dure : dans le moteur que l'entreprise a déjà, ses définitions et ses droits, écrits une fois. Et dans des tableaux de bord qui sont du code, gardés par l'entreprise, qui s'ouvrent dans Claude aujourd'hui, dans l'application demain, et dans ce qui viendra ensuite.
 
 Posez-vous la question pour votre propre organisation : **si vous changiez d'assistant demain, vos tableaux de bord et leurs définitions vous suivraient-ils ?**
 
