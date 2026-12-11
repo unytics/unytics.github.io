@@ -1687,6 +1687,36 @@ header .container {
     color: #2acfa7 !important;
 }
 
+.opendata-color {
+    color: #f59e0b !important;
+}
+
+/* A card with several links: the title covers the whole card, the links below stay clickable */
+.tool-card-multi {
+    position: relative;
+}
+
+.tool-card-main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.tool-card p.tool-card-links {
+    position: relative;
+    z-index: 1;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.tool-card-links a {
+    color: #93c5fd;
+}
+
+.tool-card-links a:hover {
+    text-decoration: underline;
+}
+
 .community-links {
     margin-top: 3rem;
     text-align: center;
