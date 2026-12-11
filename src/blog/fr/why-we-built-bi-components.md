@@ -1,103 +1,94 @@
 ---
 title: "Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components"
-description: "Claude, ChatGPT et les éditeurs de BI affichent désormais des tableaux de bord vivants dans une conversation. Dans la plupart des cas, il ne faut rien construire. Voici le cas où rien ne convenait, et pourquoi notre réponse est devenue : des dashboards en code, que n'importe quel client écrit et auxquels n'importe quel moteur répond."
+description: "Demander un graphique à Claude prend dix secondes. Savoir d'où viennent les chiffres, qui a le droit de les voir et où retrouver ce tableau de bord demain, c'est une autre affaire. Le cas où rien ne convenait, et pourquoi nous avons construit BI Components."
 date: 2026-12-11
 ---
 
 # Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components
 
-Demandez à un assistant d'IA un graphique de vos ventes. Il y a un an, vous obteniez une image. Aujourd'hui, vous obtenez un tableau de bord vivant.
+Lundi matin, une directrice commerciale ouvre Claude, l'assistant d'IA de son entreprise, et tape : « Montre-moi nos ventes du trimestre, par région. » Dix secondes plus tard, un graphique s'affiche, avec une phrase : « Le Sud-Ouest recule de 8 %. »
 
-[Claude Data](https://claude.com/changelog/claude-data-generally-available) est disponible pour tous depuis le 10 novembre 2026 : chaque graphique porte sa requête, et la rejoue à l'ouverture. Le [Data agent de ChatGPT](https://openai.com/index/put-data-to-work/) construit des tableaux de bord rafraîchissables sur votre entrepôt. Et depuis que [MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) fait partie du protocole, en janvier, Metabase, Hex, Databricks et d'autres affichent leurs propres graphiques dans la conversation.
+Ça marche. C'est même bluffant. Puis viennent les questions.
 
-Dessiner le graphique n'est plus le plus difficile. Trois questions le sont :
+* **D'où vient ce −8 % ?** De la définition des ventes qu'utilise la finance, ou d'un calcul improvisé par l'IA ?
+* **Qui a le droit de le voir ?** Si elle transfère ce graphique à un directeur de magasin, verra-t-il les chiffres des autres régions ?
+* **Où sera ce tableau de bord demain ?** Perdu au fond d'une conversation, ou aussi dans l'application de l'équipe, pour ceux qui n'utilisent pas Claude ?
 
-* **D'où viennent les chiffres ?** De vos définitions, ou d'un SQL que le modèle vient d'écrire ?
-* **Avec quels droits ?** Ceux de la personne qui regarde, de celle qui a partagé, ou d'un compte de service ?
-* **Où vit le tableau de bord ?** Seulement dans l'assistant, pour ceux qui y ont un compte ? Ou aussi dans votre propre application ?
+Dessiner un graphique n'est plus difficile. Répondre à ces trois questions, si.
 
 ---
 
-## Dans la plupart des cas, ne construisez rien
+## Souvent, il ne faut rien construire
 
-Je le dis d'abord, parce que c'est ce que je conseille en mission.
-
-* **Vos lecteurs ont déjà Claude ou ChatGPT au travail ?** Prenez Claude Data ou le Data agent de ChatGPT. Investissez dans les requêtes certifiées et dans une couche sémantique (dbt, Cube, Looker).
-* **Toutes vos données sont sur une seule plateforme ?** Prenez son agent et son embarqué : Looker, Databricks, Snowflake, Power BI.
-* **Vous avez un outil de BI que vos lecteurs aiment ?** Branchez son serveur MCP. Les lecteurs gardent leurs droits, l'assistant gagne vos tableaux de bord.
-* **Un analyste explore un fichier, une fois ?** Laissez le modèle dessiner. C'est très bien.
+Je suis consultant data, et c'est ce que je recommande le plus souvent. Si tous vos lecteurs ont déjà Claude ou ChatGPT au travail, servez-vous-en : ils créent désormais des tableaux de bord qui se recalculent à chaque ouverture. Ce sont de bons produits.
 
 ---
 
 ## Le cas où rien ne convenait
 
-Le premier client est un grand réseau de distribution. Le besoin semblait simple : ajouter une interface conversationnelle à l'application que ses équipes utilisent tous les jours. Chaque contrainte éliminait une famille de produits.
+Notre premier client, un grand réseau de distribution, voulait ajouter l'IA à l'application que ses équipes ouvrent tous les jours. Chaque contrainte éliminait une solution du marché.
 
-* **Des milliers de lecteurs, sans compte.** Directeurs de magasin, directeurs régionaux, siège. Aucun compte sur l'entrepôt, sur un outil de BI, ni sur un assistant. Tout ce qui vit dans l'assistant tombait.
-* **Des droits portés par l'application.** Un directeur de magasin voit son magasin, un directeur régional sa région. Ces droits existent déjà, dans la session de l'application. Les recopier en attributs d'utilisateur chez un éditeur, c'est créer une deuxième source de vérité.
-* **Le moteur de métriques de l'entreprise.** Un calendrier commercial, des magasins comparables, certaines requêtes sur Snowflake, d'autres sur DuckDB. Aucune plateforme ne reprend cela sans migration.
-* **Pas de prix par siège.** Avec une hypothèse modeste, 3 000 lecteurs à 20 € par mois, c'est 720 000 € par an pour afficher des chiffres que l'entreprise possède déjà.
-
-Nous avons donc construit la pièce manquante : des balises HTML qui posent des questions, répondues par le moteur de l'entreprise. Le modèle écrit les balises. Le moteur écrit les chiffres.
+* **Des milliers de lecteurs, sans compte.** Directeurs de magasin, directeurs régionaux, siège : personne n'a de compte Claude. Les assistants d'IA étaient donc éliminés.
+* **Des droits qui existent déjà.** Un directeur de magasin voit son magasin, pas celui du voisin. Ces règles sont dans l'application ; les recopier ailleurs, c'est risquer qu'un jour les deux copies divergent.
+* **Des calculs maison.** L'entreprise calcule ses ventes à sa façon : son calendrier commercial, ses comparaisons d'une année sur l'autre. Ces règles vivent dans un programme à elle, son « moteur de calcul ». Aucun logiciel du marché ne s'en sert sans tout réécrire.
+* **Pas de prix par lecteur.** À 20 € par mois et par lecteur, 3 000 lecteurs coûtent 720 000 € par an, pour des chiffres que l'entreprise possède déjà.
 
 ---
 
-## Puis les assistants ont rattrapé le sujet
+## L'idée : l'IA écrit la question, pas les chiffres
 
-Une fois les tableaux de bord dans Claude devenus banals, la question suivante était évidente. Peut-on construire un tableau de bord dans une conversation, et le retrouver le lendemain dans l'application ? Et l'application peut-elle continuer à servir des lecteurs sans compte d'assistant ?
+Quand une IA dessine un graphique, elle calcule souvent les chiffres elle-même, puis les recopie : une erreur passe inaperçue. Nous avons pris le chemin inverse : l'IA écrit seulement la question, et le moteur de calcul de l'entreprise y répond.
 
-La réponse facile, c'est une deuxième pile : des tableaux de bord refaits pour chaque assistant, les définitions et les droits écrits deux fois. C'est exactement la divergence que nous avions évitée. Nous avons donc gardé les balises comme langage commun, et laissé le moteur là où il était.
-
----
-
-## Des dashboards en code. N'importe quel client les écrit, n'importe quel moteur y répond.
-
-C'est ce qu'est [BI Components](https://unytics.io/bi-components/) aujourd'hui : le langage des dashboards entre votre IA et vos données. Écrit une fois — dans une conversation, dans votre code ou par votre application — un dashboard s'ouvre partout, sur le moteur que vous avez déjà.
-
-**Un tableau de bord, c'est quelques balises HTML.**
+C'est BI Components : une brique logicielle gratuite et open source, que les développeurs ajoutent à une application. Avec elle, un tableau de bord s'écrit ainsi :
 
 ```html
-<score-card measure="chiffre_affaires" compare="year"></score-card>
-<bar-chart measure="chiffre_affaires" by="region"></bar-chart>
+<score-card measure="ventes" compare="year"></score-card>
+<line-chart measure="ventes" time="month"></line-chart>
+<bar-chart measure="ventes" by="region"></bar-chart>
 ```
 
-Ni SQL ni chiffres : des noms. C'est comme SQL : n'importe quel outil l'écrit, n'importe quelle base y répond. Claude ou ChatGPT écrivent les balises dans une conversation. Un développeur les écrit dans une page. L'application peut les générer.
+Ce sont l'IA ou un développeur qui écrivent ces lignes, mais elles se lisent : le total des ventes comparé à l'an dernier, une courbe mois par mois, des barres par région. Aucun chiffre, seulement des noms.
 
-**N'importe quel moteur y répond.** Supabase, Cube, MetricFlow ou le dbt Semantic Layer derrière un petit hôte Python, DuckDB dans le navigateur sur un fichier, ou votre propre moteur par un [contrat documenté](https://unytics.io/bi-components/reference/query-contract/). Vos définitions, vos périodes comparables, les droits de la personne qui regarde. Rien à migrer.
-
-**Notre application n'a pas de client MCP.** Ses pages appellent une API HTTP ; les assistants atteignent le même moteur par un serveur MCP. C'est un choix : MCP est la porte des assistants, pas celle de l'application.
-
-**Un tableau de bord construit dans une conversation en sort.** Demandez à Claude un tableau de bord vivant : il écrit un artefact fait de balises, qui demande ses chiffres à votre serveur. Demandez-lui de l'enregistrer : le même HTML est gardé dans votre plateforme. Il devient une page de votre application, pour toute personne que votre application connecte.
-
-Ce qu'écrit un modèle tourne dans un cadre isolé, sans réseau. Il peut seulement demander des chiffres, et votre moteur vérifie chaque requête. Le navigateur est une première ligne ; [la frontière, c'est votre moteur](https://unytics.io/bi-components/guides/security/).
+À l'ouverture, chaque élément pose sa question au moteur : « les ventes, par mois », « les ventes, par région ». L'application, où chacun se connecte avec son identifiant, dit au moteur qui regarde. Le moteur calcule avec sa propre définition des ventes, et ne renvoie que ce que cette personne a le droit de voir. Le directeur de magasin voit son magasin ; la directrice commerciale voit tout.
 
 ---
 
-## La preuve publique
+## « Des dashboards en code. N'importe quel client les écrit, n'importe quel moteur y répond. »
 
-[Open Data Analytics](https://opendata.unytics.io) fait tourner ce chemin en public, sur des données ouvertes. Le 11 décembre 2026, dans Claude, son connecteur a répondu aux requêtes, Claude a écrit un artefact BI Components vivant, puis l'a proposé à la galerie. La pull request a été relue et fusionnée. Le tableau de bord est maintenant [une page publique](https://opendata.unytics.io/artifacts/paris-prix-m2-petits-grands-2025/) : le même HTML, hors de Claude.
+C'est notre formule. Un dashboard est un tableau de bord. « En code » : c'est un petit texte, comme celui ci-dessus, qu'on écrit, relit, copie et range. Le « client », ici, n'est pas l'entreprise cliente mais le logiciel qui écrit ce texte : Claude ou ChatGPT dans une conversation, un développeur dans une page, l'IA intégrée à une application. De l'autre côté, n'importe quel moteur répond : celui que l'entreprise a déjà ou, si elle n'en a pas, un outil du marché qui joue ce rôle. Rien à déménager.
 
-C'est testé dans Claude. ChatGPT prend en charge le même standard, mais nous ne l'avons pas encore testé.
+Pensez au langage SQL, la façon standard d'interroger une base de données : des centaines de logiciels l'écrivent, presque toutes les bases y répondent. BI Components fait la même chose pour les tableaux de bord : le langage entre votre IA et vos données. Écrit une fois — dans une conversation, dans votre code ou par votre application — un tableau de bord s'ouvre partout, sur le moteur que vous avez déjà.
+
+Revenons à notre directrice commerciale. Son Claude est relié au moteur de l'entreprise par un connecteur, une connexion installée une fois par l'équipe informatique. Elle construit son tableau de bord dans la conversation et demande à l'enregistrer : le même texte est rangé sur le serveur de l'entreprise. Le lendemain, il s'ouvre dans l'application de l'équipe, pour les directeurs de magasin qui n'ont pas Claude, chacun avec ses chiffres.
+
+Un mot sur la sécurité. Un texte écrit par une IA peut contenir des erreurs. Il s'affiche donc dans un cadre isolé du reste de l'application, et la seule chose qu'il puisse faire, c'est demander des chiffres. Le moteur vérifie chaque demande, avec les droits de qui la fait.
+
+---
+
+## La preuve, en public
+
+[Open Data Analytics](https://opendata.unytics.io), notre site de tableaux de bord sur des données publiques, montre ce fonctionnement en public. Le 11 décembre 2026, une conversation dans Claude a produit un tableau de bord sur le prix au mètre carré à Paris, puis, à la demande de la personne, l'a proposé à la galerie du site. Après relecture par un humain, il est devenu [une page du site](https://opendata.unytics.io/artifacts/paris-prix-m2-petits-grands-2025/) : le même texte, hors de Claude.
+
+Ce chemin fonctionne dans Claude. ChatGPT accepte le même type de connecteur, mais nous ne l'avons pas encore testé.
 
 ---
 
 ## Ce que BI Components ne fait pas
 
-* **Ce n'est pas un outil de BI.** Pas d'éditeur, pas de planification, pas de comptes utilisateurs. Il met des tableaux de bord dans les applications que vous avez déjà.
-* **Il vous faut un moteur.** Votre couche sémantique, dbt, Cube, ou au minimum un fichier de mesures. Et c'est votre moteur qui applique les droits : s'il ne le fait pas, personne ne le fait.
-* **Le serveur d'exemple est un exemple.** Il n'a pas encore d'authentification côté MCP. C'est le prochain chantier.
-* **Il est jeune.** Un utilisateur en production. Je préfère le dire.
-* **Si tous vos lecteurs ont Claude, Claude Data fait mieux**, sans rien à installer. Les [comparaisons](https://unytics.io/bi-components/compare/) disent quand choisir autre chose.
+* **Ce n'est pas un logiciel de tableaux de bord complet** : ni outil pour les dessiner à la souris, ni gestion des comptes. Il se glisse dans les applications que vous avez déjà.
+* **Il faut un moteur de calcul.** L'application dit qui regarde, mais c'est le moteur qui applique les droits : s'il ne le fait pas, personne ne le fait.
+* **Le connecteur pour les assistants n'est pas fini.** Celui que nous fournissons en exemple ne vérifie pas encore qui l'utilise depuis Claude : l'entreprise doit l'ajouter avant de l'ouvrir à ses équipes. Notre directrice commerciale est une illustration ; chez le premier client, tout passe par l'application, qui identifie chacun.
+* **C'est jeune.** Un seul client l'utilise au quotidien. Je préfère le dire.
 
 ---
 
-## Pourquoi nous avons fait ce choix
+## Pourquoi nous l'avons construit
 
-Les assistants changent chaque trimestre. L'an dernier, une image. Cet automne, un tableau de bord vivant. L'an prochain, autre chose. Le client qu'utilisent vos lecteurs ne cessera pas de changer.
+Les assistants changent tous les trimestres. Il y a un an, ils dessinaient des images ; cet automne, des tableaux de bord qui se mettent à jour ; l'an prochain, autre chose.
 
-Ce qui ne doit pas changer, c'est d'où viennent les chiffres, et qui a le droit de les voir. Nous avons donc mis la valeur là où elle dure : dans le moteur que l'entreprise a déjà, ses définitions et ses droits, écrits une fois. Et dans des tableaux de bord qui sont du code, gardés par l'entreprise, qui s'ouvrent dans Claude aujourd'hui, dans l'application demain, et dans ce qui viendra ensuite.
+Ce qui ne doit pas changer, c'est d'où viennent les chiffres et qui a le droit de les voir. Nous avons donc misé sur ce qui dure : le moteur de l'entreprise, ses définitions et ses droits, écrits une fois. Et des tableaux de bord en petit texte, rangés chez elle, qui s'ouvrent dans Claude aujourd'hui, dans l'application demain, et dans ce qui viendra ensuite.
 
-Posez-vous la question pour votre propre organisation : **si vous changiez d'assistant demain, vos tableaux de bord et leurs définitions vous suivraient-ils ?**
+Posez-vous la question : **si vous changiez d'assistant demain, vos tableaux de bord vous suivraient-ils ?**
 
 ---
 

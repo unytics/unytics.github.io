@@ -1,103 +1,94 @@
 ---
 title: "Charts Are Everywhere in AI Assistants Now. Why We Still Built BI Components"
-description: "Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code: any client writes them, any engine answers them."
+description: "Asking Claude for a chart takes ten seconds. Knowing where the figures come from, who may see them and where to find that dashboard tomorrow is another matter. The case where nothing fit, and why we built BI Components."
 date: 2026-12-11
 ---
 
 # Charts Are Everywhere in AI Assistants Now. Why We Still Built BI Components
 
-Ask an AI assistant for a chart of your sales. A year ago, you got a picture. Today, you get a live dashboard.
+Monday morning, a sales director opens Claude, her company's AI assistant, and types: "Show me our sales this quarter, by region." Ten seconds later, a chart appears, with a sentence: "The South-West is down 8%."
 
-[Claude Data](https://claude.com/changelog/claude-data-generally-available) has been generally available since 10 November 2026: each chart carries its query, and runs it again when you open it. ChatGPT's [data agent](https://openai.com/index/put-data-to-work/) builds refreshable dashboards on your warehouse. And since [MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) became part of the protocol in January, Metabase, Hex, Databricks and others show their own charts inside the conversation.
+It works. It is even impressive. Then come the questions.
 
-Drawing the chart is no longer the hard part. Three questions are:
+* **Where does this −8% come from?** From the definition of sales that finance uses, or from a calculation the AI improvised?
+* **Who may see it?** If she forwards this chart to a store manager, will he see the figures of the other regions?
+* **Where will this dashboard be tomorrow?** Lost at the bottom of a conversation, or also in the team's app, for those who don't use Claude?
 
-* **Where do the figures come from?** Your definitions, or SQL the model just wrote?
-* **Whose rights answer?** The person looking, the person who shared, or a service account?
-* **Where does the dashboard live?** Only in the assistant, for people with an account there? Or also in your own app?
+Drawing a chart is no longer hard. Answering these three questions is.
 
 ---
 
-## Most of the time, build nothing
+## Often, build nothing
 
-I say it first, because it is what I advise in my missions.
-
-* **Your readers already have Claude or ChatGPT at work?** Use Claude Data or ChatGPT's data agent. Invest in certified queries and in a semantic layer (dbt, Cube, Looker).
-* **All your data is on one platform?** Use its agent and its embedding: Looker, Databricks, Snowflake, Power BI.
-* **You have a BI tool your readers like?** Plug in its MCP server. Readers keep their rights, the assistant gets your dashboards.
-* **An analyst explores a file, once?** Let the model draw the chart. That is fine.
+I am a data consultant, and this is what I recommend most often. If all your readers already have Claude or ChatGPT at work, use them: they now build dashboards that recompute their figures each time they are opened. These are good products.
 
 ---
 
 ## The case where nothing fit
 
-The first client is a large retail network. The need sounded simple: add a conversational interface to the app its teams use every day. Each constraint ruled out a family of products.
+Our first client, a large retail network, wanted to add AI to the app its teams open every day. Each constraint ruled out a product on the market.
 
-* **Thousands of readers, with no account.** Store managers, regional managers, headquarters. No account on the warehouse, on a BI tool, or on an assistant. Everything that lives in the assistant was out.
-* **Rights carried by the app.** A store manager sees their store, a regional manager their region. These rights already exist, in the session of the app. Copying them into a vendor's user attributes makes a second source of truth.
-* **The company's own metrics engine.** A retail calendar, comparable stores, some queries on Snowflake, others on DuckDB. No platform takes that without a migration.
-* **No price per seat.** With a modest assumption, 3,000 readers at €20 a month, that is €720,000 a year to show figures the company already owns.
-
-So we built the missing piece: HTML tags that ask questions, answered by the company's engine. The model writes the tags. The engine writes the figures.
+* **Thousands of readers, with no account.** Store managers, regional managers, headquarters: nobody has a Claude account. So AI assistants were out.
+* **Rights that already exist.** A store manager sees their store, not the one next door. These rules live in the app; copying them elsewhere risks the two copies drifting apart one day.
+* **Home-made calculations.** The company computes its sales its own way: its retail calendar, its year-on-year comparisons. These rules live in a program of its own, its "calculation engine". No product on the market uses it without rewriting everything.
+* **No price per reader.** At €20 per reader per month, 3,000 readers cost €720,000 a year, for figures the company already owns.
 
 ---
 
-## Then the assistants caught up
+## The idea: the AI writes the question, not the figures
 
-Once dashboards in Claude became ordinary, the next question was obvious. Could someone build a dashboard in a conversation, and find it in the app the next day? And could the app keep working for readers with no assistant account?
+When an AI draws a chart, it often computes the figures itself, then copies them in: a mistake goes unnoticed. We took the opposite path: the AI only writes the question, and the company's calculation engine answers it.
 
-The easy answer is a second stack: dashboards rebuilt for each assistant, the definitions and the rights written twice. That is exactly the divergence we had avoided. So we kept the tags as the common language, and left the engine where it was.
-
----
-
-## Dashboards as code. Any client writes them, any engine answers them.
-
-That is what [BI Components](https://unytics.io/bi-components/) is today: the dashboard language between your AI and your data. Write a dashboard once — in a conversation, in your code or from your app — and open it anywhere, on the engine you have.
-
-**A dashboard is a few HTML tags.**
+That is BI Components: a free, open-source software building block that developers add to an app. With it, a dashboard is written like this:
 
 ```html
-<score-card measure="revenue" compare="year"></score-card>
-<bar-chart measure="revenue" by="region"></bar-chart>
+<score-card measure="sales" compare="year"></score-card>
+<line-chart measure="sales" time="month"></line-chart>
+<bar-chart measure="sales" by="region"></bar-chart>
 ```
 
-No SQL, no figures: names. It works like SQL: any tool writes it, any database answers it. Claude or ChatGPT write the tags in a conversation. A developer writes them in a page. The app can generate them.
+The AI or a developer writes these lines, but anyone can read them: total sales compared with last year, a line month by month, bars by region. No figures, only names.
 
-**Any engine answers them.** Supabase, Cube, MetricFlow or the dbt Semantic Layer behind a small Python host, DuckDB in the browser on a file, or your own engine through a [documented contract](https://unytics.io/bi-components/reference/query-contract/). Your definitions, your comparable periods, the rights of the person looking. Nothing to migrate.
+When the page opens, each element asks the engine its question: "sales, by month", "sales, by region". The app, where everyone signs in, tells the engine who is looking. The engine computes with its own definition of sales, and returns only what that person may see. The store manager sees their store; the sales director sees everything.
 
-**Our app has no MCP client.** Its pages call an HTTP API; the assistants reach the same engine through an MCP server. That is a choice: MCP is the door for the assistants, not for the app.
+---
 
-**A dashboard built in a conversation leaves it.** Ask Claude for a live dashboard: it writes an artifact of tags that asks your server for its figures. Ask to save it: the same HTML is kept in your platform. It becomes a page of your app, for anyone your app signs in.
+## "Dashboards as code. Any client writes them, any engine answers them."
 
-What a model writes runs in a sealed frame, with no network. It can only ask for figures, and your engine checks every query. The browser is a first line; [the boundary is your engine](https://unytics.io/bi-components/guides/security/).
+That is our formula. "As code": a dashboard is a short text, like the one above, that you write, review, copy and store. The "client" here is not the client company but the software that writes this text: Claude or ChatGPT in a conversation, a developer in a page, the AI built into an app. On the other side, any engine answers: the one the company already has or, if it has none, a product on the market that plays that role. Nothing to move.
+
+Think of SQL, the standard way to query a database: hundreds of tools write it, almost every database answers it. BI Components does the same for dashboards: the dashboard language between your AI and your data. Write a dashboard once — in a conversation, in your code or from your app — and open it anywhere, on the engine you have.
+
+Back to our sales director. Her Claude is linked to the company's engine by a connector, a connection the IT team installs once. She builds her dashboard in the conversation and asks to save it: the same text is stored on the company's server. The next day, it opens in the team's app, for the store managers who don't have Claude, each with their own figures.
+
+A word on security. A text written by an AI can contain mistakes. So it is shown in a frame isolated from the rest of the app, and the only thing it can do is ask for figures. The engine checks every request, with the rights of whoever makes it.
 
 ---
 
 ## The public proof
 
-[Open Data Analytics](https://opendata.unytics.io) runs this path in public, on open data. On 11 December 2026, in Claude, its connector answered the queries, Claude wrote a live BI Components artifact, then proposed it to the gallery. The pull request was reviewed and merged. The dashboard is now [a public page](https://opendata.unytics.io/artifacts/paris-prix-m2-petits-grands-2025/): the same HTML, outside Claude.
+[Open Data Analytics](https://opendata.unytics.io), our site of dashboards on public data, shows this in public. On 11 December 2026, a conversation in Claude produced a dashboard on the price per square metre in Paris, then, at the person's request, proposed it to the site's gallery. After review by a human, it became [a page of the site](https://opendata.unytics.io/artifacts/paris-prix-m2-petits-grands-2025/): the same text, outside Claude.
 
-That was tested in Claude. ChatGPT supports the same standard, but we have not tested it yet.
-
----
-
-## What it does not do
-
-* **It is not a BI tool.** No editor, no scheduling, no user accounts. It puts dashboards in the apps you already have.
-* **You need an engine.** Your semantic layer, dbt, Cube, or at least a file of measures. And your engine enforces the rights: if it does not, nothing does.
-* **The example server is an example.** It has no authentication on the MCP side yet. That is the next piece of work.
-* **It is young.** One user in production. I would rather say it.
-* **If all your readers have Claude, Claude Data does better**, with nothing to install. The [comparisons](https://unytics.io/bi-components/compare/) say when to choose something else.
+This path works in Claude. ChatGPT accepts the same kind of connector, but we have not tested it yet.
 
 ---
 
-## Why we chose this
+## What BI Components does not do
 
-Assistants change every quarter. Last year, a picture. This autumn, a live dashboard. Next year, something else. The client your readers use will keep changing.
+* **It is not a complete dashboard product**: no tool to draw dashboards with the mouse, no account management. It slots into the apps you already have.
+* **You need a calculation engine.** The app says who is looking, but the engine applies the rights: if it does not, nobody does.
+* **The connector for assistants is not finished.** The one we provide as an example does not yet check who uses it from Claude: a company must add that before opening it to its teams. Our sales director is an illustration; at the first client, everything goes through the app, which identifies everyone.
+* **It is young.** One client uses it every day. I would rather say it.
 
-What should not change is where the figures come from, and who may see them. So we put the value where it lasts: in the engine the company already has, its definitions and its rights, written once. And in dashboards that are plain code, kept by the company, that open in Claude today, in the app tomorrow, and in whatever comes next.
+---
 
-Ask yourself the question for your own setup: **if you changed assistants tomorrow, would your dashboards and their definitions come with you?**
+## Why we built it
+
+Assistants change every quarter. A year ago, they drew pictures; this autumn, dashboards that update themselves; next year, something else.
+
+What should not change is where the figures come from and who may see them. So we bet on what lasts: the company's engine, its definitions and its rights, written once. And dashboards as short texts, kept by the company, that open in Claude today, in the app tomorrow, and in whatever comes next.
+
+Ask yourself: **if you changed assistants tomorrow, would your dashboards come with you?**
 
 ---
 
