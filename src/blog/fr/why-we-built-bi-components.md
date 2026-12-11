@@ -63,7 +63,7 @@ C'est ce qu'est [BI Components](https://unytics.io/bi-components/) aujourd'hui :
 
 Ni SQL ni chiffres : des noms. C'est comme SQL : n'importe quel outil l'écrit, n'importe quelle base y répond. Claude ou ChatGPT écrivent les balises dans une conversation. Un développeur les écrit dans une page. L'application peut les générer.
 
-**N'importe quel moteur y répond.** Supabase, Cube, le dbt Semantic Layer, MetricFlow ou les vues sémantiques de Snowflake derrière un petit hôte Python, ou DuckDB dans le navigateur, sur un fichier. Vos définitions, vos périodes comparables, les droits de la personne qui regarde. Rien à migrer.
+**N'importe quel moteur y répond.** Supabase, Cube, MetricFlow ou le dbt Semantic Layer derrière un petit hôte Python, DuckDB dans le navigateur sur un fichier, ou votre propre moteur par un [contrat documenté](https://unytics.io/bi-components/reference/query-contract/). Vos définitions, vos périodes comparables, les droits de la personne qui regarde. Rien à migrer.
 
 **Notre application n'a pas de client MCP.** Ses pages appellent une API HTTP ; les assistants atteignent le même moteur par un serveur MCP. C'est un choix : MCP est la porte des assistants, pas celle de l'application.
 
