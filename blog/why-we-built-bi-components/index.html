@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charts Are Everywhere in AI Assistants Now. Why We Still Built BI Components | Unytics Blog</title>
+    <meta name="description" content="Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code, with one backend for every client.">
+    <link rel="canonical" href="https://unytics.io/blog/why-we-built-bi-components/">
+
+    <!-- Alternate Language Links -->
+    <link rel="alternate" hreflang="en" href="https://unytics.io/blog/why-we-built-bi-components/">
+    <link rel="alternate" hreflang="fr" href="https://unytics.io/blog/fr/why-we-built-bi-components/">
+    <link rel="alternate" hreflang="x-default" href="https://unytics.io/blog/why-we-built-bi-components/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://unytics.io/blog/why-we-built-bi-components/">
+    <meta property="og:title" content="Charts Are Everywhere in AI Assistants Now. Why We Still Built BI Components | Unytics Blog">
+    <meta property="og:description" content="Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code, with one backend for every client.">
+    <meta property="og:site_name" content="Unytics">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="fr_FR">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://unytics.io/blog/why-we-built-bi-components/">
+    <meta name="twitter:title" content="Charts Are Everywhere in AI Assistants Now. Why We Still Built BI Components | Unytics Blog">
+    <meta name="twitter:description" content="Claude, ChatGPT and the BI vendors now draw live dashboards in a conversation. Most teams should build nothing. Here is the case where nothing fit, and why our answer became dashboards as code, with one backend for every client.">
+    <meta name="twitter:image" content="https://unytics.io/assets/unytics_social_image.png">
+
+    <!-- Open Graph Image -->
+    <meta property="og:image" content="https://unytics.io/assets/unytics_social_image.png">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+
+    <!-- Additional SEO -->
+    <meta name="author" content="Paul Marcombes">
+
+    <link rel="icon" href="/assets/favicon.ico">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-YHunZhK65WvaJpQXfwUD_.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+
+    
+</head>
+
+<body>
+    <a href="#content" class="skip-link">Skip to main content</a>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">Unytics</a>
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="fr">FR</button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">About Unytics</a></li>
+                <li><a href="https://unytics.io/book-meeting/" target="_blank" class="btn-primary">Free Data Call</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+        
+        <article class="blog-post">
+            <div class="container">
+                <div class="blog-post-topbar">
+                    <a href="/blog/" class="blog-back-link">&larr; Blog</a>
+                    <button class="btn-secondary newsletter-open-btn">Subscribe to Newsletter</button>
+                </div>
+                <div class="blog-post-header">
+                    <p class='blog-post-date'>2026-12-11</p>
+                    <h1>Charts Are Everywhere in AI Assistants Now. Why We Still Built BI Components</h1>
+                </div>
+                <div class="blog-post-content">
+                    <p>Ask an AI assistant for a chart of your sales. A year ago, you got a picture. Today, you get a live dashboard.</p>
+<p><a href="https://claude.com/changelog/claude-data-generally-available">Claude Data</a> has been generally available since 10 November 2026: each chart carries its query, and runs it again when you open it. ChatGPT's <a href="https://openai.com/index/put-data-to-work/">data agent</a> builds refreshable dashboards on your warehouse. And since <a href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/">MCP Apps</a> became part of the protocol in January, Metabase, Hex, Databricks and others show their own charts inside the conversation.</p>
+<p>Drawing the chart is no longer the hard part. Three questions are:</p>
+<ul>
+<li><strong>Where do the figures come from?</strong> Your definitions, or SQL the model just wrote?</li>
+<li><strong>Whose rights answer?</strong> The person looking, the person who shared, or a service account?</li>
+<li><strong>Where does the dashboard live?</strong> Only in the assistant, for people with an account there? Or also in your own app?</li>
+</ul>
+<hr />
+<h2>Most of the time, build nothing</h2>
+<p>I say it first, because it is what I advise in my missions.</p>
+<ul>
+<li><strong>Your readers already have Claude or ChatGPT at work?</strong> Use Claude Data or ChatGPT's data agent. Invest in certified queries and in a semantic layer (dbt, Cube, Looker).</li>
+<li><strong>All your data is on one platform?</strong> Use its agent and its embedding: Looker, Databricks, Snowflake, Power BI.</li>
+<li><strong>You have a BI tool your readers like?</strong> Plug in its MCP server. Readers keep their rights, the assistant gets your dashboards.</li>
+<li><strong>An analyst explores a file, once?</strong> Let the model draw the chart. That is fine.</li>
+</ul>
+<hr />
+<h2>The case where nothing fit</h2>
+<p>The first client is a large retail network. The need sounded simple: add a conversational interface to the app its teams use every day. Each constraint ruled out a family of products.</p>
+<ul>
+<li><strong>Thousands of readers, with no account.</strong> Store managers, regional managers, headquarters. No account on the warehouse, on a BI tool, or on an assistant. Everything that lives in the assistant was out.</li>
+<li><strong>Rights carried by the app.</strong> A store manager sees their store, a regional manager their region. These rights already exist, in the session of the app. Copying them into a vendor's user attributes makes a second source of truth.</li>
+<li><strong>The company's own metrics engine.</strong> A retail calendar, comparable stores, some queries on Snowflake, others on DuckDB. No platform takes that without a migration.</li>
+<li><strong>No price per seat.</strong> With a modest assumption, 3,000 readers at €20 a month, that is €720,000 a year to show figures the company already owns.</li>
+</ul>
+<p>So we built the missing piece: HTML tags that ask questions, answered by the company's engine. The model writes the tags. The engine writes the figures.</p>
+<hr />
+<h2>Then the assistants caught up</h2>
+<p>Once dashboards in Claude became ordinary, the next question was obvious. Could someone build a dashboard in a conversation, and find it in the app the next day? And could the app keep working for readers with no assistant account?</p>
+<p>The easy answer is a second stack: an MCP server for the assistants, the existing API for the app, and the definitions and rights written twice. That is exactly the divergence we had avoided. So we kept one backend.</p>
+<hr />
+<h2>Dashboards as code, one backend for every client</h2>
+<p>That is what <a href="https://unytics.io/bi-components/">BI Components</a> is today.</p>
+<p><strong>A dashboard is a few HTML tags.</strong></p>
+<pre><code class="language-html">&lt;score-card measure=&quot;revenue&quot; compare=&quot;year&quot;&gt;&lt;/score-card&gt;
+&lt;bar-chart measure=&quot;revenue&quot; by=&quot;region&quot;&gt;&lt;/bar-chart&gt;
+</code></pre>
+<p>No SQL, no figures: names. Claude or ChatGPT write them in a conversation. A developer writes them in a page. The app can generate them. The same tags, everywhere.</p>
+<p><strong>One backend answers them all.</strong> An MCP server for the assistants, an HTTP API for the app, in the same process. Same definitions, same engine, the rights of the person looking. In the example server, the <code>/api/queries</code> route and the <code>run_queries</code> MCP tool are one function.</p>
+<p><strong>Our app has no MCP client.</strong> Its pages call the HTTP API. That is a choice: MCP is the door for the assistants, not for the app.</p>
+<p><strong>A dashboard built in a conversation leaves it.</strong> Ask Claude for a live dashboard: it writes an artifact of tags that asks your server for its figures. Ask to save it: the same HTML is kept in your platform. It becomes a page of your app, for anyone your app signs in.</p>
+<p>What a model writes runs in a sealed frame, with no network. It can only ask for figures, and your engine checks every query. The browser is a first line; <a href="https://unytics.io/bi-components/guides/security/">the boundary is your engine</a>.</p>
+<hr />
+<h2>The public proof</h2>
+<p><a href="https://opendata.unytics.io">Open Data Analytics</a> runs this path in public, on open data. On 11 December 2026, in Claude, its connector answered the queries, Claude wrote a live BI Components artifact, then proposed it to the gallery. The pull request was reviewed and merged. The dashboard is now <a href="https://opendata.unytics.io/artifacts/paris-prix-m2-petits-grands-2025/">a public page</a>: the same HTML, outside Claude.</p>
+<p>That was tested in Claude. ChatGPT supports the same standard, but we have not tested it yet.</p>
+<hr />
+<h2>What it does not do</h2>
+<ul>
+<li><strong>It is not a BI tool.</strong> No editor, no scheduling, no user accounts. It puts dashboards in the apps you already have.</li>
+<li><strong>You need an engine.</strong> Your semantic layer, dbt, Cube, or at least a file of measures. And your engine enforces the rights: if it does not, nothing does.</li>
+<li><strong>The example server is an example.</strong> It has no authentication on the MCP side yet. That is the next piece of work.</li>
+<li><strong>It is young.</strong> One user in production. I would rather say it.</li>
+<li><strong>If all your readers have Claude, Claude Data does better</strong>, with nothing to install. The <a href="https://unytics.io/bi-components/compare/">comparisons</a> say when to choose something else.</li>
+</ul>
+<hr />
+<h2>Why we chose this</h2>
+<p>Assistants change every quarter. Last year, a picture. This autumn, a live dashboard. Next year, something else. The client your readers use will keep changing.</p>
+<p>What should not change is where the figures come from, and who may see them. So we put the value where it lasts: in the company's engine, its definitions and its rights, written once, answering every client. And in dashboards that are plain code, kept by the company, that open in Claude today, in the app tomorrow, and in whatever comes next.</p>
+<p>Ask yourself the question for your own setup: <strong>if you changed assistants tomorrow, would your dashboards and their definitions come with you?</strong></p>
+<hr />
+<p><em>You need figures people can trust in front of thousands of readers, with or without AI? <a href="https://unytics.io/book-meeting/">Let's talk about it in a 30-minute data chat</a>.</em></p>
+                </div>
+                <button class="btn-secondary newsletter-open-btn">Subscribe to Newsletter</button>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="/#pain-points">Pitfalls</a>
+                    <a href="/#services">Solutions</a>
+                    <a href="/#data-applications">Case Studies</a>
+                    <a href="/#about">Offers</a>
+                    <a href="/blog/">Blog</a>
+                </div>
+                <div class="footer-contact">
+                    <a href="#" class="copy-email" data-email="contact@unytics.io">contact@unytics.io</a>
+                    <a href="https://www.linkedin.com/in/paul-marcombes" target="_blank" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/unytics" target="_blank" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <p class="footer-copyright">&copy; 2026 Unytics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Email copied to clipboard!</div>
+
+    <!-- Newsletter Modal -->
+    <div id="newsletter-modal" class="newsletter-modal">
+        <div class="newsletter-modal-content">
+            <button class="newsletter-modal-close" aria-label="Close">&times;</button>
+            <iframe src="https://cdn.forms-content.sg-form.com/aebe3f17-38d0-11f1-b0e1-1649d933d8bb" title="Subscribe to Newsletter" scrolling="no"></iframe>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
