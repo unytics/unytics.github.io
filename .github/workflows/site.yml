@@ -10,9 +10,11 @@
 #   (project unytics-io-preview, created on the first run), at https://pr-<number>.unytics-io-preview.pages.dev/.
 #   The address is on the pull request ("View deployment"). Needs the CLOUDFLARE_ACCOUNT_ID secret and the
 #   "Cloudflare Pages: Edit" permission (account) on the token; without them the job only warns.
-# - Cloudflare: the purge needs the CLOUDFLARE_API_TOKEN secret, a token with the "Cache Purge" permission on the
-#   unytics.io zone. Without it the site is still deployed and
-#   the step only warns. Only this site's paths are purged: /bigfunctions/ and /bi-components/ are left alone.
+# - Cloudflare: the purge reads the secrets CLOUDFLARE_PURGE_TOKEN (a token that can only purge the cache of
+#   unytics.io, created and rotated by unytics/terraform) and CLOUDFLARE_ZONE_ID of the environment github-pages
+#   (master only), written by unytics/terraform (github/cloudflare_purge.tf). Without them the site is still
+#   deployed and the step only warns. CLOUDFLARE_API_TOKEN only serves the previews on Cloudflare Pages.
+#   Only this site's paths are purged: /bigfunctions/ and /bi-components/ are left alone.
 name: Site
 
 on:
@@ -195,16 +197,19 @@ jobs:
       # sitemaps..., and the folders /blog, /fr, /static and /assets by prefix.
       - uses: actions/checkout@v4
 
+      # The token: CLOUDFLARE_PURGE_TOKEN of the environment github-pages (above), set by unytics/terraform
       - name: Purge the Cloudflare cache
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+          ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           ZONE_NAME: unytics.io
         run: |
-          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::warning::Cloudflare cache not purged: no CLOUDFLARE_API_TOKEN secret in this repository"; exit 0; }
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$ZONE_ID" ]; then
+            echo "::warning::Cloudflare cache not purged: no CLOUDFLARE_PURGE_TOKEN or CLOUDFLARE_ZONE_ID in the environment github-pages (set by unytics/terraform)"; exit 0
+          fi
           api=https://api.cloudflare.com/client/v4
           auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
-          zone=$(curl -fsS -H "$auth" "$api/zones?name=$ZONE_NAME" | python3 -c 'import json, sys; print(json.load(sys.stdin)["result"][0]["id"])') \
-            || { echo "::warning::Cloudflare cache not purged: the zone $ZONE_NAME could not be read with this token"; exit 0; }
+          zone=$ZONE_ID
           body=$(python3 - <<'PY'
           import json, os, subprocess
           tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True, check=True).stdout.split()
@@ -222,4 +227,4 @@ jobs:
             curl -fsS -X POST -H "$auth" -H "Content-Type: application/json" --data "$request" "$api/zones/$zone/purge_cache" > /dev/null || failed=1
           done <<< "$body"
           if [ "$failed" = 0 ]; then echo "Cloudflare cache purged"
-          else echo "::warning::Cloudflare cache not purged: the token needs the Cache Purge permission on the zone $ZONE_NAME"; fi
+          else echo "::warning::Cloudflare cache not purged: refused with CLOUDFLARE_PURGE_TOKEN (zone $ZONE_NAME)"; fi
