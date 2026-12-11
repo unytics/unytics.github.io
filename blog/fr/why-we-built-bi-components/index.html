@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components | Unytics Blog</title>
+    <meta name="description" content="Demander un graphique à Claude prend dix secondes. Savoir d'où viennent les chiffres, qui a le droit de les voir et où retrouver ce tableau de bord demain, c'est une autre affaire. Le cas où rien ne convenait, et pourquoi nous avons construit BI Components.">
+    <link rel="canonical" href="https://unytics.io/blog/fr/why-we-built-bi-components/">
+
+    <!-- Alternate Language Links -->
+    <link rel="alternate" hreflang="en" href="https://unytics.io/blog/why-we-built-bi-components/">
+    <link rel="alternate" hreflang="fr" href="https://unytics.io/blog/fr/why-we-built-bi-components/">
+    <link rel="alternate" hreflang="x-default" href="https://unytics.io/blog/why-we-built-bi-components/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://unytics.io/blog/fr/why-we-built-bi-components/">
+    <meta property="og:title" content="Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components | Unytics Blog">
+    <meta property="og:description" content="Demander un graphique à Claude prend dix secondes. Savoir d'où viennent les chiffres, qui a le droit de les voir et où retrouver ce tableau de bord demain, c'est une autre affaire. Le cas où rien ne convenait, et pourquoi nous avons construit BI Components.">
+    <meta property="og:site_name" content="Unytics">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://unytics.io/blog/fr/why-we-built-bi-components/">
+    <meta name="twitter:title" content="Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components | Unytics Blog">
+    <meta name="twitter:description" content="Demander un graphique à Claude prend dix secondes. Savoir d'où viennent les chiffres, qui a le droit de les voir et où retrouver ce tableau de bord demain, c'est une autre affaire. Le cas où rien ne convenait, et pourquoi nous avons construit BI Components.">
+    <meta name="twitter:image" content="https://unytics.io/assets/unytics_social_image.png">
+
+    <!-- Open Graph Image -->
+    <meta property="og:image" content="https://unytics.io/assets/unytics_social_image.png">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+
+    <!-- Additional SEO -->
+    <meta name="author" content="Paul Marcombes">
+
+    <link rel="icon" href="/assets/favicon.ico">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-YHunZhK65WvaJpQXfwUD_.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+
+    
+</head>
+
+<body>
+    <a href="#content" class="skip-link">Aller au contenu principal</a>
+    <header>
+        <nav class="container">
+            <a href="/fr/" class="logo">Unytics</a>
+            <div class="language-switcher">
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn active" data-lang="fr">FR</button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/fr/">A propos d'Unytics</a></li>
+                <li><a href="https://unytics.io/book-meeting/" target="_blank" class="btn-primary">Appel Data Gratuit</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+        
+        <article class="blog-post">
+            <div class="container">
+                <div class="blog-post-topbar">
+                    <a href="/blog/fr/" class="blog-back-link">&larr; Blog</a>
+                    <button class="btn-secondary newsletter-open-btn">S'abonner à la Newsletter</button>
+                </div>
+                <div class="blog-post-header">
+                    <p class='blog-post-date'>2026-12-11</p>
+                    <h1>Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components</h1>
+                </div>
+                <div class="blog-post-content">
+                    <p>Lundi matin, une directrice commerciale ouvre Claude, l'assistant d'IA de son entreprise, et tape : « Montre-moi nos ventes du trimestre, par région. » Dix secondes plus tard, un graphique s'affiche, avec une phrase : « Le Sud-Ouest recule de 8 %. »</p>
+<p>Ça marche. C'est même bluffant. Puis viennent les questions.</p>
+<ul>
+<li><strong>D'où vient ce −8 % ?</strong> De la définition des ventes qu'utilise la finance, ou d'un calcul improvisé par l'IA ?</li>
+<li><strong>Qui a le droit de le voir ?</strong> Si elle transfère ce graphique à un directeur de magasin, verra-t-il les chiffres des autres régions ?</li>
+<li><strong>Où sera ce tableau de bord demain ?</strong> Perdu au fond d'une conversation, ou aussi dans l'application de l'équipe, pour ceux qui n'utilisent pas Claude ?</li>
+</ul>
+<p>Dessiner un graphique n'est plus difficile. Répondre à ces trois questions, si.</p>
+<hr />
+<h2>Souvent, il ne faut rien construire</h2>
+<p>Je suis consultant data, et c'est ce que je recommande le plus souvent. Si tous vos lecteurs ont déjà Claude ou ChatGPT au travail, servez-vous-en : ils créent désormais des tableaux de bord qui se recalculent à chaque ouverture. Ce sont de bons produits.</p>
+<hr />
+<h2>Le cas où rien ne convenait</h2>
+<p>Notre premier client, un grand réseau de distribution, voulait ajouter l'IA à l'application que ses équipes ouvrent tous les jours. Chaque contrainte éliminait une solution du marché.</p>
+<ul>
+<li><strong>Des milliers de lecteurs, sans compte.</strong> Directeurs de magasin, directeurs régionaux, siège : personne n'a de compte Claude. Les assistants d'IA étaient donc éliminés.</li>
+<li><strong>Des droits qui existent déjà.</strong> Un directeur de magasin voit son magasin, pas celui du voisin. Ces règles sont dans l'application ; les recopier ailleurs, c'est risquer qu'un jour les deux copies divergent.</li>
+<li><strong>Des calculs maison.</strong> L'entreprise calcule ses ventes à sa façon : son calendrier commercial, ses comparaisons d'une année sur l'autre. Ces règles vivent dans un programme à elle, son « moteur de calcul ». Aucun logiciel du marché ne s'en sert sans tout réécrire.</li>
+<li><strong>Pas de prix par lecteur.</strong> À 20 € par mois et par lecteur, 3 000 lecteurs coûtent 720 000 € par an, pour des chiffres que l'entreprise possède déjà.</li>
+</ul>
+<hr />
+<h2>L'idée : l'IA écrit la question, pas les chiffres</h2>
+<p>Quand une IA dessine un graphique, elle calcule souvent les chiffres elle-même, puis les recopie : une erreur passe inaperçue. Nous avons pris le chemin inverse : l'IA écrit seulement la question, et le moteur de calcul de l'entreprise y répond.</p>
+<p>C'est BI Components : une brique logicielle gratuite et open source, que les développeurs ajoutent à une application. Avec elle, un tableau de bord s'écrit ainsi :</p>
+<pre><code class="language-html">&lt;score-card measure=&quot;ventes&quot; compare=&quot;year&quot;&gt;&lt;/score-card&gt;
+&lt;line-chart measure=&quot;ventes&quot; time=&quot;month&quot;&gt;&lt;/line-chart&gt;
+&lt;bar-chart measure=&quot;ventes&quot; by=&quot;region&quot;&gt;&lt;/bar-chart&gt;
+</code></pre>
+<p>Ce sont l'IA ou un développeur qui écrivent ces lignes, mais elles se lisent : le total des ventes comparé à l'an dernier, une courbe mois par mois, des barres par région. Aucun chiffre, seulement des noms.</p>
+<p>À l'ouverture, chaque élément pose sa question au moteur : « les ventes, par mois », « les ventes, par région ». L'application, où chacun se connecte avec son identifiant, dit au moteur qui regarde. Le moteur calcule avec sa propre définition des ventes, et ne renvoie que ce que cette personne a le droit de voir. Le directeur de magasin voit son magasin ; la directrice commerciale voit tout.</p>
+<hr />
+<h2>« Des dashboards en code. N'importe quel client les écrit, n'importe quel moteur y répond. »</h2>
+<p>C'est notre formule. Un dashboard est un tableau de bord. « En code » : c'est un petit texte, comme celui ci-dessus, qu'on écrit, relit, copie et range. Le « client », ici, n'est pas l'entreprise cliente mais le logiciel qui écrit ce texte : Claude ou ChatGPT dans une conversation, un développeur dans une page, l'IA intégrée à une application. De l'autre côté, n'importe quel moteur répond : celui que l'entreprise a déjà ou, si elle n'en a pas, un outil du marché qui joue ce rôle. Rien à déménager.</p>
+<p>Pensez au langage SQL, la façon standard d'interroger une base de données : des centaines de logiciels l'écrivent, presque toutes les bases y répondent. BI Components fait la même chose pour les tableaux de bord : le langage entre votre IA et vos données. Écrit une fois — dans une conversation, dans votre code ou par votre application — un tableau de bord s'ouvre partout, sur le moteur que vous avez déjà.</p>
+<p>Revenons à notre directrice commerciale. Son Claude est relié au moteur de l'entreprise par un connecteur, une connexion installée une fois par l'équipe informatique. Elle construit son tableau de bord dans la conversation et demande à l'enregistrer : le même texte est rangé sur le serveur de l'entreprise. Le lendemain, il s'ouvre dans l'application de l'équipe, pour les directeurs de magasin qui n'ont pas Claude, chacun avec ses chiffres.</p>
+<p>Un mot sur la sécurité. Un texte écrit par une IA peut contenir des erreurs. Il s'affiche donc dans un cadre isolé du reste de l'application, et la seule chose qu'il puisse faire, c'est demander des chiffres. Le moteur vérifie chaque demande, avec les droits de qui la fait.</p>
+<hr />
+<h2>La preuve, en public</h2>
+<p><a href="https://opendata.unytics.io">Open Data Analytics</a>, notre site de tableaux de bord sur des données publiques, montre ce fonctionnement en public. Le 11 décembre 2026, une conversation dans Claude a produit un tableau de bord sur le prix au mètre carré à Paris, puis, à la demande de la personne, l'a proposé à la galerie du site. Après relecture par un humain, il est devenu <a href="https://opendata.unytics.io/artifacts/paris-prix-m2-petits-grands-2025/">une page du site</a> : le même texte, hors de Claude.</p>
+<p>Ce chemin fonctionne dans Claude. ChatGPT accepte le même type de connecteur, mais nous ne l'avons pas encore testé.</p>
+<hr />
+<h2>Ce que BI Components ne fait pas</h2>
+<ul>
+<li><strong>Ce n'est pas un logiciel de tableaux de bord complet</strong> : ni outil pour les dessiner à la souris, ni gestion des comptes. Il se glisse dans les applications que vous avez déjà.</li>
+<li><strong>Il faut un moteur de calcul.</strong> L'application dit qui regarde, mais c'est le moteur qui applique les droits : s'il ne le fait pas, personne ne le fait.</li>
+<li><strong>Le connecteur pour les assistants n'est pas fini.</strong> Celui que nous fournissons en exemple ne vérifie pas encore qui l'utilise depuis Claude : l'entreprise doit l'ajouter avant de l'ouvrir à ses équipes. Notre directrice commerciale est une illustration ; chez le premier client, tout passe par l'application, qui identifie chacun.</li>
+<li><strong>C'est jeune.</strong> Un seul client l'utilise au quotidien. Je préfère le dire.</li>
+</ul>
+<hr />
+<h2>Pourquoi nous l'avons construit</h2>
+<p>Les assistants changent tous les trimestres. Il y a un an, ils dessinaient des images ; cet automne, des tableaux de bord qui se mettent à jour ; l'an prochain, autre chose.</p>
+<p>Ce qui ne doit pas changer, c'est d'où viennent les chiffres et qui a le droit de les voir. Nous avons donc misé sur ce qui dure : le moteur de l'entreprise, ses définitions et ses droits, écrits une fois. Et des tableaux de bord en petit texte, rangés chez elle, qui s'ouvrent dans Claude aujourd'hui, dans l'application demain, et dans ce qui viendra ensuite.</p>
+<p>Posez-vous la question : <strong>si vous changiez d'assistant demain, vos tableaux de bord vous suivraient-ils ?</strong></p>
+<hr />
+<p><em>Vous devez mettre des chiffres fiables sous les yeux de milliers de lecteurs, avec ou sans IA ? <a href="https://unytics.io/book-meeting/">Parlons-en lors d'un échange data de 30 minutes</a>.</em></p>
+                </div>
+                <button class="btn-secondary newsletter-open-btn">S'abonner à la Newsletter</button>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="/fr/#pain-points">Pièges</a>
+                    <a href="/fr/#services">Solutions</a>
+                    <a href="/fr/#data-applications">Cas Clients</a>
+                    <a href="/fr/#about">Offres</a>
+                    <a href="/blog/fr/">Blog</a>
+                </div>
+                <div class="footer-contact">
+                    <a href="#" class="copy-email" data-email="contact@unytics.io">contact@unytics.io</a>
+                    <a href="https://www.linkedin.com/in/paul-marcombes" target="_blank" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/unytics" target="_blank" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <p class="footer-copyright">&copy; 2026 Unytics. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Email copié dans le presse-papier !</div>
+
+    <!-- Newsletter Modal -->
+    <div id="newsletter-modal" class="newsletter-modal">
+        <div class="newsletter-modal-content">
+            <button class="newsletter-modal-close" aria-label="Close">&times;</button>
+            <iframe src="https://cdn.forms-content.sg-form.com/7a15104f-38d2-11f1-b0e1-1649d933d8bb" title="S'abonner à la Newsletter" scrolling="no"></iframe>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
