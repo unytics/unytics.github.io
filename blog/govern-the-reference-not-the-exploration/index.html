@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everyone Has Their Own Numbers in Claude: Govern the Reference, Not the Exploration | Unytics Blog</title>
+    <meta name="description" content="Business teams now explore data in Claude, and data teams fear the chaos: no governance, different figures in every conversation. Forbidding Claude or adding another BI tool won't fix it. Two answers will: shared definitions behind the assistant, and a way to promote a dashboard to the reference, reviewed like a pull request. Open Data Analytics runs that loop in public.">
+    <link rel="canonical" href="https://unytics.io/blog/govern-the-reference-not-the-exploration/">
+
+    <!-- Alternate Language Links -->
+    <link rel="alternate" hreflang="en" href="https://unytics.io/blog/govern-the-reference-not-the-exploration/">
+    <link rel="alternate" hreflang="fr" href="https://unytics.io/blog/fr/govern-the-reference-not-the-exploration/">
+    <link rel="alternate" hreflang="x-default" href="https://unytics.io/blog/govern-the-reference-not-the-exploration/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://unytics.io/blog/govern-the-reference-not-the-exploration/">
+    <meta property="og:title" content="Everyone Has Their Own Numbers in Claude: Govern the Reference, Not the Exploration | Unytics Blog">
+    <meta property="og:description" content="Business teams now explore data in Claude, and data teams fear the chaos: no governance, different figures in every conversation. Forbidding Claude or adding another BI tool won't fix it. Two answers will: shared definitions behind the assistant, and a way to promote a dashboard to the reference, reviewed like a pull request. Open Data Analytics runs that loop in public.">
+    <meta property="og:site_name" content="Unytics">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="fr_FR">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://unytics.io/blog/govern-the-reference-not-the-exploration/">
+    <meta name="twitter:title" content="Everyone Has Their Own Numbers in Claude: Govern the Reference, Not the Exploration | Unytics Blog">
+    <meta name="twitter:description" content="Business teams now explore data in Claude, and data teams fear the chaos: no governance, different figures in every conversation. Forbidding Claude or adding another BI tool won't fix it. Two answers will: shared definitions behind the assistant, and a way to promote a dashboard to the reference, reviewed like a pull request. Open Data Analytics runs that loop in public.">
+    <meta name="twitter:image" content="https://unytics.io/assets/unytics_social_image.png">
+
+    <!-- Open Graph Image -->
+    <meta property="og:image" content="https://unytics.io/assets/unytics_social_image.png">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+
+    <!-- Additional SEO -->
+    <meta name="author" content="Paul Marcombes">
+
+    <link rel="icon" href="/assets/favicon.ico">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-YHunZhK65WvaJpQXfwUD_.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+
+    
+</head>
+
+<body>
+    <a href="#content" class="skip-link">Skip to main content</a>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">Unytics</a>
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="fr">FR</button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">About Unytics</a></li>
+                <li><a href="https://unytics.io/book-meeting/" target="_blank" class="btn-primary">Free Data Call</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+        
+        <article class="blog-post">
+            <div class="container">
+                <div class="blog-post-topbar">
+                    <a href="/blog/" class="blog-back-link">&larr; Blog</a>
+                    <button class="btn-secondary newsletter-open-btn">Subscribe to Newsletter</button>
+                </div>
+                <div class="blog-post-header">
+                    <p class='blog-post-date'>2026-12-11</p>
+                    <h1>Everyone Has Their Own Numbers in Claude: Govern the Reference, Not the Exploration</h1>
+                </div>
+                <div class="blog-post-content">
+                    <p>More and more business people open Claude when they have a question about their data. They upload an export, plug in a connector, ask for a chart, and get a dashboard in two minutes. It's fast, it's useful, and it makes data teams uneasy.</p>
+<p>Because the next meeting looks like this: three people, three conversations, three numbers for the same revenue. One filtered out returns, one didn't, one took the fiscal year. Nobody can say which is right, and nobody knows where the figures came from. For a Head of Data, it feels like losing control of what we spent years building: one version of the truth.</p>
+<p>The usual reflexes are to forbid Claude, or to add yet another BI tool and ask people to go back to it. Neither works. People don't give up a tool that answers in two minutes, and a second tool just adds a second place where numbers diverge.</p>
+<p>I think there is a third way: <strong>keep one tool for exploration, and add a governance layer behind it.</strong> Exploration stays free and local. The reference stays governed. That layer has two parts.</p>
+<hr />
+<h2>1. Behind the Assistant: Definitions It Can't Get Wrong</h2>
+<p>The figures diverge because each conversation recomputes them its own way. The first answer is not to control the conversation, but what it reads.</p>
+<p>When the assistant reads a shared context — the definitions of your measures, the dimensions you expose, the rights of the person asking — it no longer has to guess what "revenue" means. It asks for <code>revenue</code>, and your engine answers with <em>its</em> definition, filtered to what that person may see. Three conversations, one number.</p>
+<p>That's the idea behind <a href="https://unytics.io/bi-components/">BI Components</a>: <em>dashboards as code — any client writes them, any engine answers them.</em> A dashboard is a few HTML tags, each asking a question: <code>&lt;score-card measure="revenue" compare="year"&gt;</code>. Claude writes them in a conversation, your developers in your code, your app can generate them; your semantic layer answers. Written once, the dashboard opens anywhere, on the engine you already have.</p>
+<p>Exploration keeps its freedom. A tag can also ask a question nobody planned, in plain SQL on the tables you expose, checked against a list of safe functions. And when a page writes its own view — a join, a filter, a computed column — the answers computed from it are marked as not certified, with an "Exploratory" badge on the chart: the reader sees the difference between a measure the data team stands behind and a calculation someone just tried.</p>
+<hr />
+<h2>2. After the Exploration: Promoting a Dashboard to the Reference</h2>
+<p>Shared definitions settle the figures. They don't settle the dashboards: dozens of them, in dozens of conversations, some excellent, most disposable. Which ones does the company keep?</p>
+<p>The second answer comes from software: <strong>promotion by contribution request.</strong> After exploring in Claude, anyone can propose to promote their dashboard to a central registry of reference dashboards. The proposal is a pull request: a small file, readable in a diff, reviewed before it becomes a reference.</p>
+<p>The review has two layers:</p>
+<ul>
+<li><strong>A machine first.</strong> It checks the rules — security, sources, rendering — and recomputes the key figures of the dashboard independently, to compare them with what the page states.</li>
+<li><strong>Then the central team.</strong> It answers the questions no machine settles: is this the right question? Does the company need this dashboard, or does it duplicate one? Is it worth being <em>the</em> reference?</li>
+</ul>
+<p>And the loop goes on. Anyone can take a reference dashboard into their own Claude, adapt it, and propose a new version. The reference evolves through contributions, not through tickets.</p>
+<hr />
+<h2>The Public Example: Open Data Analytics</h2>
+<p>We built this loop in public, on open data: <a href="https://opendata.unytics.io">Open Data Analytics</a>. Here is what exists today.</p>
+<ol>
+<li><strong>Explore.</strong> Add the connector to Claude and ask a question. Claude searches a curated catalog of open datasets — each with its publisher, licence, columns with their units, and known pitfalls — computes with DuckDB on the server, and draws a live BI Components dashboard in the conversation.</li>
+<li><strong>Propose.</strong> When the person asks, Claude sends the page to the connector. It checks the page against the rules of the gallery, answers with what to fix when it fails, then opens a pull request. No GitHub account needed. The connector can open a pull request; no code path lets it merge one.</li>
+<li><strong>Review.</strong> Once a day, an agent reviews every open proposal: scope, scripts, personal data, licence, rendering, relevance, and two or three key figures recomputed with DuckDB. It merges, asks for changes, or declines, and explains why in a comment. The maintainer can still step in.</li>
+<li><strong>Reference.</strong> Once merged, the dashboard joins the <a href="https://opendata.unytics.io">gallery</a>. Readers vote, and report what looks wrong: three reports hide a dashboard until a maintainer decides.</li>
+</ol>
+<p>A real case. In a conversation, someone analyzed the 2026 El Niño from two NOAA indices that weren't in the catalog yet, and proposed a dashboard with a careful finding: <strong>a record since 1950 on NOAA's traditional index, but only fourth so far on its relative index</strong>, now used for official monitoring. A maintainer added two small mirrors of NOAA's files, then the review recomputed the figures — latest traditional index stated 2.73, recomputed 2.73; latest relative index 2.15, recomputed 2.15; the ranking that makes 2026 fourth — and <a href="https://github.com/unytics/open-data-analytics/pull/33">merged it</a>.</p>
+<p>And the iteration loop? Half of it exists. <strong>Proposing a new version of a gallery dashboard works today</strong>: the connector takes the id of an existing dashboard and opens an "Update" pull request, and the review checks that the new version keeps or improves the live one. <strong>Taking a reference dashboard into Claude is the next step</strong>: the catalog tells Claude which gallery dashboards use a source, and every dashboard can be downloaded as an HTML file, but no tool of the connector hands a dashboard to Claude to iterate on yet.</p>
+<hr />
+<h2>What Changes for the Data Team</h2>
+<p>The data team no longer tries to control every conversation. It owns three things:</p>
+<ul>
+<li><strong>The definitions</strong> that the assistant reads: measures, dimensions, rights. That's where "one version of the truth" now lives — not in a BI tool, but behind every client.</li>
+<li><strong>The rules and the review</strong> of promotions: written once, applied by a machine every day, with the team's judgement on top. When the review gets something wrong, fix its instructions, not the pull request: the loop I described in <a href="https://unytics.io/blog/the-platform-that-learns/">The Platform That Learns</a>.</li>
+<li><strong>The registry</strong> of reference dashboards: what the company agrees to look at together.</li>
+</ul>
+<p>And exploration feeds the reference. A question that keeps coming back in conversations is a candidate for a dashboard; an exploratory calculation that keeps being useful is a candidate for a certified measure. As the BI Components guide puts it: <em>when a view keeps being useful, make it a measure.</em></p>
+<hr />
+<h2>What It Doesn't Prove Yet</h2>
+<ul>
+<li><strong>No certified measures on Open Data Analytics.</strong> Its sources are curated — licence, units, pitfalls — but each dashboard writes its own SQL on the tables, within a list of safe functions. Certified measures are the part of the model that the public example doesn't show; on your data, they come from your engine.</li>
+<li><strong>Open data, no rights.</strong> Every reader of the gallery sees everything. In a company, the engine must apply the rights of the person looking; BI Components is designed for that, but the gallery doesn't demonstrate it.</li>
+<li><strong>Recomputing isn't validating.</strong> The review recomputes figures with the page's own queries: it catches a wrong number, not a wrong question or a misleading definition. That's exactly why the definitions must live behind the assistant.</li>
+<li><strong>A model judges relevance.</strong> On the gallery, the merge is automatic and the maintainer steps in by exception. In a company, I would keep a human approval of the central team on every reference.</li>
+<li><strong>Small numbers.</strong> Eleven dashboards, eleven sources, four proposals through the connector, one reviewed by the automated review so far; no update proposed yet. The loop works; its behavior at volume is untested. And proposing has been tested in Claude only.</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<p>Your business teams will explore data in Claude, whether you like it or not. Forbidding it pushes them to exports; adding another tool adds another truth. Keep one tool for exploration, and govern two things: the definitions the assistant reads, and the way a dashboard becomes a reference.</p>
+<p>Ask yourself the question about your own company: <strong>when someone builds a great dashboard in Claude tomorrow, how does it become the company's reference — and who checks its figures?</strong></p>
+<p>You can try the whole loop on <a href="https://opendata.unytics.io">opendata.unytics.io</a>: the <a href="https://opendata.unytics.io/use-in-claude/">connector</a>, the <a href="https://opendata.unytics.io/vision/">vision</a> and the <a href="https://github.com/unytics/open-data-analytics/blob/main/.claude/skills/review-dashboard-prs/SKILL.md">review instructions</a>, in the open.</p>
+<hr />
+<p><em>Your business teams are already in Claude, and you're wondering how to keep one version of the truth? <a href="https://unytics.io/book-meeting/">Let's talk about it in a 30-minute data chat</a>.</em></p>
+                </div>
+                <button class="btn-secondary newsletter-open-btn">Subscribe to Newsletter</button>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="/#pain-points">Pitfalls</a>
+                    <a href="/#services">Solutions</a>
+                    <a href="/#data-applications">Case Studies</a>
+                    <a href="/#about">Offers</a>
+                    <a href="/blog/">Blog</a>
+                </div>
+                <div class="footer-contact">
+                    <a href="#" class="copy-email" data-email="contact@unytics.io">contact@unytics.io</a>
+                    <a href="https://www.linkedin.com/in/paul-marcombes" target="_blank" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/unytics" target="_blank" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <p class="footer-copyright">&copy; 2026 Unytics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Email copied to clipboard!</div>
+
+    <!-- Newsletter Modal -->
+    <div id="newsletter-modal" class="newsletter-modal">
+        <div class="newsletter-modal-content">
+            <button class="newsletter-modal-close" aria-label="Close">&times;</button>
+            <iframe src="https://cdn.forms-content.sg-form.com/aebe3f17-38d0-11f1-b0e1-1649d933d8bb" title="Subscribe to Newsletter" scrolling="no"></iframe>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
