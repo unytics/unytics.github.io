@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components | Unytics Blog</title>
+    <meta name="description" content="Claude, ChatGPT et les éditeurs de BI affichent désormais des tableaux de bord vivants dans une conversation. Dans la plupart des cas, il ne faut rien construire. Voici le cas où rien ne convenait, et pourquoi notre réponse est devenue : des tableaux de bord en code, un seul backend pour tous les clients.">
+    <link rel="canonical" href="https://unytics.io/blog/fr/why-we-built-bi-components/">
+
+    <!-- Alternate Language Links -->
+    <link rel="alternate" hreflang="en" href="https://unytics.io/blog/why-we-built-bi-components/">
+    <link rel="alternate" hreflang="fr" href="https://unytics.io/blog/fr/why-we-built-bi-components/">
+    <link rel="alternate" hreflang="x-default" href="https://unytics.io/blog/why-we-built-bi-components/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://unytics.io/blog/fr/why-we-built-bi-components/">
+    <meta property="og:title" content="Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components | Unytics Blog">
+    <meta property="og:description" content="Claude, ChatGPT et les éditeurs de BI affichent désormais des tableaux de bord vivants dans une conversation. Dans la plupart des cas, il ne faut rien construire. Voici le cas où rien ne convenait, et pourquoi notre réponse est devenue : des tableaux de bord en code, un seul backend pour tous les clients.">
+    <meta property="og:site_name" content="Unytics">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://unytics.io/blog/fr/why-we-built-bi-components/">
+    <meta name="twitter:title" content="Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components | Unytics Blog">
+    <meta name="twitter:description" content="Claude, ChatGPT et les éditeurs de BI affichent désormais des tableaux de bord vivants dans une conversation. Dans la plupart des cas, il ne faut rien construire. Voici le cas où rien ne convenait, et pourquoi notre réponse est devenue : des tableaux de bord en code, un seul backend pour tous les clients.">
+    <meta name="twitter:image" content="https://unytics.io/assets/unytics_social_image.png">
+
+    <!-- Open Graph Image -->
+    <meta property="og:image" content="https://unytics.io/assets/unytics_social_image.png">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+
+    <!-- Additional SEO -->
+    <meta name="author" content="Paul Marcombes">
+
+    <link rel="icon" href="/assets/favicon.ico">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-YHunZhK65WvaJpQXfwUD_.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+
+    
+</head>
+
+<body>
+    <a href="#content" class="skip-link">Aller au contenu principal</a>
+    <header>
+        <nav class="container">
+            <a href="/fr/" class="logo">Unytics</a>
+            <div class="language-switcher">
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn active" data-lang="fr">FR</button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/fr/">A propos d'Unytics</a></li>
+                <li><a href="https://unytics.io/book-meeting/" target="_blank" class="btn-primary">Appel Data Gratuit</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+        
+        <article class="blog-post">
+            <div class="container">
+                <div class="blog-post-topbar">
+                    <a href="/blog/fr/" class="blog-back-link">&larr; Blog</a>
+                    <button class="btn-secondary newsletter-open-btn">S'abonner à la Newsletter</button>
+                </div>
+                <div class="blog-post-header">
+                    <p class='blog-post-date'>2026-12-11</p>
+                    <h1>Les graphiques sont partout dans les assistants d'IA. Pourquoi nous avons quand même construit BI Components</h1>
+                </div>
+                <div class="blog-post-content">
+                    <p>Demandez à un assistant d'IA un graphique de vos ventes. Il y a un an, vous obteniez une image. Aujourd'hui, vous obtenez un tableau de bord vivant.</p>
+<p><a href="https://claude.com/changelog/claude-data-generally-available">Claude Data</a> est disponible pour tous depuis le 10 novembre 2026 : chaque graphique porte sa requête, et la rejoue à l'ouverture. Le <a href="https://openai.com/index/put-data-to-work/">Data agent de ChatGPT</a> construit des tableaux de bord rafraîchissables sur votre entrepôt. Et depuis que <a href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/">MCP Apps</a> fait partie du protocole, en janvier, Metabase, Hex, Databricks et d'autres affichent leurs propres graphiques dans la conversation.</p>
+<p>Dessiner le graphique n'est plus le plus difficile. Trois questions le sont :</p>
+<ul>
+<li><strong>D'où viennent les chiffres ?</strong> De vos définitions, ou d'un SQL que le modèle vient d'écrire ?</li>
+<li><strong>Avec quels droits ?</strong> Ceux de la personne qui regarde, de celle qui a partagé, ou d'un compte de service ?</li>
+<li><strong>Où vit le tableau de bord ?</strong> Seulement dans l'assistant, pour ceux qui y ont un compte ? Ou aussi dans votre propre application ?</li>
+</ul>
+<hr />
+<h2>Dans la plupart des cas, ne construisez rien</h2>
+<p>Je le dis d'abord, parce que c'est ce que je conseille en mission.</p>
+<ul>
+<li><strong>Vos lecteurs ont déjà Claude ou ChatGPT au travail ?</strong> Prenez Claude Data ou le Data agent de ChatGPT. Investissez dans les requêtes certifiées et dans une couche sémantique (dbt, Cube, Looker).</li>
+<li><strong>Toutes vos données sont sur une seule plateforme ?</strong> Prenez son agent et son embarqué : Looker, Databricks, Snowflake, Power BI.</li>
+<li><strong>Vous avez un outil de BI que vos lecteurs aiment ?</strong> Branchez son serveur MCP. Les lecteurs gardent leurs droits, l'assistant gagne vos tableaux de bord.</li>
+<li><strong>Un analyste explore un fichier, une fois ?</strong> Laissez le modèle dessiner. C'est très bien.</li>
+</ul>
+<hr />
+<h2>Le cas où rien ne convenait</h2>
+<p>Le premier client est un grand réseau de distribution. Le besoin semblait simple : ajouter une interface conversationnelle à l'application que ses équipes utilisent tous les jours. Chaque contrainte éliminait une famille de produits.</p>
+<ul>
+<li><strong>Des milliers de lecteurs, sans compte.</strong> Directeurs de magasin, directeurs régionaux, siège. Aucun compte sur l'entrepôt, sur un outil de BI, ni sur un assistant. Tout ce qui vit dans l'assistant tombait.</li>
+<li><strong>Des droits portés par l'application.</strong> Un directeur de magasin voit son magasin, un directeur régional sa région. Ces droits existent déjà, dans la session de l'application. Les recopier en attributs d'utilisateur chez un éditeur, c'est créer une deuxième source de vérité.</li>
+<li><strong>Le moteur de métriques de l'entreprise.</strong> Un calendrier commercial, des magasins comparables, certaines requêtes sur Snowflake, d'autres sur DuckDB. Aucune plateforme ne reprend cela sans migration.</li>
+<li><strong>Pas de prix par siège.</strong> Avec une hypothèse modeste, 3 000 lecteurs à 20 € par mois, c'est 720 000 € par an pour afficher des chiffres que l'entreprise possède déjà.</li>
+</ul>
+<p>Nous avons donc construit la pièce manquante : des balises HTML qui posent des questions, répondues par le moteur de l'entreprise. Le modèle écrit les balises. Le moteur écrit les chiffres.</p>
+<hr />
+<h2>Puis les assistants ont rattrapé le sujet</h2>
+<p>Une fois les tableaux de bord dans Claude devenus banals, la question suivante était évidente. Peut-on construire un tableau de bord dans une conversation, et le retrouver le lendemain dans l'application ? Et l'application peut-elle continuer à servir des lecteurs sans compte d'assistant ?</p>
+<p>La réponse facile, c'est une deuxième pile : un serveur MCP pour les assistants, l'API existante pour l'application, et les définitions et les droits écrits deux fois. C'est exactement la divergence que nous avions évitée. Nous avons donc gardé un seul backend.</p>
+<hr />
+<h2>Des tableaux de bord en code, un seul backend pour tous les clients</h2>
+<p>C'est ce qu'est <a href="https://unytics.io/bi-components/">BI Components</a> aujourd'hui.</p>
+<p><strong>Un tableau de bord, c'est quelques balises HTML.</strong></p>
+<pre><code class="language-html">&lt;score-card measure=&quot;chiffre_affaires&quot; compare=&quot;year&quot;&gt;&lt;/score-card&gt;
+&lt;bar-chart measure=&quot;chiffre_affaires&quot; by=&quot;region&quot;&gt;&lt;/bar-chart&gt;
+</code></pre>
+<p>Ni SQL ni chiffres : des noms. Claude ou ChatGPT les écrivent dans une conversation. Un développeur les écrit dans une page. L'application peut les générer. Les mêmes balises, partout.</p>
+<p><strong>Un seul backend leur répond à tous.</strong> Un serveur MCP pour les assistants, une API HTTP pour l'application, dans le même processus. Mêmes définitions, même moteur, les droits de la personne qui regarde. Dans le serveur d'exemple, la route <code>/api/queries</code> et l'outil MCP <code>run_queries</code> sont une seule et même fonction.</p>
+<p><strong>Notre application n'a pas de client MCP.</strong> Ses pages appellent l'API HTTP. C'est un choix : MCP est la porte des assistants, pas celle de l'application.</p>
+<p><strong>Un tableau de bord construit dans une conversation en sort.</strong> Demandez à Claude un tableau de bord vivant : il écrit un artefact fait de balises, qui demande ses chiffres à votre serveur. Demandez-lui de l'enregistrer : le même HTML est gardé dans votre plateforme. Il devient une page de votre application, pour toute personne que votre application connecte.</p>
+<p>Ce qu'écrit un modèle tourne dans un cadre isolé, sans réseau. Il peut seulement demander des chiffres, et votre moteur vérifie chaque requête. Le navigateur est une première ligne ; <a href="https://unytics.io/bi-components/guides/security/">la frontière, c'est votre moteur</a>.</p>
+<hr />
+<h2>La preuve publique</h2>
+<p><a href="https://opendata.unytics.io">Open Data Analytics</a> fait tourner ce chemin en public, sur des données ouvertes. Le 11 décembre 2026, dans Claude, son connecteur a répondu aux requêtes, Claude a écrit un artefact BI Components vivant, puis l'a proposé à la galerie. La pull request a été relue et fusionnée. Le tableau de bord est maintenant <a href="https://opendata.unytics.io/artifacts/paris-prix-m2-petits-grands-2025/">une page publique</a> : le même HTML, hors de Claude.</p>
+<p>C'est testé dans Claude. ChatGPT prend en charge le même standard, mais nous ne l'avons pas encore testé.</p>
+<hr />
+<h2>Ce que BI Components ne fait pas</h2>
+<ul>
+<li><strong>Ce n'est pas un outil de BI.</strong> Pas d'éditeur, pas de planification, pas de comptes utilisateurs. Il met des tableaux de bord dans les applications que vous avez déjà.</li>
+<li><strong>Il vous faut un moteur.</strong> Votre couche sémantique, dbt, Cube, ou au minimum un fichier de mesures. Et c'est votre moteur qui applique les droits : s'il ne le fait pas, personne ne le fait.</li>
+<li><strong>Le serveur d'exemple est un exemple.</strong> Il n'a pas encore d'authentification côté MCP. C'est le prochain chantier.</li>
+<li><strong>Il est jeune.</strong> Un utilisateur en production. Je préfère le dire.</li>
+<li><strong>Si tous vos lecteurs ont Claude, Claude Data fait mieux</strong>, sans rien à installer. Les <a href="https://unytics.io/bi-components/compare/">comparaisons</a> disent quand choisir autre chose.</li>
+</ul>
+<hr />
+<h2>Pourquoi nous avons fait ce choix</h2>
+<p>Les assistants changent chaque trimestre. L'an dernier, une image. Cet automne, un tableau de bord vivant. L'an prochain, autre chose. Le client qu'utilisent vos lecteurs ne cessera pas de changer.</p>
+<p>Ce qui ne doit pas changer, c'est d'où viennent les chiffres, et qui a le droit de les voir. Nous avons donc mis la valeur là où elle dure : dans le moteur de l'entreprise, ses définitions et ses droits, écrits une fois, qui répondent à tous les clients. Et dans des tableaux de bord qui sont du code, gardés par l'entreprise, qui s'ouvrent dans Claude aujourd'hui, dans l'application demain, et dans ce qui viendra ensuite.</p>
+<p>Posez-vous la question pour votre propre organisation : <strong>si vous changiez d'assistant demain, vos tableaux de bord et leurs définitions vous suivraient-ils ?</strong></p>
+<hr />
+<p><em>Vous devez mettre des chiffres fiables sous les yeux de milliers de lecteurs, avec ou sans IA ? <a href="https://unytics.io/book-meeting/">Parlons-en lors d'un échange data de 30 minutes</a>.</em></p>
+                </div>
+                <button class="btn-secondary newsletter-open-btn">S'abonner à la Newsletter</button>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="/fr/#pain-points">Pièges</a>
+                    <a href="/fr/#services">Solutions</a>
+                    <a href="/fr/#data-applications">Cas Clients</a>
+                    <a href="/fr/#about">Offres</a>
+                    <a href="/blog/fr/">Blog</a>
+                </div>
+                <div class="footer-contact">
+                    <a href="#" class="copy-email" data-email="contact@unytics.io">contact@unytics.io</a>
+                    <a href="https://www.linkedin.com/in/paul-marcombes" target="_blank" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/unytics" target="_blank" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <p class="footer-copyright">&copy; 2026 Unytics. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Email copié dans le presse-papier !</div>
+
+    <!-- Newsletter Modal -->
+    <div id="newsletter-modal" class="newsletter-modal">
+        <div class="newsletter-modal-content">
+            <button class="newsletter-modal-close" aria-label="Close">&times;</button>
+            <iframe src="https://cdn.forms-content.sg-form.com/7a15104f-38d2-11f1-b0e1-1649d933d8bb" title="S'abonner à la Newsletter" scrolling="no"></iframe>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
