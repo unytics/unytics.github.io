@@ -1,6 +1,7 @@
 # One-shot: deletes the branches of merged or closed pull requests. To be removed once used.
-# Kept: the default branch, protected branches, gh-pages, previews, the Pages source branch, deployment refs,
-# branches with an open pull request or no pull request, and branches with a commit of the last 2 days.
+# Kept: the default branch, protected branches, gh-pages, previews, the Pages source branch, the refs deployed to
+# github-pages, branches with an open pull request or without pull request (work in progress), and branches with commits
+# after their merged or closed pull request.
 name: cleanup-stale-branches
 
 on:
@@ -29,23 +30,21 @@ jobs:
         run: |
           set -euo pipefail
           default=$(gh api "repos/$REPO" --jq .default_branch)
-          pages=$(gh api "repos/$REPO/pages" --jq '.source.branch // empty' 2>/dev/null || true)
-          deployed=$(gh api --paginate "repos/$REPO/deployments?per_page=100" --jq '.[].ref' 2>/dev/null | sort -u || true)
+          pages=$(gh api "repos/$REPO/pages" --jq '.source.branch // empty' 2>/dev/null) || pages=""
+          deployed=$(gh api --paginate "repos/$REPO/deployments?environment=github-pages&per_page=100" --jq '.[].ref' 2>/dev/null | sort -u) || deployed=
           keep=$(printf '%s\n' "$default" gh-pages previews claude/cleanup-stale-branches $pages $deployed)
           prs=$(gh api --paginate "repos/$REPO/pulls?state=all&per_page=100" \
-            --jq ".[] | select(.head.repo.full_name == \"$REPO\") | [.head.ref, .state] | @tsv")
-          cutoff=$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%SZ)
-          echo "default=$default pages=${pages:-none} dry_run=$DRY_RUN cutoff=$cutoff"
+            --jq ".[] | select(.head.repo.full_name == \"$REPO\") | [.head.ref, .state, .head.sha] | @tsv")
+          pr() { awk -F'\t' -v b="$1" -v s="$2" -v sha="${3:-}" '$1 == b && $2 == s && (sha == "" || $3 == sha) { f = 1 } END { exit !f }' <<<"$prs"; }
+          echo "default=$default pages=${pages:-none} dry_run=$DRY_RUN"
           deleted=0 kept=0
           while IFS=$'\t' read -r name protected sha; do
             reason=""
             if grep -qxF "$name" <<<"$keep"; then reason="default, Pages, deployment or reserved branch"
             elif [ "$protected" = true ]; then reason="protected"
-            elif grep -qxF "$name"$'\topen' <<<"$prs"; then reason="head of an open pull request"
-            elif ! grep -qxF "$name"$'\tclosed' <<<"$prs"; then reason="no merged or closed pull request"
-            else
-              date=$(gh api "repos/$REPO/commits/$sha" --jq .commit.committer.date)
-              [[ "$date" > "$cutoff" ]] && reason="recent commit ($date)"
+            elif pr "$name" open; then reason="head of an open pull request"
+            elif ! pr "$name" closed; then reason="no pull request (work in progress)"
+            elif ! pr "$name" closed "$sha"; then reason="commits after its merged or closed pull request"
             fi
             if [ -n "$reason" ]; then
               echo "KEEP    $name: $reason"; kept=$((kept + 1))
