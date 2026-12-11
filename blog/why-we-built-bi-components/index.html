@@ -127,7 +127,7 @@
 &lt;bar-chart measure=&quot;revenue&quot; by=&quot;region&quot;&gt;&lt;/bar-chart&gt;
 </code></pre>
 <p>No SQL, no figures: names. It works like SQL: any tool writes it, any database answers it. Claude or ChatGPT write the tags in a conversation. A developer writes them in a page. The app can generate them.</p>
-<p><strong>Any engine answers them.</strong> Supabase, Cube, the dbt Semantic Layer, MetricFlow or Snowflake semantic views behind a small Python host, or DuckDB in the browser, on a file. Your definitions, your comparable periods, the rights of the person looking. Nothing to migrate.</p>
+<p><strong>Any engine answers them.</strong> Supabase, Cube, MetricFlow or the dbt Semantic Layer behind a small Python host, DuckDB in the browser on a file, or your own engine through a <a href="https://unytics.io/bi-components/reference/query-contract/">documented contract</a>. Your definitions, your comparable periods, the rights of the person looking. Nothing to migrate.</p>
 <p><strong>Our app has no MCP client.</strong> Its pages call an HTTP API; the assistants reach the same engine through an MCP server. That is a choice: MCP is the door for the assistants, not for the app.</p>
 <p><strong>A dashboard built in a conversation leaves it.</strong> Ask Claude for a live dashboard: it writes an artifact of tags that asks your server for its figures. Ask to save it: the same HTML is kept in your platform. It becomes a page of your app, for anyone your app signs in.</p>
 <p>What a model writes runs in a sealed frame, with no network. It can only ask for figures, and your engine checks every query. The browser is a first line; <a href="https://unytics.io/bi-components/guides/security/">the boundary is your engine</a>.</p>

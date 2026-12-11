@@ -63,7 +63,7 @@ That is what [BI Components](https://unytics.io/bi-components/) is today: the da
 
 No SQL, no figures: names. It works like SQL: any tool writes it, any database answers it. Claude or ChatGPT write the tags in a conversation. A developer writes them in a page. The app can generate them.
 
-**Any engine answers them.** Supabase, Cube, the dbt Semantic Layer, MetricFlow or Snowflake semantic views behind a small Python host, or DuckDB in the browser, on a file. Your definitions, your comparable periods, the rights of the person looking. Nothing to migrate.
+**Any engine answers them.** Supabase, Cube, MetricFlow or the dbt Semantic Layer behind a small Python host, DuckDB in the browser on a file, or your own engine through a [documented contract](https://unytics.io/bi-components/reference/query-contract/). Your definitions, your comparable periods, the rights of the person looking. Nothing to migrate.
 
 **Our app has no MCP client.** Its pages call an HTTP API; the assistants reach the same engine through an MCP server. That is a choice: MCP is the door for the assistants, not for the app.
 
