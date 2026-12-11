@@ -10,9 +10,12 @@
 #   (project unytics-io-preview, created on the first run), at https://pr-<number>.unytics-io-preview.pages.dev/.
 #   The address is on the pull request ("View deployment"). Needs the CLOUDFLARE_ACCOUNT_ID secret and the
 #   "Cloudflare Pages: Edit" permission (account) on the token; without them the job only warns.
-# - Cloudflare: the purge needs the CLOUDFLARE_API_TOKEN secret, a token with the "Cache Purge" permission on the
-#   unytics.io zone. Without it the site is still deployed and
-#   the step only warns. Only this site's paths are purged: /bigfunctions/ and /bi-components/ are left alone.
+# - Cloudflare: the purge reads its token in Secret Manager (secret unytics-site-purger-cloudflare-token, project
+#   unytics), a token that can only purge the cache of unytics.io, created and rotated by unytics/terraform. The
+#   job reads it as unytics-site-purger (Workload Identity Federation) and purges the zone CLOUDFLARE_ZONE_ID. The
+#   secrets GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_PURGER_SERVICE_ACCOUNT, GCP_PROJECT_ID and CLOUDFLARE_ZONE_ID are
+#   set by unytics/terraform. Without them the site is still deployed and the step only warns.
+#   CLOUDFLARE_API_TOKEN only serves the previews on Cloudflare Pages. Only this site's paths are purged: /bigfunctions/ and /bi-components/ are left alone.
 name: Site
 
 on:
@@ -195,16 +198,37 @@ jobs:
       # sitemaps..., and the folders /blog, /fr, /static and /assets by prefix.
       - uses: actions/checkout@v4
 
+      # Only an access token of unytics-site-purger: it can read one secret, nothing else
+      - name: Identity of the purge
+        id: purger
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_PURGER_SERVICE_ACCOUNT }}
+          token_format: access_token
+          create_credentials_file: false
+          export_environment_variables: false
+
       - name: Purge the Cloudflare cache
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GCP_ACCESS_TOKEN: ${{ steps.purger.outputs.access_token }}
+          PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+          ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          SECRET: unytics-site-purger-cloudflare-token
           ZONE_NAME: unytics.io
         run: |
-          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::warning::Cloudflare cache not purged: no CLOUDFLARE_API_TOKEN secret in this repository"; exit 0; }
+          if [ -z "$GCP_ACCESS_TOKEN" ] || [ -z "$PROJECT_ID" ] || [ -z "$ZONE_ID" ]; then
+            echo "::warning::Cloudflare cache not purged: no identity for the purge (secrets set by unytics/terraform)"; exit 0
+          fi
+          CLOUDFLARE_API_TOKEN=$(curl -fsS -H "Authorization: Bearer $GCP_ACCESS_TOKEN" \
+            "https://secretmanager.googleapis.com/v1/projects/$PROJECT_ID/secrets/$SECRET/versions/latest:access" \
+            | python3 -c 'import base64, json, sys; print(base64.b64decode(json.load(sys.stdin)["payload"]["data"]).decode())') \
+            || { echo "::warning::Cloudflare cache not purged: the secret $SECRET could not be read"; exit 0; }
+          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
           api=https://api.cloudflare.com/client/v4
           auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
-          zone=$(curl -fsS -H "$auth" "$api/zones?name=$ZONE_NAME" | python3 -c 'import json, sys; print(json.load(sys.stdin)["result"][0]["id"])') \
-            || { echo "::warning::Cloudflare cache not purged: the zone $ZONE_NAME could not be read with this token"; exit 0; }
+          zone=$ZONE_ID
           body=$(python3 - <<'PY'
           import json, os, subprocess
           tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True, check=True).stdout.split()
@@ -222,4 +246,4 @@ jobs:
             curl -fsS -X POST -H "$auth" -H "Content-Type: application/json" --data "$request" "$api/zones/$zone/purge_cache" > /dev/null || failed=1
           done <<< "$body"
           if [ "$failed" = 0 ]; then echo "Cloudflare cache purged"
-          else echo "::warning::Cloudflare cache not purged: the token needs the Cache Purge permission on the zone $ZONE_NAME"; fi
+          else echo "::warning::Cloudflare cache not purged: refused with the token of $SECRET (zone $ZONE_NAME)"; fi
