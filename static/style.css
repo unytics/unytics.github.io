@@ -1810,6 +1810,15 @@ footer a:hover {
     margin: 0;
 }
 
+.footer-copyright a {
+    color: inherit;
+    margin-left: 0.75rem;
+}
+
+.footer-copyright a:hover {
+    color: var(--primary-color);
+}
+
 /* Toast Notification */
 .toast {
     position: fixed;

@@ -16,6 +16,7 @@ This is a static marketing website for Unytics (unytics.io), hosted on GitHub Pa
 - **Root**: English homepage (`index.html` — generated)
 - **`/fr/`**: French homepage (`fr/index.html` — generated)
 - **`/blog/`**: Generated blog HTML (indexes + post pages)
+- **`/src/privacy/`**: Privacy policy in Markdown (`en.md`, `fr.md`), built to `/privacy/` and `/fr/confidentialite/` and linked from the footer of every page. Keep both in sync with what the site and the BI Components playground actually do (`unytics/bi-components`, `docs/examples/server`)
 - **`/static/`**: Shared CSS and JavaScript files (`style.css`, `script.js`)
 - **`/assets/`**: All images, logos, and static assets
 - **404 page**: `404.html` at root only (GitHub Pages limitation)
