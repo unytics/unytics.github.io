@@ -33,6 +33,8 @@ I18N = {
         "skip_link_text": "Skip to main content",
         "copyright_text": "All rights reserved.",
         "toast_text": "Email copied to clipboard!",
+        "privacy_label": "Privacy policy",
+        "privacy_url": "/privacy/",
         "newsletter_btn": "Subscribe to Newsletter",
         "newsletter_form_url": NEWSLETTER_FORM["en"],
         "home_url": "/",
@@ -53,6 +55,8 @@ I18N = {
         "skip_link_text": "Aller au contenu principal",
         "copyright_text": "Tous droits r\u00e9serv\u00e9s.",
         "toast_text": "Email copi\u00e9 dans le presse-papier !",
+        "privacy_label": "Politique de confidentialit\u00e9",
+        "privacy_url": "/fr/confidentialite/",
         "newsletter_btn": "S'abonner \u00e0 la Newsletter",
         "newsletter_form_url": NEWSLETTER_FORM["fr"],
         "home_url": "/fr/",
@@ -147,6 +151,50 @@ HOMEPAGE_CONFIG = {
         "head_extra": HOMEPAGE_FR_HEAD_EXTRA,
     },
 }
+
+
+# The privacy policy: src/privacy/<lang>.md, one page per language. Its URL is in I18N (privacy_url).
+PRIVACY_PATHS = {"en": I18N["en"]["privacy_url"], "fr": I18N["fr"]["privacy_url"]}
+PRIVACY_DATE = "2026-12-15"  # the effective date, for the sitemap
+
+
+def build_privacy(lang: str, template: str) -> None:
+    """Build the privacy policy page of a language from src/privacy/<lang>.md."""
+    i18n = I18N[lang]
+    metadata, body = parse_frontmatter((SRC / "privacy" / f"{lang}.md").read_text(encoding="utf-8"))
+    title = metadata["title"]
+    html_body = markdown.markdown(body, extensions=["tables"])
+    html_body = re.sub(r"<h1>.*?</h1>\s*", "", html_body, count=1)
+    effective = {"en": "Effective date:", "fr": "Date d'entr\u00e9e en vigueur :"}[lang]
+    content = f"""
+        <article class="blog-post">
+            <div class="container">
+                <div class="blog-post-header">
+                    <p class='blog-post-date'>{effective} {metadata["date"]}</p>
+                    <h1>{title}</h1>
+                </div>
+                <div class="blog-post-content">
+                    {html_body}
+                </div>
+            </div>
+        </article>"""
+    path = PRIVACY_PATHS[lang]
+    context = {
+        **i18n,
+        "title": f"{title} | Unytics",
+        "description": metadata.get("description", ""),
+        "canonical_url": f"{SITE_URL}{path}",
+        "og_type": "website",
+        "hreflang_en": f"{SITE_URL}{PRIVACY_PATHS['en']}",
+        "hreflang_fr": f"{SITE_URL}{PRIVACY_PATHS['fr']}",
+        "content": content,
+        "head_extra": "",
+        "nav_links": blog_nav_links(i18n),
+    }
+    output_path = ROOT / path.strip("/") / "index.html"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(render_template(template, context), encoding="utf-8")
+    print(f"  {output_path.relative_to(ROOT)}")
 
 
 def slugify(filename: str) -> str:
@@ -422,6 +470,7 @@ def build_sitemap(posts: list[dict]) -> None:
     for post in sorted(posts, key=lambda p: p.get("date", ""), reverse=True):
         slug = post["slug"]
         pages.append((f"/blog/{slug}/", f"/blog/fr/{slug}/", post.get("date", ""), "0.7"))
+    pages.append((PRIVACY_PATHS["en"], PRIVACY_PATHS["fr"], PRIVACY_DATE, "0.3"))
 
     urls = []
     for en_path, fr_path, lastmod, priority in pages:
@@ -513,6 +562,10 @@ def build_all() -> None:
     print("Building homepages...")
     for lang in ("en", "fr"):
         build_homepage(lang, template)
+
+    print("Building the privacy policy...")
+    for lang in ("en", "fr"):
+        build_privacy(lang, template)
 
     # Discover English blog posts
     en_md_files = sorted(SRC.glob("blog/*.md"))

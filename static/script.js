@@ -35,6 +35,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return null;
         }
 
+        // Other pages (the privacy policy): the alternate link of the target language in the head
+        if (path !== '/' && path !== '/fr/' && targetLang !== currentLang) {
+            const alternate = document.querySelector(`link[rel="alternate"][hreflang="${targetLang}"]`);
+            return alternate ? new URL(alternate.href).pathname + currentHash : null;
+        }
+
         // Homepage: / <-> /fr/
         if (targetLang === 'fr' && currentLang === 'en') {
             return '/fr/' + currentHash;
