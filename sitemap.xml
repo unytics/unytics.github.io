@@ -189,4 +189,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://unytics.io/blog/fr/why-i-left-managing-100-engineers/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://unytics.io/blog/why-i-left-managing-100-engineers/"/>
   </url>
+  <url>
+    <loc>https://unytics.io/privacy/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unytics.io/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://unytics.io/fr/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unytics.io/privacy/"/>
+  </url>
+  <url>
+    <loc>https://unytics.io/fr/confidentialite/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unytics.io/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://unytics.io/fr/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unytics.io/privacy/"/>
+  </url>
 </urlset>
