@@ -1,12 +1,12 @@
 ---
 title: "Privacy policy"
-description: "How Unytics handles personal data on unytics.io and in the BI Components playground: what is collected, why, where it is kept, who processes it and your rights."
-date: 15 December 2026
+description: "How Unytics handles personal data on unytics.io, in the BI Components playground and in the remote functions of BigFunctions: what is collected, why, where it is kept, who processes it and your rights."
+date: 16 December 2026
 ---
 
 # Privacy policy
 
-This policy explains what personal data Unytics handles on the website unytics.io and in the [BI Components playground](https://unytics.io/bi-components/examples/playground/), why, and what you can do about it. We keep it short and only describe what the services actually do.
+This policy explains what personal data Unytics handles on the website unytics.io, in the [BI Components playground](https://unytics.io/bi-components/examples/playground/) and in the remote functions of [BigFunctions](https://unytics.io/bigfunctions/), why, and what you can do about it. We keep it short and only describe what the services actually do.
 
 ## Who we are
 
@@ -87,6 +87,55 @@ Some of the providers above (Google, Cloudflare, Twilio SendGrid) may process da
 ## Google API services
 
 The playground's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. We use the information we receive from Google sign-in (your email address, name and profile picture) only to sign you in and to send you what you ask for. We do not use it for advertising, we do not sell it, we do not transfer it to others except to provide the service or when the law requires it, and we do not use it to train artificial intelligence or machine learning models.
+
+## BigFunctions
+
+This section covers the remote functions of [BigFunctions](https://unytics.io/bigfunctions/) when you call them on the public datasets hosted by Unytics (the Google Cloud project `bigfunctions`).
+
+The SQL and JavaScript functions run entirely inside your own BigQuery: nothing reaches us, except that some SQL functions read tables we host, and BigQuery records those reads in our audit logs. If you deploy BigFunctions in your own project, nothing reaches us.
+
+### What we record on each call
+
+Each time you call a remote function, we record:
+
+- the email address of the caller (a user or a service account);
+- the Google Cloud project;
+- the function and the region;
+- the number of rows, the duration and the status of the call.
+
+If the call fails, we also record the error message, which may contain part of the input that caused the error.
+
+### Your arguments
+
+The arguments you pass to a function are processed only to compute the result. They are not stored, except what may appear in an error message. Some functions send their arguments to the service they call (for example Google Maps, SendGrid or an AI model): that service's own policy then applies.
+
+### Quotas
+
+To apply quotas, we keep the email address of the caller, the function, the day and the number of rows in Google Cloud Datastore. These records are deleted automatically after 60 days.
+
+### Contacts
+
+From the calls, we keep a list of contacts: email address, project, first and last use, and number of calls. On the basis of our legitimate interest, we use it to send:
+
+- service messages about BigFunctions;
+- to professional addresses only, presentations of other Unytics tools (for example BI Components).
+
+Every such email says why you receive it and has a one-click unsubscribe link. You can object at any time, and we keep your unsubscription.
+
+### How long we keep it
+
+- **Raw logs** (calls, HTTP requests, reads of our tables by SQL functions, error messages): 13 months, then deleted automatically.
+- **Quotas**: 60 days, then deleted automatically.
+- **Contacts**: 3 years after your last call, for everyone. After that, your email address is replaced by a random identifier and the list of projects is emptied, so that nothing can identify you anymore.
+- **Statistics**: anonymous aggregate counts (calls, users and projects per function and per day) are kept without limit.
+
+### Who processes it
+
+- **Google Cloud**: hosting of the functions and of the data described above.
+- **Twilio SendGrid**: sends the emails.
+- **The APIs called by some functions**: they receive the arguments those functions send them.
+
+To access, correct or delete your data, or to object to its use, write to [contact@unytics.io](mailto:contact@unytics.io).
 
 ## Your rights
 

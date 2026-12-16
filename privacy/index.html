@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy policy | Unytics</title>
-    <meta name="description" content="How Unytics handles personal data on unytics.io and in the BI Components playground: what is collected, why, where it is kept, who processes it and your rights.">
+    <meta name="description" content="How Unytics handles personal data on unytics.io, in the BI Components playground and in the remote functions of BigFunctions: what is collected, why, where it is kept, who processes it and your rights.">
     <link rel="canonical" href="https://unytics.io/privacy/">
 
     <!-- Alternate Language Links -->
@@ -17,7 +17,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://unytics.io/privacy/">
     <meta property="og:title" content="Privacy policy | Unytics">
-    <meta property="og:description" content="How Unytics handles personal data on unytics.io and in the BI Components playground: what is collected, why, where it is kept, who processes it and your rights.">
+    <meta property="og:description" content="How Unytics handles personal data on unytics.io, in the BI Components playground and in the remote functions of BigFunctions: what is collected, why, where it is kept, who processes it and your rights.">
     <meta property="og:site_name" content="Unytics">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="fr_FR">
@@ -26,7 +26,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://unytics.io/privacy/">
     <meta name="twitter:title" content="Privacy policy | Unytics">
-    <meta name="twitter:description" content="How Unytics handles personal data on unytics.io and in the BI Components playground: what is collected, why, where it is kept, who processes it and your rights.">
+    <meta name="twitter:description" content="How Unytics handles personal data on unytics.io, in the BI Components playground and in the remote functions of BigFunctions: what is collected, why, where it is kept, who processes it and your rights.">
     <meta name="twitter:image" content="https://unytics.io/assets/unytics_social_image.png">
 
     <!-- Open Graph Image -->
@@ -81,11 +81,11 @@
         <article class="blog-post">
             <div class="container">
                 <div class="blog-post-header">
-                    <p class='blog-post-date'>Effective date: 15 December 2026</p>
+                    <p class='blog-post-date'>Effective date: 16 December 2026</p>
                     <h1>Privacy policy</h1>
                 </div>
                 <div class="blog-post-content">
-                    <p>This policy explains what personal data Unytics handles on the website unytics.io and in the <a href="https://unytics.io/bi-components/examples/playground/">BI Components playground</a>, why, and what you can do about it. We keep it short and only describe what the services actually do.</p>
+                    <p>This policy explains what personal data Unytics handles on the website unytics.io, in the <a href="https://unytics.io/bi-components/examples/playground/">BI Components playground</a> and in the remote functions of <a href="https://unytics.io/bigfunctions/">BigFunctions</a>, why, and what you can do about it. We keep it short and only describe what the services actually do.</p>
 <h2>Who we are</h2>
 <p>Unytics is the controller of the personal data described here. For any question or request about your data, write to <a href="mailto:contact@unytics.io">contact@unytics.io</a>.</p>
 <h2>The website</h2>
@@ -147,6 +147,43 @@
 <p>Some of the providers above (Google, Cloudflare, Twilio SendGrid) may process data outside the European Union, notably in the United States. Those transfers rely on the EU-US Data Privacy Framework where the provider is certified under it, or on the standard contractual clauses of the European Commission included in the provider's data processing terms.</p>
 <h2>Google API services</h2>
 <p>The playground's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We use the information we receive from Google sign-in (your email address, name and profile picture) only to sign you in and to send you what you ask for. We do not use it for advertising, we do not sell it, we do not transfer it to others except to provide the service or when the law requires it, and we do not use it to train artificial intelligence or machine learning models.</p>
+<h2>BigFunctions</h2>
+<p>This section covers the remote functions of <a href="https://unytics.io/bigfunctions/">BigFunctions</a> when you call them on the public datasets hosted by Unytics (the Google Cloud project <code>bigfunctions</code>).</p>
+<p>The SQL and JavaScript functions run entirely inside your own BigQuery: nothing reaches us, except that some SQL functions read tables we host, and BigQuery records those reads in our audit logs. If you deploy BigFunctions in your own project, nothing reaches us.</p>
+<h3>What we record on each call</h3>
+<p>Each time you call a remote function, we record:</p>
+<ul>
+<li>the email address of the caller (a user or a service account);</li>
+<li>the Google Cloud project;</li>
+<li>the function and the region;</li>
+<li>the number of rows, the duration and the status of the call.</li>
+</ul>
+<p>If the call fails, we also record the error message, which may contain part of the input that caused the error.</p>
+<h3>Your arguments</h3>
+<p>The arguments you pass to a function are processed only to compute the result. They are not stored, except what may appear in an error message. Some functions send their arguments to the service they call (for example Google Maps, SendGrid or an AI model): that service's own policy then applies.</p>
+<h3>Quotas</h3>
+<p>To apply quotas, we keep the email address of the caller, the function, the day and the number of rows in Google Cloud Datastore. These records are deleted automatically after 60 days.</p>
+<h3>Contacts</h3>
+<p>From the calls, we keep a list of contacts: email address, project, first and last use, and number of calls. On the basis of our legitimate interest, we use it to send:</p>
+<ul>
+<li>service messages about BigFunctions;</li>
+<li>to professional addresses only, presentations of other Unytics tools (for example BI Components).</li>
+</ul>
+<p>Every such email says why you receive it and has a one-click unsubscribe link. You can object at any time, and we keep your unsubscription.</p>
+<h3>How long we keep it</h3>
+<ul>
+<li><strong>Raw logs</strong> (calls, HTTP requests, reads of our tables by SQL functions, error messages): 13 months, then deleted automatically.</li>
+<li><strong>Quotas</strong>: 60 days, then deleted automatically.</li>
+<li><strong>Contacts</strong>: 3 years after your last call, for everyone. After that, your email address is replaced by a random identifier and the list of projects is emptied, so that nothing can identify you anymore.</li>
+<li><strong>Statistics</strong>: anonymous aggregate counts (calls, users and projects per function and per day) are kept without limit.</li>
+</ul>
+<h3>Who processes it</h3>
+<ul>
+<li><strong>Google Cloud</strong>: hosting of the functions and of the data described above.</li>
+<li><strong>Twilio SendGrid</strong>: sends the emails.</li>
+<li><strong>The APIs called by some functions</strong>: they receive the arguments those functions send them.</li>
+</ul>
+<p>To access, correct or delete your data, or to object to its use, write to <a href="mailto:contact@unytics.io">contact@unytics.io</a>.</p>
 <h2>Your rights</h2>
 <p>Under the GDPR, you can ask to access your data, correct it, delete it, receive it in a portable format, restrict its use or object to it. Write to <a href="mailto:contact@unytics.io">contact@unytics.io</a>. If you think we did not respect your rights, you can file a complaint with the CNIL, the French data protection authority: <a href="https://www.cnil.fr/fr/plaintes">cnil.fr</a>.</p>
 <h2>Changes</h2>
