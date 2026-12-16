@@ -2025,6 +2025,69 @@ footer a:hover {
     margin-bottom: 0.75rem;
 }
 
+/* Privacy policy: a table of contents, and one H2 per service with its sub-sections as H3 */
+.privacy-policy .toc {
+    background: var(--bg-light);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--border-radius);
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0 1rem;
+}
+
+.privacy-policy .toc .toctitle {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--secondary-color);
+    margin-bottom: 0.75rem;
+}
+
+.privacy-policy .toc ul {
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.privacy-policy .toc li {
+    list-style: none;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+}
+
+.privacy-policy .toc li li {
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+}
+
+.privacy-policy .toc ul ul {
+    padding-left: 1rem;
+    margin: 0.35rem 0 0.75rem;
+    border-left: 2px solid #e2e8f0;
+}
+
+.privacy-policy .toc a {
+    text-decoration: none;
+}
+
+.privacy-policy .toc a:hover {
+    text-decoration: underline;
+}
+
+.privacy-policy .blog-post-content h2 {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.privacy-policy .blog-post-content h3 {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+}
+
 .blog-post-content p {
     font-size: 1.1rem;
     line-height: 1.8;
@@ -2554,6 +2617,26 @@ footer a:hover {
 
     .blog-post-content li {
         font-size: 1rem;
+    }
+
+    .privacy-policy .blog-post-content h2 {
+        font-size: 1.4rem;
+    }
+
+    .privacy-policy .blog-post-content h3 {
+        font-size: 1.1rem;
+    }
+
+    .privacy-policy .toc {
+        padding: 1rem 1.1rem;
+    }
+
+    .privacy-policy .toc li {
+        font-size: 0.95rem;
+    }
+
+    .privacy-policy .toc li li {
+        font-size: 0.9rem;
     }
 
     .blog-post-content details {

@@ -78,7 +78,7 @@
 
     <main id="content">
         
-        <article class="blog-post">
+        <article class="blog-post privacy-policy">
             <div class="container">
                 <div class="blog-post-header">
                     <p class='blog-post-date'>Effective date: 16 December 2026</p>
@@ -86,9 +86,36 @@
                 </div>
                 <div class="blog-post-content">
                     <p>This policy explains what personal data Unytics handles on the website unytics.io, in the <a href="https://unytics.io/bi-components/examples/playground/">BI Components playground</a> and in the remote functions of <a href="https://unytics.io/bigfunctions/">BigFunctions</a>, why, and what you can do about it. We keep it short and only describe what the services actually do.</p>
-<h2>Who we are</h2>
+<div class="toc"><span class="toctitle">Contents</span><ul>
+<li><a href="#who-we-are">Who we are</a></li>
+<li><a href="#website">The website unytics.io</a></li>
+<li><a href="#playground">The BI Components playground</a><ul>
+<li><a href="#playground-sign-in">What we collect when you sign in</a></li>
+<li><a href="#playground-data">What we keep while you use it</a></li>
+<li><a href="#playground-purposes">Why we use your data</a></li>
+<li><a href="#playground-processors">Who processes it</a></li>
+<li><a href="#playground-retention">How long we keep it</a></li>
+<li><a href="#playground-browser">What your browser keeps</a></li>
+<li><a href="#google-api-services">Google API services</a></li>
+</ul>
+</li>
+<li><a href="#bigfunctions">BigFunctions</a><ul>
+<li><a href="#bigfunctions-calls">What we record on each call</a></li>
+<li><a href="#bigfunctions-arguments">Your arguments</a></li>
+<li><a href="#bigfunctions-quotas">Quotas</a></li>
+<li><a href="#bigfunctions-contacts">Contacts</a></li>
+<li><a href="#bigfunctions-retention">How long we keep it</a></li>
+<li><a href="#bigfunctions-processors">Who processes it</a></li>
+</ul>
+</li>
+<li><a href="#transfers">Transfers outside the EU</a></li>
+<li><a href="#your-rights">Your rights</a></li>
+<li><a href="#changes">Changes</a></li>
+</ul>
+</div>
+<h2 id="who-we-are">Who we are</h2>
 <p>Unytics is the controller of the personal data described here. For any question or request about your data, write to <a href="mailto:contact@unytics.io">contact@unytics.io</a>.</p>
-<h2>The website</h2>
+<h2 id="website">The website unytics.io</h2>
 <p>You can read unytics.io without an account.</p>
 <ul>
 <li><strong>Visit statistics</strong>: we use <a href="https://plausible.io/data-policy">Plausible Analytics</a>, a service hosted in the EU that uses no cookies and counts visits and pages viewed without identifying you.</li>
@@ -97,9 +124,11 @@
 <li><strong>Newsletter</strong>: if you subscribe through the newsletter form, provided by Twilio SendGrid, we use your email address only to send you the newsletter. Every newsletter has an unsubscribe link.</li>
 <li><strong>Email</strong>: if you write to us, we use your message only to answer you.</li>
 </ul>
-<h2>The BI Components playground</h2>
+<p>Newsletter subscriptions last until you unsubscribe.</p>
+<p>On the website, only your language choice is kept, in local storage. Plausible uses no cookies.</p>
+<h2 id="playground">The BI Components playground</h2>
 <p>You can look at the examples, dashboards and recorded conversations of the playground without an account. Asking the assistant a question, sending a dashboard and scheduling one need you to sign in.</p>
-<h3>What we collect when you sign in</h3>
+<h3 id="playground-sign-in">What we collect when you sign in</h3>
 <p>You sign in with Google, GitHub or a link sent to your email address, through Firebase Authentication (Google Cloud Identity Platform). We receive:</p>
 <ul>
 <li>your email address, and whether the provider has verified it;</li>
@@ -107,7 +136,7 @@
 <li>a unique user identifier, the sign-in method you used, and the dates of your account creation and last sign-in.</li>
 </ul>
 <p>We ask Google and GitHub only for this basic profile. We get no access to your emails, files, contacts or any other data of your Google or GitHub account.</p>
-<h3>What we keep while you use it</h3>
+<h3 id="playground-data">What we keep while you use it</h3>
 <p>Stored in a Google Cloud Datastore database in the europe-west1 region (Belgium):</p>
 <ul>
 <li><strong>Your conversations</strong>: the questions you ask the assistant and its answers, so that you can find them again.</li>
@@ -118,7 +147,7 @@
 </ul>
 <p>Like any web service, Google Cloud and Cloudflare also record technical logs of requests (IP address, browser, address requested, time), used for security and troubleshooting.</p>
 <p>We do not read your conversations or dashboards, except to fix a problem you report to us, to investigate abuse, or when the law requires it.</p>
-<h2>Why we use your data</h2>
+<h3 id="playground-purposes">Why we use your data</h3>
 <ul>
 <li>To sign you in and keep your conversations, dashboards and destinations: this is the service you ask for.</li>
 <li>To answer your questions with the assistant: your question and the conversation so far are sent to the model.</li>
@@ -126,7 +155,7 @@
 <li>To apply quotas, prevent abuse and keep the service secure: our legitimate interest in running a free service safely.</li>
 </ul>
 <p>We do not sell your data, show ads, build profiles of you, or send you marketing emails from the playground.</p>
-<h2>Who processes it</h2>
+<h3 id="playground-processors">Who processes it</h3>
 <ul>
 <li><strong>Google Cloud</strong>: hosting on Cloud Run (europe-west1), the Datastore database (europe-west1), Secret Manager, Firebase Authentication, and the assistant's model, Gemini on Vertex AI. The model is called through Vertex AI's global endpoint, so a question may be processed in any Google Cloud region. Google does not use Vertex AI customer prompts and answers to train its models without the customer's permission: see <a href="https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance">Vertex AI and data governance</a>.</li>
 <li><strong>Twilio SendGrid</strong>: sends the emails you ask the playground to send you, and the newsletter of the website.</li>
@@ -134,23 +163,19 @@
 <li><strong>Plausible Analytics</strong>: the website's visit statistics.</li>
 </ul>
 <p>When you add a Slack, Teams or Google Chat destination, the workspace behind it receives what you send to it, under that service's own terms.</p>
-<h2>How long we keep it</h2>
+<h3 id="playground-retention">How long we keep it</h3>
 <ul>
 <li>Your conversations, dashboards, schedules and destinations stay until you delete them. You can delete your conversations and destinations and turn your schedules off in the playground.</li>
 <li>Your account and everything attached to it stay until you ask us to delete them: write to <a href="mailto:contact@unytics.io">contact@unytics.io</a> from the address of your account, and we delete them within one month.</li>
-<li>Newsletter subscriptions last until you unsubscribe.</li>
 </ul>
-<h2>What your browser keeps</h2>
+<h3 id="playground-browser">What your browser keeps</h3>
 <p>On the playground, Firebase keeps your sign-in in your browser (IndexedDB), so that you stay signed in. When you sign in with an email link, the address you typed is kept in local storage until you open the link; an action started before a sign-in redirect is kept in session storage until you come back. The playground sets no advertising or tracking cookies.</p>
-<p>On the website, only your language choice is kept, in local storage. Plausible uses no cookies.</p>
-<h2>Transfers outside the EU</h2>
-<p>Some of the providers above (Google, Cloudflare, Twilio SendGrid) may process data outside the European Union, notably in the United States. Those transfers rely on the EU-US Data Privacy Framework where the provider is certified under it, or on the standard contractual clauses of the European Commission included in the provider's data processing terms.</p>
-<h2>Google API services</h2>
+<h3 id="google-api-services">Google API services</h3>
 <p>The playground's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We use the information we receive from Google sign-in (your email address, name and profile picture) only to sign you in and to send you what you ask for. We do not use it for advertising, we do not sell it, we do not transfer it to others except to provide the service or when the law requires it, and we do not use it to train artificial intelligence or machine learning models.</p>
-<h2>BigFunctions</h2>
+<h2 id="bigfunctions">BigFunctions</h2>
 <p>This section covers the remote functions of <a href="https://unytics.io/bigfunctions/">BigFunctions</a> when you call them on the public datasets hosted by Unytics (the Google Cloud project <code>bigfunctions</code>).</p>
 <p>The SQL and JavaScript functions run entirely inside your own BigQuery: nothing reaches us, except that some SQL functions read tables we host, and BigQuery records those reads in our audit logs. If you deploy BigFunctions in your own project, nothing reaches us.</p>
-<h3>What we record on each call</h3>
+<h3 id="bigfunctions-calls">What we record on each call</h3>
 <p>Each time you call a remote function, we record:</p>
 <ul>
 <li>the email address of the caller (a user or a service account);</li>
@@ -159,34 +184,36 @@
 <li>the number of rows, the duration and the status of the call.</li>
 </ul>
 <p>If the call fails, we also record the error message, which may contain part of the input that caused the error.</p>
-<h3>Your arguments</h3>
+<h3 id="bigfunctions-arguments">Your arguments</h3>
 <p>The arguments you pass to a function are processed only to compute the result. They are not stored, except what may appear in an error message. Some functions send their arguments to the service they call (for example Google Maps, SendGrid or an AI model): that service's own policy then applies.</p>
-<h3>Quotas</h3>
+<h3 id="bigfunctions-quotas">Quotas</h3>
 <p>To apply quotas, we keep the email address of the caller, the function, the day and the number of rows in Google Cloud Datastore. These records are deleted automatically after 60 days.</p>
-<h3>Contacts</h3>
+<h3 id="bigfunctions-contacts">Contacts</h3>
 <p>From the calls, we keep a list of contacts: email address, project, first and last use, and number of calls. On the basis of our legitimate interest, we use it to send:</p>
 <ul>
 <li>service messages about BigFunctions;</li>
 <li>to professional addresses only, presentations of other Unytics tools (for example BI Components).</li>
 </ul>
 <p>Every such email says why you receive it and has a one-click unsubscribe link. You can object at any time, and we keep your unsubscription.</p>
-<h3>How long we keep it</h3>
+<h3 id="bigfunctions-retention">How long we keep it</h3>
 <ul>
 <li><strong>Raw logs</strong> (calls, HTTP requests, reads of our tables by SQL functions, error messages): 13 months, then deleted automatically.</li>
 <li><strong>Quotas</strong>: 60 days, then deleted automatically.</li>
 <li><strong>Contacts</strong>: 3 years after your last call, for everyone. After that, your email address is replaced by a random identifier and the list of projects is emptied, so that nothing can identify you anymore.</li>
 <li><strong>Statistics</strong>: anonymous aggregate counts (calls, users and projects per function and per day) are kept without limit.</li>
 </ul>
-<h3>Who processes it</h3>
+<h3 id="bigfunctions-processors">Who processes it</h3>
 <ul>
 <li><strong>Google Cloud</strong>: hosting of the functions and of the data described above.</li>
 <li><strong>Twilio SendGrid</strong>: sends the emails.</li>
 <li><strong>The APIs called by some functions</strong>: they receive the arguments those functions send them.</li>
 </ul>
 <p>To access, correct or delete your data, or to object to its use, write to <a href="mailto:contact@unytics.io">contact@unytics.io</a>.</p>
-<h2>Your rights</h2>
+<h2 id="transfers">Transfers outside the EU</h2>
+<p>Some of the providers above (Google, Cloudflare, Twilio SendGrid) may process data outside the European Union, notably in the United States. Those transfers rely on the EU-US Data Privacy Framework where the provider is certified under it, or on the standard contractual clauses of the European Commission included in the provider's data processing terms.</p>
+<h2 id="your-rights">Your rights</h2>
 <p>Under the GDPR, you can ask to access your data, correct it, delete it, receive it in a portable format, restrict its use or object to it. Write to <a href="mailto:contact@unytics.io">contact@unytics.io</a>. If you think we did not respect your rights, you can file a complaint with the CNIL, the French data protection authority: <a href="https://www.cnil.fr/fr/plaintes">cnil.fr</a>.</p>
-<h2>Changes</h2>
+<h2 id="changes">Changes</h2>
 <p>If this policy changes, we publish the new version on this page with its new effective date.</p>
                 </div>
             </div>
