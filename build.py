@@ -155,7 +155,7 @@ HOMEPAGE_CONFIG = {
 
 # The privacy policy: src/privacy/<lang>.md, one page per language. Its URL is in I18N (privacy_url).
 PRIVACY_PATHS = {"en": I18N["en"]["privacy_url"], "fr": I18N["fr"]["privacy_url"]}
-PRIVACY_DATE = "2026-12-15"  # the effective date, for the sitemap
+PRIVACY_DATE = "2026-12-16"  # the effective date, for the sitemap
 
 
 def build_privacy(lang: str, template: str) -> None:

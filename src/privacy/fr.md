@@ -1,12 +1,12 @@
 ---
 title: "Politique de confidentialité"
-description: "Comment Unytics traite les données personnelles sur unytics.io et dans le playground BI Components : ce qui est collecté, pourquoi, où c'est conservé, par qui c'est traité et vos droits."
-date: 15 décembre 2026
+description: "Comment Unytics traite les données personnelles sur unytics.io, dans le playground BI Components et dans les fonctions distantes de BigFunctions : ce qui est collecté, pourquoi, où c'est conservé, par qui c'est traité et vos droits."
+date: 16 décembre 2026
 ---
 
 # Politique de confidentialité
 
-Cette politique explique quelles données personnelles Unytics traite sur le site unytics.io et dans le [playground BI Components](https://unytics.io/bi-components/examples/playground/), pourquoi, et ce que vous pouvez faire. Nous la gardons courte et ne décrivons que ce que les services font réellement.
+Cette politique explique quelles données personnelles Unytics traite sur le site unytics.io, dans le [playground BI Components](https://unytics.io/bi-components/examples/playground/) et dans les fonctions distantes de [BigFunctions](https://unytics.io/bigfunctions/), pourquoi, et ce que vous pouvez faire. Nous la gardons courte et ne décrivons que ce que les services font réellement.
 
 ## Qui nous sommes
 
@@ -87,6 +87,55 @@ Certains des prestataires ci-dessus (Google, Cloudflare, Twilio SendGrid) peuven
 ## Services d'API Google
 
 L'utilisation par le playground des informations reçues des API Google, et leur transfert à toute autre application, respecteront la [politique relative aux données utilisateur des services d'API Google](https://developers.google.com/terms/api-services-user-data-policy), y compris les exigences d'utilisation limitée (Limited Use). Nous utilisons les informations reçues de la connexion Google (votre adresse email, votre nom et votre photo de profil) uniquement pour vous connecter et vous envoyer ce que vous demandez. Nous ne les utilisons pas à des fins publicitaires, nous ne les vendons pas, nous ne les transférons à personne sauf pour fournir le service ou lorsque la loi l'exige, et nous ne les utilisons pas pour entraîner des modèles d'intelligence artificielle ou d'apprentissage automatique.
+
+## BigFunctions
+
+Cette section concerne les fonctions distantes de [BigFunctions](https://unytics.io/bigfunctions/) lorsque vous les appelez sur les datasets publics hébergés par Unytics (le projet Google Cloud `bigfunctions`).
+
+Les fonctions SQL et JavaScript s'exécutent entièrement dans votre propre BigQuery : rien ne nous parvient, sauf que certaines fonctions SQL lisent des tables que nous hébergeons, et BigQuery enregistre ces lectures dans nos journaux d'audit. Si vous déployez BigFunctions dans votre propre projet, rien ne nous parvient.
+
+### Ce que nous enregistrons à chaque appel
+
+À chaque appel d'une fonction distante, nous enregistrons :
+
+- l'adresse email de l'appelant (un utilisateur ou un compte de service) ;
+- le projet Google Cloud ;
+- la fonction et la région ;
+- le nombre de lignes, la durée et le statut de l'appel.
+
+Si l'appel échoue, nous enregistrons aussi le message d'erreur, qui peut contenir une partie des données d'entrée qui ont causé l'erreur.
+
+### Vos arguments
+
+Les arguments que vous passez à une fonction sont traités uniquement pour calculer le résultat. Ils ne sont pas conservés, sauf ce qui peut apparaître dans un message d'erreur. Certaines fonctions envoient leurs arguments au service qu'elles appellent (par exemple Google Maps, SendGrid ou un modèle d'IA) : c'est alors la politique de ce service qui s'applique.
+
+### Quotas
+
+Pour appliquer les quotas, nous conservons l'adresse email de l'appelant, la fonction, le jour et le nombre de lignes dans Google Cloud Datastore. Ces enregistrements sont supprimés automatiquement au bout de 60 jours.
+
+### Contacts
+
+À partir des appels, nous tenons une liste de contacts : adresse email, projet, première et dernière utilisation, et nombre d'appels. Sur la base de notre intérêt légitime, nous l'utilisons pour envoyer :
+
+- des messages de service sur BigFunctions ;
+- aux adresses professionnelles uniquement, des présentations d'autres outils Unytics (par exemple BI Components).
+
+Chacun de ces emails indique pourquoi vous le recevez et contient un lien de désabonnement en un clic. Vous pouvez vous y opposer à tout moment, et nous conservons votre désabonnement.
+
+### Combien de temps nous les conservons
+
+- **Journaux bruts** (appels, requêtes HTTP, lectures de nos tables par les fonctions SQL, messages d'erreur) : 13 mois, puis supprimés automatiquement.
+- **Quotas** : 60 jours, puis supprimés automatiquement.
+- **Contacts** : 3 ans après votre dernier appel, pour tout le monde. Ensuite, votre adresse email est remplacée par un identifiant aléatoire et la liste des projets est vidée, de sorte que plus rien ne permet de vous identifier.
+- **Statistiques** : des comptages agrégés anonymes (appels, utilisateurs et projets par fonction et par jour) sont conservés sans limite de durée.
+
+### Qui les traite
+
+- **Google Cloud** : hébergement des fonctions et des données décrites ci-dessus.
+- **Twilio SendGrid** : envoie les emails.
+- **Les API appelées par certaines fonctions** : elles reçoivent les arguments que ces fonctions leur envoient.
+
+Pour accéder à vos données, les rectifier, les effacer ou vous opposer à leur utilisation, écrivez à [contact@unytics.io](mailto:contact@unytics.io).
 
 ## Vos droits
 
