@@ -163,11 +163,18 @@ def build_privacy(lang: str, template: str) -> None:
     i18n = I18N[lang]
     metadata, body = parse_frontmatter((SRC / "privacy" / f"{lang}.md").read_text(encoding="utf-8"))
     title = metadata["title"]
-    html_body = markdown.markdown(body, extensions=["tables"])
-    html_body = re.sub(r"<h1>.*?</h1>\s*", "", html_body, count=1)
+    # [TOC] in the markdown becomes a clickable table of contents of the H2 and H3; each heading
+    # sets its own id ({#playground}), the same in both languages, so that links to sections stay stable
+    toc_title = {"en": "Contents", "fr": "Sommaire"}[lang]
+    html_body = markdown.markdown(
+        body,
+        extensions=["tables", "attr_list", "toc"],
+        extension_configs={"toc": {"toc_depth": "2-3", "title": toc_title}},
+    )
+    html_body = re.sub(r"<h1[^>]*>.*?</h1>\s*", "", html_body, count=1)
     effective = {"en": "Effective date:", "fr": "Date d'entr\u00e9e en vigueur :"}[lang]
     content = f"""
-        <article class="blog-post">
+        <article class="blog-post privacy-policy">
             <div class="container">
                 <div class="blog-post-header">
                     <p class='blog-post-date'>{effective} {metadata["date"]}</p>
